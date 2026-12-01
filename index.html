@@ -1507,7 +1507,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;p
   <h2>Configure your project.</h2>
   <p class="lede">Pick what you're interested in. Anything you tried on this page is already selected. I'll reply within one working day with a fixed price.</p>
   <p style="margin-top:36px" class="small">Or email directly</p>
-  <a class="mail" href="mailto:hello@crosbyconfigurations.com">hello@crosbyconfigurations.com</a>
+  <a class="mail" href="mailto:baileycrosby99@gmail.com">baileycrosby99@gmail.com</a>
  </div>
  <form id="f" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
   <input type="hidden" name="form-name" value="contact">
@@ -1534,7 +1534,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;p
   <button class="btn k" type="submit" id="f-go">Send my request</button>
   <div id="f-ok" hidden role="status" style="margin-top:18px"><p class="lede" style="margin:0">Thanks, it's in. I'll reply within one working day with a fixed price.</p></div>
   <div id="f-out" hidden style="margin-top:18px">
-   <p class="small">The form didn't go through from here. Your message is below: copy it into an email to hello@crosbyconfigurations.com, or open it in your email app.</p>
+   <p class="small">The form didn't go through from here. Your message is below: copy it into an email to baileycrosby99@gmail.com, or open it in your email app.</p>
    <pre class="msg" id="f-msg"></pre>
    <div class="cta"><button class="btn o" type="button" id="f-copy">Copy message</button><a class="btn" id="f-mail" href="#">Open in email app</a></div>
    <p class="small" id="f-copied" aria-live="polite"></p>
@@ -2246,7 +2246,7 @@ $('#f').addEventListener('submit',e=>{e.preventDefault();
  $('#f-err').textContent=err.length?'Add '+err.join(', ')+' to prepare your message.':'';if(err.length)return;
  const body=`Hi,\n\nI'm ${n}${b?' from '+b:''}. I'm interested in:\n${sel.map(s=>'• '+s).join('\n')}\n${bud?'\nBudget: '+bud.textContent+'\n':''}\n${lookText()}\n${m?m+'\n\n':''}You can reach me at ${em}.\n\nThanks,\n${n}`;
  $('#f-msg').textContent=body;$('#f-copied').textContent='';
- $('#f-mail').href='mailto:hello@crosbyconfigurations.com?subject='+encodeURIComponent('Project enquiry from '+n)+'&body='+encodeURIComponent(body);
+ $('#f-mail').href='mailto:baileycrosby99@gmail.com?subject='+encodeURIComponent('Project enquiry from '+n)+'&body='+encodeURIComponent(body);
  $('#h-int').value=sel.join(', ');$('#h-bud').value=bud?bud.textContent:'';$('#h-look').value=lookText();
  const go=$('#f-go');go.disabled=true;go.textContent='Sending…';$('#f-out').hidden=true;
  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData($('#f'))).toString()})
@@ -2258,7 +2258,7 @@ $('#e-send').addEventListener('click',()=>{const st=estState;
  const prev=$('#f-m').value.replace(/^From the estimator:[^\n]*\n*/,'');
  $('#f-m').value=`From the estimator: ${st.L.map(l=>l[0]).join(', ')}${st.care?', plus a care plan':''}. Estimate ${fmt(st.t)}.`+(prev?'\n\n'+prev:'');
  $('#start').scrollIntoView({behavior:reduce?'auto':'smooth'});setTimeout(()=>$('#f-n').focus({preventScroll:true}),700)});
-$('#f-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#f-msg').textContent);$('#f-copied').textContent='Copied. Paste it into an email to hello@crosbyconfigurations.com.'}catch(_){$('#f-copied').textContent='Copy was blocked here. Select the message above and copy it by hand.'}});
+$('#f-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#f-msg').textContent);$('#f-copied').textContent='Copied. Paste it into an email to baileycrosby99@gmail.com.'}catch(_){$('#f-copied').textContent='Copy was blocked here. Select the message above and copy it by hand.'}});
 }
 </script>
 </body>
