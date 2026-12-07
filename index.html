@@ -603,6 +603,9 @@ td,th{padding:10px 0;border-bottom:1px solid var(--rule);text-align:left;vertica
 .letter{position:relative;background:var(--panel);padding:clamp(28px,4vw,52px);border-top:4px solid var(--cobalt);box-shadow:0 1px 0 var(--rule),0 34px 60px -34px rgba(10,14,42,.35)}
 .letter .tape{display:none}
 .letter .hh{font:900 clamp(30px,3.2vw,40px)/1 var(--disp);font-stretch:70%;color:var(--ink);margin:0 0 20px}
+.letter .me{display:flex;align-items:center;gap:clamp(22px,3vw,32px);margin:0 0 24px}
+.letter .me img{display:block;flex:none;width:clamp(96px,11vw,136px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid var(--panel);box-shadow:0 0 0 1.5px var(--ink),6px 6px 0 var(--orange)}
+.letter .me .hh{margin:0}
 .letter p{font-size:17px;line-height:1.7;margin:0 0 16px;max-width:none}
 .letter .sig{font:italic 400 40px/1 "Instrument Serif",Georgia,serif;color:var(--cobalt);margin:26px 0 0}
 .letter .sig small{display:block;font:500 13px var(--text);font-style:normal;color:var(--mute);margin-top:8px}
@@ -1285,7 +1288,7 @@ footer .links-f a:hover{text-decoration:underline}
 <section class="band about" id="about"><div class="wrap ab-grid">
  <div class="letter">
   <span class="tape" aria-hidden="true"></span>
-  <p class="hh">A note from me</p>
+  <div class="me"><picture><source srcset="bailey.webp" type="image/webp"><img src="bailey.jpg" width="280" height="280" alt="Bailey Crosby" loading="lazy" decoding="async"></picture><p class="hh">A note from me</p></div>
   <p>Most of the businesses I talk to don't need a bigger website. They need one that answers the question every customer is quietly asking: what will this cost me, and can I trust you?</p>
   <p>That's what I build. Quote builders that give an honest number, calculators that show the payoff, and pages that sound like a real business instead of a template. I keep my client list small, so you deal with me from the first call to launch day, and after.</p>
   <p>If what you need is simpler than you thought, I'll tell you. If something isn't worth paying for, I'll tell you that too.</p>
