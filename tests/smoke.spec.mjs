@@ -58,3 +58,8 @@ test.describe('Content checks', () => {
     }
   });
 });
+
+test('phone number is tap-to-call', async ({ page }) => {
+  await page.goto('/');
+  expect(await page.locator('a[href="tel:+14104467884"]').count()).toBeGreaterThanOrEqual(3);
+});

@@ -1135,6 +1135,18 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;p
  .tb{grid-template-columns:1fr 1fr}.tb>div:nth-child(3n){border-right:1px solid var(--rule)}.tb>div:nth-child(2n){border-right:0}
 }
 @media (max-width:600px){.bar{grid-template-columns:5.5em minmax(0,1fr) 5em}.rig{height:330px;margin-top:-10px}.tag em{display:none}.l0 .tag,.l1 .tag{display:none}nav .btn{display:none}.mark{font-size:20px}}
+/* testimonials */
+.quotes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,2.5vw,32px);margin-top:clamp(18px,2.5vw,32px)}
+.quote{position:relative;margin:0;background:var(--panel);border:1.5px solid var(--ink);border-top:4px solid var(--orange);padding:clamp(24px,3vw,40px);display:flex;flex-direction:column}
+.quote::before{content:"\201C";position:absolute;top:-6px;right:22px;font:900 110px/1 var(--disp);color:var(--orange);opacity:.9}
+.quote blockquote{margin:0 0 22px;padding-right:48px}
+.quote blockquote p{font-size:16.5px;line-height:1.65;margin:0 0 14px}
+.quote blockquote p:first-child{font:800 clamp(20px,1.9vw,24px)/1.3 var(--disp);font-stretch:85%}
+.quote figcaption{margin-top:auto;padding-top:16px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.quote figcaption b{font:900 20px/1.1 var(--disp);font-stretch:72%}
+.quote figcaption a{color:var(--orange);font-weight:600;font-size:14px;text-decoration:none}
+.quote figcaption a:hover{text-decoration:underline}
+@media (max-width:900px){.quotes{grid-template-columns:minmax(0,1fr)}}
 /* case studies + hiring band */
 .cases-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin:clamp(56px,7vw,96px) 0 clamp(20px,3vw,32px);padding-top:24px;border-top:1.5px solid var(--ink)}
 .cases-head h3{font:900 clamp(30px,3.4vw,44px)/1 var(--disp);font-stretch:70%;margin:0}
@@ -1249,6 +1261,26 @@ footer .links-f a:hover{text-decoration:underline}
   </a>
  </div>
 
+ <div class="quotes" aria-label="What clients say">
+  <figure class="quote">
+   <blockquote>
+    <p>Crosby Configurations did a fantastic job improving our website, theciggroup.com. We wanted something that would do more than simply showcase our work, and he certainly delivered.</p>
+    <p>What we really like is the 3D Project Configurator. Homeowners can actually build and visualize the project they have in mind, get an idea of what it will cost, and schedule an appointment with us if they're comfortable with the estimated price, all without leaving the tool.</p>
+    <p>From a contractor's perspective, this is a huge benefit. It gives homeowners a better understanding of what to expect financially before we even meet with them, while helping us connect with more qualified customers.</p>
+    <p>We feel that Crosby Configurations has delivered a solution that truly sets us apart from other home improvement contractors.</p>
+   </blockquote>
+   <figcaption><b>Community Improvement Group</b><a href="https://theciggroup.com" target="_blank" rel="noopener">theciggroup.com</a></figcaption>
+  </figure>
+  <figure class="quote">
+   <blockquote>
+    <p>We had a great experience working with Crosby Configurations on the redesign of our website. What I appreciated most was that they took the time to understand our business and what we were trying to accomplish rather than just building us a new website.</p>
+    <p>One of my favorite features is the interactive 3D egress visualizer. Many homeowners don't really understand what egress is or why it's necessary when adding a bedroom in their basement. Having something on our website that allows customers to visualize it and better understand what we do has been a great addition.</p>
+    <p>Since the website redesign and having Crosby Configurations manage our SEO, we've seen a noticeable increase in organic leads and better visibility in our market. We've even started seeing Captain Egress among the top recommendations on ChatGPT, which was a pleasant surprise.</p>
+    <p>At the end of the day, we wanted a website that not only looked professional but also educated our customers and generated new business. They delivered on both, and we're very happy with the results. I would certainly recommend Crosby Configurations to other business owners looking to improve their online presence.</p>
+   </blockquote>
+   <figcaption><b>Captain Egress</b><a href="https://captainegress.com" target="_blank" rel="noopener">captainegress.com</a></figcaption>
+  </figure>
+ </div>
  <div class="cases-head"><h3>Case studies</h3><p class="mute">The problem, my part in it, the stack, the one decision that shaped each build, and what I'd do next.</p></div>
  <div class="cases">
   <article class="case" aria-labelledby="cs1">
@@ -1591,6 +1623,9 @@ footer .links-f a:hover{text-decoration:underline}
   <p class="lede">Pick what you're interested in. Anything you tried on this page is already selected. I'll reply within one working day with a fixed price.</p>
   <p style="margin-top:36px" class="small">Or email directly</p>
   <a class="mail" href="mailto:baileycrosby99@gmail.com">baileycrosby99@gmail.com</a>
+  <p style="margin-top:28px" class="small">Or call or text</p>
+  <a class="mail" href="tel:+14104467884">410-446-7884</a>
+  <p class="small" style="margin-top:12px"><a href="sms:+14104467884">Send a text</a></p>
  </div>
  <form id="f" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
   <input type="hidden" name="form-name" value="contact">
@@ -1640,6 +1675,7 @@ footer .links-f a:hover{text-decoration:underline}
   <div><dt>Time zone</dt><dd>US Eastern (ET)</dd></div>
   <div><dt>Looking for</dt><dd>Remote web developer roles: front end, interactive and 3D, conversion tools</dd></div>
   <div><dt>Email</dt><dd><a href="mailto:baileycrosby99@gmail.com">baileycrosby99@gmail.com</a></dd></div>
+  <div><dt>Phone</dt><dd><a href="tel:+14104467884">410-446-7884</a> (call or text)</dd></div>
   <div><dt>Résumé</dt><dd><a href="https://www.linkedin.com/in/bailey-crosby-079767193/" target="_blank" rel="noopener">On LinkedIn</a></dd></div>
   <div><dt>Code</dt><dd><a href="https://github.com/NotFibonacci" target="_blank" rel="noopener">github.com/NotFibonacci</a></dd></div>
  </dl>
@@ -1647,7 +1683,7 @@ footer .links-f a:hover{text-decoration:underline}
 
 <footer><div class="wrap">
  <div class="big" aria-hidden="true">CrosbyConfigurations</div>
- <div class="row"><span>Websites and tools, configured to sell.</span><span class="links-f"><a href="mailto:baileycrosby99@gmail.com">Email</a><a href="https://github.com/NotFibonacci" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/bailey-crosby-079767193/" target="_blank" rel="noopener">LinkedIn</a><a href="#hire">Hire me</a></span><span>© 2026 CrosbyConfigurations</span></div>
+ <div class="row"><span>Websites and tools, configured to sell.</span><span class="links-f"><a href="mailto:baileycrosby99@gmail.com">Email</a><a href="tel:+14104467884">410-446-7884</a><a href="https://github.com/NotFibonacci" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/bailey-crosby-079767193/" target="_blank" rel="noopener">LinkedIn</a><a href="#hire">Hire me</a></span><span>© 2026 CrosbyConfigurations</span></div>
  <p class="fine">Hand-coded, with automated tests on desktop and phone before every release. <a href="https://github.com/NotFibonacci/crosbyconfigurations" target="_blank" rel="noopener" style="color:inherit">Source on GitHub</a>.</p>
 </div></footer>
 
