@@ -1,0 +1,13 @@
+{
+  "name": "crosbyconfigurations",
+  "private": true,
+  "description": "Portfolio and client site for CrosbyConfigurations",
+  "scripts": {
+    "start": "serve .",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "serve": "^14.2.4"
+  }
+}

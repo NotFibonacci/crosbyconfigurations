@@ -1,9 +1,52 @@
 # CrosbyConfigurations
 
-Static portfolio site for CrosbyConfigurations, hosted on Netlify.
+Portfolio and client site for CrosbyConfigurations: quote builders, savings calculators, product configurators, booking flows and dashboards for small businesses. Every demo on the page is live and switches between three industries, each with its own layout, palette and fonts.
 
-- `index.html` is the whole site (styles and scripts inline). three.js and Google Fonts load from public CDNs.
-- The contact form uses Netlify Forms (form name `contact`). Submissions appear under Forms in the Netlify project.
-- `netlify.toml` sets security and cache headers. No build step.
+**Live:** https://crosbyconfigurations.netlify.app
 
-Deploy: push to the connected repo, or run `netlify deploy --prod --dir .` from this folder.
+## How it's built
+
+- **One file.** `index.html` holds all markup, styles and scripts. No framework and no build step, so a deploy is a single upload.
+- **3D.** Three.js (from a CDN) powers the moving-truck, cabinet and tile demos. Everything else is plain DOM and SVG.
+- **Forms.** The contact form uses Netlify Forms (`name="contact"`) with a honeypot field. If a submission fails, the visitor gets their message back to copy, plus a prefilled email link, so no enquiry is lost.
+- **Accessibility.** Real HTML text, keyboard-operable tabs and toggles, visible focus rings, and `prefers-reduced-motion` support.
+- **Headers.** `netlify.toml` sets security headers (nosniff, frame options, referrer and permissions policies) and cache rules.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `index.html` | The whole site |
+| `404.html` | Not-found page |
+| `netlify.toml` | Publish settings and headers |
+| `sitemap.xml`, `robots.txt` | Search engines |
+| `og.png`, `favicon.svg` | Share image and icon |
+| `tests/smoke.spec.mjs` | Browser smoke tests (Playwright) |
+
+## Run it locally
+
+Open `index.html` in a browser, or serve the folder:
+
+```sh
+npx serve .
+```
+
+## Tests
+
+Smoke tests run in Chromium on desktop and an iPhone-sized viewport. They check that the page loads without script errors, every nav link points at a real section, the contact form is wired for Netlify, the quote builder produces a price, and nothing overflows sideways on a phone.
+
+```sh
+npm install
+npx playwright install chromium
+npm test
+```
+
+They also run on every push and pull request through GitHub Actions (`.github/workflows/test.yml`).
+
+## Deploy
+
+The site is hosted on Netlify. Upload the folder on the project's Deploys page, or run:
+
+```sh
+netlify deploy --prod --dir .
+```

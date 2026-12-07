@@ -1130,6 +1130,47 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;p
  .tb{grid-template-columns:1fr 1fr}.tb>div:nth-child(3n){border-right:1px solid var(--rule)}.tb>div:nth-child(2n){border-right:0}
 }
 @media (max-width:600px){.bar{grid-template-columns:5.5em minmax(0,1fr) 5em}.rig{height:330px;margin-top:-10px}.tag em{display:none}.l0 .tag,.l1 .tag{display:none}nav .btn{display:none}.mark{font-size:20px}}
+/* case studies + hiring band */
+.cases-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin:clamp(56px,7vw,96px) 0 clamp(20px,3vw,32px);padding-top:24px;border-top:1.5px solid var(--ink)}
+.cases-head h3{font:900 clamp(30px,3.4vw,44px)/1 var(--disp);font-stretch:70%;margin:0}
+.cases-head p{margin:0;max-width:34em}
+.cases{display:grid;gap:clamp(18px,2.5vw,32px)}
+.case{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,2fr);background:var(--panel);border:1.5px solid var(--ink)}
+.case>header{padding:24px;border-right:1.5px solid var(--ink);display:flex;flex-direction:column;gap:10px}
+.case .cn{font:900 52px/1 var(--disp);font-stretch:70%;color:var(--orange)}
+.case h4{font:900 clamp(24px,2.4vw,32px)/1.02 var(--disp);font-stretch:70%;margin:0}
+.case>header p{margin:0;color:var(--mute);font-size:14px}
+.case .cl{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:12px}
+.case .cl a{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--orange);text-decoration:none}
+.case .cl a:hover{text-decoration:underline}
+.case .cl svg{width:16px;height:16px;flex:none}
+.case dl{margin:0}
+.case dl>div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:16px 24px;border-bottom:1px solid var(--rule)}
+.case dl>div:last-child{border-bottom:0}
+.case dt{font:600 12px/1.6 var(--text);text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.case dd{margin:0;font-size:16px;line-height:1.6}
+.case .hard{background:var(--tint)}
+.case .hard dt{color:var(--orange)}
+.hire-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.hire-grid h2{margin-bottom:20px}
+.hire-grid .lede{margin:0 0 28px}
+.hire-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hire-facts{margin:0;background:var(--panel);border:1.5px solid var(--ink)}
+.hire-facts>div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:16px 22px;border-bottom:1px solid var(--rule)}
+.hire-facts>div:last-child{border-bottom:0}
+.hire-facts dt{font:600 12px/1.6 var(--text);text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.hire-facts dd{margin:0;font-size:16px}
+.hire-facts a{color:var(--orange);font-weight:600}
+footer .links-f{display:flex;gap:22px;flex-wrap:wrap}
+footer .links-f a{color:#fff;text-decoration:none;font-weight:600}
+footer .links-f a:hover{text-decoration:underline}
+@media (max-width:900px){
+ .case{grid-template-columns:minmax(0,1fr)}
+ .case>header{border-right:0;border-bottom:1.5px solid var(--ink)}
+ .case .cl{flex-direction:row;flex-wrap:wrap;gap:18px}
+ .case dl>div,.hire-facts>div{grid-template-columns:minmax(0,1fr);gap:4px}
+ .hire-grid{grid-template-columns:minmax(0,1fr)}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -1139,10 +1180,10 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;p
  <div class="wrap">
   <nav aria-label="Main">
    <a class="mark" href="#top" aria-label="CrosbyConfigurations home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13z" fill="none" stroke="#fff" stroke-width="2"/><path d="M16 2v13L3 9.5M16 15l13-5.5M16 15v15" fill="none" stroke="#fff" stroke-width="2"/><circle cx="16" cy="15" r="3" fill="#ff5b1f"/></svg><span class="wm">Crosby<b>Configurations</b></span></a>
-   <div class="links"><a href="#work">Client builds</a><a href="#about">About</a><a href="#tools">Tools</a><a href="#estimate">Pricing</a><a href="#faq">Questions</a></div>
+   <div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#tools">Tools</a><a href="#estimate">Pricing</a><a href="#hire">Hire me</a></div>
    <a class="btn o nav-cta" href="#start">Start a project</a>
    <button class="menu-b" id="menu-b" type="button" aria-expanded="false" aria-controls="m-menu">Menu</button>
-   <div class="m-menu" id="m-menu" hidden><a href="#work">Client builds</a><a href="#about">About</a><a href="#tools">Tools</a><a href="#estimate">Pricing</a><a href="#faq">Questions</a><a class="btn o" href="#start">Start a project</a></div>
+   <div class="m-menu" id="m-menu" hidden><a href="#work">Work</a><a href="#about">About</a><a href="#tools">Tools</a><a href="#estimate">Pricing</a><a href="#hire">Hire me</a><a class="btn o" href="#start">Start a project</a></div>
   </nav>
   <div class="hero-grid">
    <div>
@@ -1181,7 +1222,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;p
 
 <section class="band" id="work"><div class="wrap">
  <div class="head">
-  <div><h2>Live client builds.</h2><p class="hn-tools">Both are live. Go and play with them.</p></div>
+  <div><h2>Live builds.</h2><p class="hn-tools">Both are live. Go and play with them, then read how they were made.</p></div>
   <p class="lede mute">Two Maryland contractors with very different personalities. Each site is built around one interactive centrepiece that does the explaining before the phone rings.</p>
  </div>
  <div class="sheets">
@@ -1201,6 +1242,43 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;p
     <div class="desc">A mascot-led brand with a draggable 3D egress window that explains code on tap, a window visualizer, online booking and guides for landlords and contractors.</div>
    </div>
   </a>
+ </div>
+
+ <div class="cases-head"><h3>Case studies</h3><p class="mute">The problem, my part in it, the stack, the one decision that shaped each build, and what I'd do next.</p></div>
+ <div class="cases">
+  <article class="case" aria-labelledby="cs1">
+   <header><span class="cn" aria-hidden="true">01</span><h4 id="cs1">Community Improvement Group</h4><p>Home remodeler, Maryland</p>
+    <div class="cl"><a href="https://theciggroup.com" target="_blank" rel="noopener">theciggroup.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></header>
+   <dl>
+    <div><dt>Problem</dt><dd>The old site was a template with a photo gallery and a booking calendar. It couldn't answer the two things homeowners actually call about: what could my house become, and roughly what will it cost?</dd></div>
+    <div><dt>My role</dt><dd>Sole designer and developer: concept, 3D model, pricing logic from the owner's price guide, copy, SEO, forms, redirects from the old site, and launch.</dd></div>
+    <div><dt>Stack</dt><dd>Astro (static, 27 pages), Three.js with custom shaders, GSAP, Netlify Forms, Playwright for browser and phone testing.</dd></div>
+    <div class="hard"><dt>The hard call</dt><dd>I dropped React Three Fiber and wrote the 3D in plain Three.js, loaded as one chunk after the page is up. The model is procedural, so React would have added about 75&nbsp;KB and hydration for nothing. The page paints as HTML with 2.3&nbsp;KB of JavaScript, every form works with JavaScript off, and the 174&nbsp;KB 3D chunk loads only on devices that can run it. Each build animates a single shader value, so it costs no CPU per frame.</dd></div>
+    <div><dt>Next</dt><dd>Stop room labels overlapping on the phone floor plan, add a share image, and run frame-rate tests on low-end phones.</dd></div>
+   </dl>
+  </article>
+  <article class="case" aria-labelledby="cs2">
+   <header><span class="cn" aria-hidden="true">02</span><h4 id="cs2">Captain Egress</h4><p>Egress windows, Central Maryland</p>
+    <div class="cl"><a href="https://captainegress.com" target="_blank" rel="noopener">captainegress.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></header>
+   <dl>
+    <div><dt>Problem</dt><dd>An egress window is a code-driven purchase. Homeowners, landlords and contractors want to understand the rules before they'll trust a price or book a visit.</dd></div>
+    <div><dt>My role</dt><dd>Site design and build, plus a 30-second launch ad in vertical and widescreen.</dd></div>
+    <div><dt>Stack</dt><dd>Static site on Netlify with an interactive 3D window model; the ad is built in Remotion.</dd></div>
+    <div class="hard"><dt>The hard call</dt><dd>Teach the code with a model, not a page of rules: a 3D window you can drag, which explains each requirement when you tap it. For the ad, I generated the music in code so there is nothing to license, and cut both formats from one timeline so they can't drift apart.</dd></div>
+    <div><dt>Next</dt><dd>Move the source into a Git repo so every push deploys, and finish moving the domain's DNS to Netlify without touching its email records.</dd></div>
+   </dl>
+  </article>
+  <article class="case" aria-labelledby="cs3">
+   <header><span class="cn" aria-hidden="true">03</span><h4 id="cs3">This site</h4><p>CrosbyConfigurations</p>
+    <div class="cl"><a href="#tools">Try the tools <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></header>
+   <dl>
+    <div><dt>Problem</dt><dd>Nobody buys a quote builder from a description. Small businesses need to use one, priced for their own trade, before it makes sense.</dd></div>
+    <div><dt>My role</dt><dd>Everything: design, the ten working demos, copy, the cost estimator and the contact form.</dd></div>
+    <div><dt>Stack</dt><dd>One hand-written HTML file with no build step, Three.js for the 3D demos, Netlify Forms.</dd></div>
+    <div class="hard"><dt>The hard call</dt><dd>Each demo switches between three businesses, and each gets its own layout, palette and fonts rather than a colour swap. That made the page heavier, but it shows what a custom build means. I kept it to one file so a deploy is a single drag and drop, and if the form ever fails to send, the visitor gets their message back to copy plus an email link, so no enquiry is lost.</dd></div>
+    <div><dt>Next</dt><dd>Publish the source as a repo with a README and automated smoke tests, and move the site to its own domain.</dd></div>
+   </dl>
+  </article>
  </div>
 </div></section>
 
@@ -1543,9 +1621,28 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;p
 </div></section>
 
 <div class="est-mini" id="est-mini" aria-hidden="true"><span>Your estimate <b id="e-mini"></b></span><a class="btn o" href="#e-card">See breakdown</a></div>
+<section class="band" id="hire"><div class="wrap hire-grid">
+ <div>
+  <h2>Hiring for a remote team?</h2>
+  <p class="lede mute">I'm open to remote web developer roles as well as client projects. Everything on this page, and both live builds, is my own work from first sketch to launch. I write things down, test on real phones, and keep a log of every decision so anyone can pick up where I left off.</p>
+  <div class="hire-cta">
+   <a class="btn o" href="https://www.linkedin.com/in/bailey-crosby-079767193/" target="_blank" rel="noopener">LinkedIn and résumé</a>
+   <a class="btn" href="https://github.com/NotFibonacci" target="_blank" rel="noopener">GitHub</a>
+  </div>
+ </div>
+ <dl class="hire-facts">
+  <div><dt>Name</dt><dd>Bailey Crosby</dd></div>
+  <div><dt>Time zone</dt><dd>US Eastern (ET)</dd></div>
+  <div><dt>Looking for</dt><dd>Remote web developer roles: front end, interactive and 3D, conversion tools</dd></div>
+  <div><dt>Email</dt><dd><a href="mailto:baileycrosby99@gmail.com">baileycrosby99@gmail.com</a></dd></div>
+  <div><dt>Résumé</dt><dd><a href="https://www.linkedin.com/in/bailey-crosby-079767193/" target="_blank" rel="noopener">On LinkedIn</a></dd></div>
+  <div><dt>Code</dt><dd><a href="https://github.com/NotFibonacci" target="_blank" rel="noopener">github.com/NotFibonacci</a></dd></div>
+ </dl>
+</div></section>
+
 <footer><div class="wrap">
  <div class="big" aria-hidden="true">CrosbyConfigurations</div>
- <div class="row"><span>Websites and tools, configured to sell.</span><span>© 2026 CrosbyConfigurations</span></div>
+ <div class="row"><span>Websites and tools, configured to sell.</span><span class="links-f"><a href="mailto:baileycrosby99@gmail.com">Email</a><a href="https://github.com/NotFibonacci" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/bailey-crosby-079767193/" target="_blank" rel="noopener">LinkedIn</a><a href="#hire">Hire me</a></span><span>© 2026 CrosbyConfigurations</span></div>
  <p class="fine">Designed and built in-house, using modern development tools for testing and debugging. Every page, number and line of copy is checked before launch.</p>
 </div></footer>
 
