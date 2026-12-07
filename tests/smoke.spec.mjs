@@ -42,3 +42,19 @@ test.describe('CrosbyConfigurations smoke tests', () => {
     expect(overflow).toBeLessThanOrEqual(0);
   });
 });
+
+test.describe('Content checks', () => {
+  test('headline words are separated for screen readers and search', async ({ page }) => {
+    await page.goto('/');
+    const text = (await page.locator('h1').textContent()).replace(/\s+/g, ' ').trim();
+    expect(text).toBe('Websites, configured to sell.');
+  });
+
+  test('icons and canonical point at the live site', async ({ page, request }) => {
+    await page.goto('/');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://crosbyconfig.netlify.app/');
+    for (const path of ['/favicon.ico', '/favicon.svg', '/apple-touch-icon.png']) {
+      expect((await request.get(path)).status()).toBe(200);
+    }
+  });
+});

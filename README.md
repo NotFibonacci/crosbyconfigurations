@@ -20,7 +20,8 @@ Portfolio and client site for CrosbyConfigurations: quote builders, savings calc
 | `404.html` | Not-found page |
 | `netlify.toml` | Publish settings and headers |
 | `sitemap.xml`, `robots.txt` | Search engines |
-| `og.png`, `favicon.svg` | Share image and icon |
+| `og.png` | Share image |
+| `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Browser and home-screen icons |
 | `tests/smoke.spec.mjs` | Browser smoke tests (Playwright) |
 
 ## Run it locally
@@ -33,7 +34,7 @@ npx serve .
 
 ## Tests
 
-Smoke tests run in Chromium on desktop and an iPhone-sized viewport. They check that the page loads without script errors, every nav link points at a real section, the contact form is wired for Netlify, the quote builder produces a price, and nothing overflows sideways on a phone.
+Smoke tests run in Chromium on desktop and an iPhone-sized viewport. They check that the page loads without script errors, the headline reads correctly, the icons and canonical address are right, every nav link points at a real section, the contact form is wired for Netlify, the quote builder produces a price, and nothing overflows sideways on a phone.
 
 ```sh
 npm install
