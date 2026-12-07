@@ -2,7 +2,7 @@
 
 Portfolio and client site for CrosbyConfigurations: quote builders, savings calculators, product configurators, booking flows and dashboards for small businesses. Every demo on the page is live and switches between three industries, each with its own layout, palette and fonts.
 
-**Live:** https://crosbyconfigurations.netlify.app
+**Live:** https://crosbyconfig.netlify.app
 
 ## How it's built
 

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://crosbyconfigurations.netlify.app/sitemap.xml
+Sitemap: https://crosbyconfig.netlify.app/sitemap.xml
