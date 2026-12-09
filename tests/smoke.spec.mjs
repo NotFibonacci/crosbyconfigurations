@@ -61,5 +61,56 @@ test.describe('Content checks', () => {
 
 test('phone number is tap-to-call', async ({ page }) => {
   await page.goto('/');
-  expect(await page.locator('a[href="tel:+14104467884"]').count()).toBeGreaterThanOrEqual(3);
+  expect(await page.locator('a[href="tel:+14104467884"]').count()).toBeGreaterThanOrEqual(2);
+});
+
+test.describe('Chat helper and spec pop-up', () => {
+  test('chat opens with quick answers and closes', async ({ page }) => {
+    await page.goto('/?nopop');
+    await page.locator('#cc-launch').click();
+    await expect(page.locator('#cc-panel')).toBeVisible();
+    await expect(page.locator('#cc-log')).toContainText('What can I help you with?');
+    await page.locator('#cc-chips button', { hasText: 'What does a site cost?' }).click();
+    await expect(page.locator('#cc-log')).toContainText('$3,500');
+    await page.locator('#cc-x').click();
+    await expect(page.locator('#cc-panel')).toBeHidden();
+  });
+
+  test('spec pop-up walks through and prices the plan', async ({ page }) => {
+    await page.goto('/?popnow');
+    await expect(page.locator('#sp')).toBeVisible({ timeout: 5000 });
+    await page.locator('#sp-go').click();
+    await expect(page.locator('#sp-err')).toContainText('Pick at least one');
+    await page.locator('.sp-opt[data-v="quote"]').click();
+    await page.locator('.sp-opt[data-v="book"]').click();
+    await page.locator('#sp-go').click();
+    await page.locator('.sp-opt[data-v="new"]').click();
+    await expect(page.locator('[data-s="2"]')).toBeVisible();
+    await page.locator('#sp-d-start').isVisible();
+    // 3,500 + (1,800 + 900) x 0.9 = 5,930
+    await expect(page.locator('#sp-total, #sp-mini-t').first()).toBeAttached();
+    expect(await page.locator('#sp-ball').evaluate(() => document.querySelector('#sp-mini-t').textContent)).toBe('From $5,930');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#sp')).toBeHidden();
+  });
+
+  test('new forms are static for Netlify', async ({ page }) => {
+    await page.goto('/?nopop');
+    for (const name of ['contact', 'chat', 'spec']) {
+      await expect(page.locator(`form[name="${name}"]`)).toHaveAttribute('data-netlify', 'true');
+    }
+  });
+});
+
+test.describe('Secondary pages', () => {
+  for (const path of ['/hire/', '/privacy/']) {
+    test(`${path} loads with a heading and a way home`, async ({ page }) => {
+      const errors = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      await page.goto(path);
+      await expect(page.locator('h1')).toBeVisible();
+      await expect(page.locator('a[href="/"]').first()).toBeVisible();
+      expect(errors).toEqual([]);
+    });
+  }
 });

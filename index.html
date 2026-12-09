@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CrosbyConfigurations: quote builders, configurators and websites for growing businesses</title>
-<meta name="description" content="Custom quote builders, savings calculators, product configurators, booking widgets and website redesigns. Live builds for Maryland contractors, working demos for 30 kinds of business, and fixed prices.">
+<meta name="description" content="Custom quote builders, savings calculators, product configurators, booking widgets and website redesigns. Remote, for businesses anywhere in the US. Working demos for 30 kinds of business and fixed prices.">
 <meta name="theme-color" content="#0a0e2a">
 <link rel="canonical" href="https://crosbyconfig.netlify.app/">
 <meta property="og:type" content="website">
@@ -19,6 +19,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "CrosbyConfigurations", "url": "https://crosbyconfig.netlify.app/", "image": "https://crosbyconfig.netlify.app/og.png", "description": "Custom quote builders, calculators, product configurators, booking tools and websites for small businesses. Remote, serving businesses across the United States.", "telephone": "+1-410-446-7884", "email": "baileycrosby99@gmail.com", "areaServed": {"@type": "Country", "name": "United States"}, "founder": {"@type": "Person", "name": "Bailey Crosby", "sameAs": ["https://www.linkedin.com/in/bailey-crosby-079767193/", "https://github.com/NotFibonacci"]}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
@@ -1188,7 +1189,133 @@ footer .links-f a:hover{text-decoration:underline}
  .case dl>div,.hire-facts>div{grid-template-columns:minmax(0,1fr);gap:4px}
  .hire-grid{grid-template-columns:minmax(0,1fr)}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* ---------- chat helper + spec popup ---------- */
+.cc-chat{position:fixed;right:clamp(14px,2vw,26px);bottom:clamp(14px,2vw,26px);z-index:80;font:16px/1.45 var(--text);color:var(--ink)}
+.cc-chat.is-away .cc-launch{transform:translateY(140%);opacity:0;pointer-events:none}
+.cc-launch{display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border-radius:999px;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);box-shadow:5px 5px 0 var(--orange);cursor:pointer;font:inherit;text-align:left;transition:transform .25s,opacity .25s,box-shadow .2s}
+.cc-launch:hover{box-shadow:7px 7px 0 var(--orange);transform:translate(-1px,-1px)}
+.cc-launch img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--panel);box-shadow:0 0 0 1.5px var(--ink)}
+.cc-av{position:relative;flex:none;display:block}
+.cc-av::after{content:"";position:absolute;right:0;bottom:1px;width:11px;height:11px;border-radius:50%;background:#1fbf6a;border:2px solid var(--panel)}
+.cc-lt b{display:block;font:800 17px/1.15 var(--disp);font-stretch:80%}
+.cc-lt small{display:block;font-size:12.5px;color:var(--mute)}
+.cc-panel{position:absolute;right:0;bottom:0;width:min(380px,calc(100vw - 28px));height:min(580px,calc(100svh - 40px));display:flex;flex-direction:column;background:var(--panel);border:1.5px solid var(--ink);box-shadow:8px 8px 0 var(--orange);overflow:hidden}
+.cc-panel[hidden]{display:none}
+.cc-head{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;background:var(--cobalt);color:#fff;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:18px 18px}
+.cc-head img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #fff}
+.cc-head b{display:block;font:800 18px/1.1 var(--disp);font-stretch:80%}
+.cc-head small{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#dfe5ff}
+.cc-head small i{width:8px;height:8px;border-radius:50%;background:#1fbf6a;flex:none}
+.cc-x{margin-left:auto;width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;font:400 22px/1 var(--text);cursor:pointer}
+.cc-x:hover{background:rgba(255,255,255,.15)}
+.cc-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--paper)}
+.cc-msg{max-width:88%;padding:10px 13px;font-size:15px;line-height:1.5;border:1.5px solid var(--ink);background:var(--panel)}
+.cc-msg.me{align-self:flex-end;background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cc-msg.bot{align-self:flex-start;border-radius:0 12px 12px 12px}
+.cc-msg.me{border-radius:12px 0 12px 12px}
+.cc-msg a{color:var(--orange);font-weight:600}
+.cc-msg .cc-act{display:inline-flex;margin-top:8px;padding:7px 12px;border-radius:999px;background:var(--orange);color:#fff;text-decoration:none;font-weight:600;font-size:14px;border:0;cursor:pointer;font-family:inherit}
+.cc-typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;border:1.5px solid var(--ink);border-radius:0 12px 12px 12px;background:var(--panel)}
+.cc-typing i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:ccDot 1s infinite}
+.cc-typing i:nth-child(2){animation-delay:.15s}.cc-typing i:nth-child(3){animation-delay:.3s}
+@keyframes ccDot{0%,60%,100%{opacity:.25;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.cc-chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-top:1px solid var(--rule);background:var(--panel)}
+.cc-chips:empty{display:none}
+.cc-chips.compact{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.cc-chips.compact::-webkit-scrollbar{display:none}
+.cc-chips.compact button{flex:none}
+.cc-chips button{padding:7px 12px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 13.5px/1.2 var(--text);cursor:pointer}
+.cc-chips button:hover{background:var(--ink);color:var(--paper)}
+.cc-form{display:flex;gap:8px;padding:10px 12px 12px;border-top:1.5px solid var(--ink);background:var(--panel);align-items:flex-end}
+.cc-form textarea,.cc-form input[type=email]{flex:1;min-height:44px;max-height:110px;resize:none;padding:11px 12px;border:1.5px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink);font:15px/1.4 var(--text)}
+.cc-form button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--orange);color:#fff;cursor:pointer;display:grid;place-items:center}
+.cc-form button svg{width:20px;height:20px}
+.cc-form button:disabled{opacity:.5;cursor:default}
+.cc-note{margin:0;padding:0 12px 10px;font-size:11.5px;color:var(--mute);background:var(--panel)}
+.cc-note a{color:inherit}
+.cc-hp{position:absolute!important;left:-9999px!important}
+
+/* spec popup */
+.sp-wrap{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:rgba(10,14,42,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity .3s}
+.sp-wrap[hidden]{display:none}
+.sp-wrap.on{opacity:1}
+.sp{position:relative;width:min(980px,100%);max-height:calc(100svh - 40px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:var(--panel);border:1.5px solid var(--ink);box-shadow:12px 12px 0 var(--orange);overflow:hidden;color:var(--ink);transform:translateY(18px) scale(.98);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.sp-wrap.on .sp{transform:none}
+.sp-x{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);font:400 24px/1 var(--text);cursor:pointer}
+.sp-main{display:flex;flex-direction:column;min-height:0;overflow-y:auto;padding:clamp(22px,3vw,36px)}
+.sp-who{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding-right:44px}
+.sp-who img{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--panel);box-shadow:0 0 0 1.5px var(--ink),3px 3px 0 var(--orange)}
+.sp-who p{margin:0;font-size:15px;line-height:1.45;padding:10px 13px;border:1.5px solid var(--ink);border-radius:0 12px 12px 12px;background:var(--paper)}
+.sp-main.past .sp-who{display:none}
+.sp-step{display:none}
+.sp-step.on{display:block;animation:spIn .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes spIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.sp-k{font:600 12px/1 var(--text);text-transform:uppercase;letter-spacing:.1em;color:var(--orange);margin:0 0 8px}
+.sp-step h2{font:900 clamp(28px,3.4vw,40px)/1 var(--disp);font-stretch:70%;margin:0 0 6px}
+.sp-step .sp-sub{margin:0 0 18px;color:var(--mute);font-size:15px}
+.sp-opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.sp-opts.one{grid-template-columns:minmax(0,1fr)}
+.sp-opt{display:flex;align-items:center;gap:12px;min-height:58px;padding:12px 14px;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);text-align:left;font:600 15px/1.25 var(--text);cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
+.sp-opt:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+.sp-opt small{display:block;font-weight:400;font-size:12.5px;color:var(--mute);margin-top:2px}
+.sp-opt .bx{flex:none;width:22px;height:22px;border:1.5px solid var(--ink);display:grid;place-items:center}
+.sp-opt[data-single] .bx{border-radius:50%}
+.sp-opt[aria-pressed=true]{background:var(--tint);box-shadow:3px 3px 0 var(--orange);transform:translate(-2px,-2px)}
+.sp-opt[aria-pressed=true] .bx{background:var(--orange);border-color:var(--orange)}
+.sp-opt[aria-pressed=true] .bx::after{content:"";width:9px;height:5px;border:2.4px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.sp-f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 12px}
+.sp-f label{display:block;font:600 13px/1.2 var(--text);margin:0 0 6px}
+.sp-f .full{grid-column:1/-1}
+.sp-f input,.sp-f textarea{width:100%;min-height:46px;padding:11px 12px;border:1.5px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink);font:15px/1.4 var(--text)}
+.sp-f textarea{min-height:72px;resize:vertical}
+.sp-err{min-height:1.4em;margin:10px 0 0;color:#c2300a;font-weight:600;font-size:14px}
+.sp-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:20px}
+.sp-ruler{display:flex;gap:6px;align-items:center}
+.sp-ruler i{width:28px;height:6px;background:var(--rule);transition:background .25s}
+.sp-ruler i.on{background:var(--orange)}
+.sp-ruler span{margin-left:8px;font-size:13px;color:var(--mute)}
+.sp-btns{display:flex;gap:8px}
+.sp-back{min-height:48px;padding:0 16px;border:0;background:transparent;color:var(--ink);font:600 15px var(--text);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.sp-back[hidden]{display:none}
+.sp-go{min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--orange);background:var(--orange);color:#fff;font:600 16px var(--text);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.sp-go:disabled{opacity:.45;cursor:default}
+.sp-note{margin:12px 0 0;font-size:12px;color:var(--mute)}
+.sp-note a{color:inherit}
+/* the spec sheet */
+.sp-sheet{position:relative;padding:clamp(22px,3vw,34px);background:var(--cobalt);color:#fff;background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:22px 22px;display:flex;flex-direction:column;min-height:0;overflow-y:auto}
+.sp-sheet h3{font:400 14px/1 "Saira Stencil One",var(--disp);letter-spacing:.08em;margin:0 0 4px;color:#b8c6ff}
+.sp-sheet .sp-pn{font:900 30px/1 var(--disp);font-stretch:70%;margin:0 0 18px}
+.sp-tb{border:1.5px solid rgba(255,255,255,.75);background:rgba(10,14,42,.25)}
+.sp-tb>div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.3);font-size:14px}
+.sp-tb>div:last-child{border-bottom:0}
+.sp-tb dt{font:600 11px/1.6 var(--text);text-transform:uppercase;letter-spacing:.08em;color:#b8c6ff}
+.sp-tb dd{margin:0;min-height:1.4em}
+.sp-tb dd.empty{color:rgba(255,255,255,.4)}
+.sp-parts{display:flex;flex-wrap:wrap;gap:6px}
+.sp-parts span{padding:3px 9px;border:1.5px solid #fff;font-size:12.5px;font-weight:600;animation:spSnap .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes spSnap{from{opacity:0;transform:translateY(-10px) rotate(-4deg)}to{opacity:1;transform:none}}
+.sp-total{margin-top:18px;padding:14px;border:1.5px dashed rgba(255,255,255,.75)}
+.sp-total small{display:block;font-size:12px;color:#b8c6ff;text-transform:uppercase;letter-spacing:.08em}
+.sp-total b{display:block;font:900 40px/1.05 var(--disp);font-stretch:72%;margin:4px 0}
+.sp-total p{margin:0;font-size:12.5px;color:#dfe5ff}
+.sp-done{text-align:left}
+.sp-done h2{margin-bottom:10px}
+@media (max-width:820px){
+ .sp-wrap{padding:0;place-items:end stretch}
+ .sp{grid-template-columns:minmax(0,1fr);max-height:92svh;box-shadow:none;border-width:1.5px 0 0}
+ .sp-sheet{display:none}
+ .sp-opts,.sp-f{grid-template-columns:minmax(0,1fr)}
+ .sp-mini{display:flex!important}
+}
+.sp-mini{display:none;margin:0 0 14px;padding:10px 12px;background:var(--cobalt);color:#fff;font-size:13.5px;justify-content:space-between;gap:10px;align-items:center}
+.sp-mini b{font:900 22px/1 var(--disp);font-stretch:72%}
+@media (max-width:600px){
+ .cc-launch{padding:6px}
+ .cc-lt{display:none}
+ .cc-panel{position:fixed;right:10px;left:10px;bottom:10px;width:auto;height:min(560px,calc(100svh - 20px))}
+}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.sp-step.on,.sp-parts span,.cc-typing i{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1197,10 +1324,10 @@ footer .links-f a:hover{text-decoration:underline}
  <div class="wrap">
   <nav aria-label="Main">
    <a class="mark" href="#top" aria-label="CrosbyConfigurations home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13z" fill="none" stroke="#fff" stroke-width="2"/><path d="M16 2v13L3 9.5M16 15l13-5.5M16 15v15" fill="none" stroke="#fff" stroke-width="2"/><circle cx="16" cy="15" r="3" fill="#ff5b1f"/></svg><span class="wm">Crosby<b>Configurations</b></span></a>
-   <div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#tools">Tools</a><a href="#estimate">Pricing</a><a href="#hire">Hire me</a></div>
+   <div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#tools">Tools</a><a href="#estimate">Pricing</a><a href="#faq">Questions</a></div>
    <a class="btn o nav-cta" href="#start">Start a project</a>
    <button class="menu-b" id="menu-b" type="button" aria-expanded="false" aria-controls="m-menu">Menu</button>
-   <div class="m-menu" id="m-menu" hidden><a href="#work">Work</a><a href="#about">About</a><a href="#tools">Tools</a><a href="#estimate">Pricing</a><a href="#hire">Hire me</a><a class="btn o" href="#start">Start a project</a></div>
+   <div class="m-menu" id="m-menu" hidden><a href="#work">Work</a><a href="#about">About</a><a href="#tools">Tools</a><a href="#estimate">Pricing</a><a href="#faq">Questions</a><a class="btn o" href="#start">Start a project</a></div>
   </nav>
   <div class="hero-grid">
    <div>
@@ -1291,7 +1418,7 @@ footer .links-f a:hover{text-decoration:underline}
     <div><dt>My role</dt><dd>Sole designer and developer: concept, 3D model, pricing logic from the owner's price guide, copy, SEO, forms, redirects from the old site, and launch.</dd></div>
     <div><dt>Stack</dt><dd>Astro (static, 27 pages), Three.js with custom shaders, GSAP, Netlify Forms, Playwright for browser and phone testing.</dd></div>
     <div class="hard"><dt>The hard call</dt><dd>I dropped React Three Fiber and wrote the 3D in plain Three.js, loaded as one chunk after the page is up. The model is procedural, so React would have added about 75&nbsp;KB and hydration for nothing. The page paints as HTML with 2.3&nbsp;KB of JavaScript, every form works with JavaScript off, and the 174&nbsp;KB 3D chunk loads only on devices that can run it. Each build animates a single shader value, so it costs no CPU per frame.</dd></div>
-    <div><dt>Next</dt><dd>Stop room labels overlapping on the phone floor plan, add a share image, and run frame-rate tests on low-end phones.</dd></div>
+    <div><dt>Next</dt><dd>Share images, so a homeowner can send the project they designed to a partner before booking.</dd></div>
    </dl>
   </article>
   <article class="case" aria-labelledby="cs2">
@@ -1302,7 +1429,8 @@ footer .links-f a:hover{text-decoration:underline}
     <div><dt>My role</dt><dd>Site design and build, plus a 30-second launch ad in vertical and widescreen.</dd></div>
     <div><dt>Stack</dt><dd>Static site on Netlify with an interactive 3D window model; the ad is built in Remotion.</dd></div>
     <div class="hard"><dt>The hard call</dt><dd>Teach the code with a model, not a page of rules: a 3D window you can drag, which explains each requirement when you tap it. For the ad, I generated the music in code so there is nothing to license, and cut both formats from one timeline so they can't drift apart.</dd></div>
-    <div><dt>Next</dt><dd>Move the source into a Git repo so every push deploys, and finish moving the domain's DNS to Netlify without touching its email records.</dd></div>
+    <div class="hard"><dt>Results</dt><dd>Organic leads are up 12% since the relaunch, and 8% of those leads found Captain Egress through AI assistants like ChatGPT.</dd></div>
+    <div><dt>Next</dt><dd>More guides answering the questions homeowners ask before they call, built on the searches that already bring in leads.</dd></div>
    </dl>
   </article>
   <article class="case" aria-labelledby="cs3">
@@ -1313,7 +1441,7 @@ footer .links-f a:hover{text-decoration:underline}
     <div><dt>My role</dt><dd>Everything: design, the ten working demos, copy, the cost estimator and the contact form.</dd></div>
     <div><dt>Stack</dt><dd>One hand-written HTML file with no build step, Three.js for the 3D demos, Netlify Forms.</dd></div>
     <div class="hard"><dt>The hard call</dt><dd>Each demo switches between three businesses, and each gets its own layout, palette and fonts rather than a color swap. That made the page heavier, but it shows what a custom build means. I kept it to one file so a deploy is a single drag and drop, and if the form ever fails to send, the visitor gets their message back to copy plus an email link, so no inquiry is lost.</dd></div>
-    <div><dt>Next</dt><dd>Move the site to its own domain, and add visual regression tests to the smoke tests that already run on every push.</dd></div>
+    <div><dt>Next</dt><dd>Visual regression tests alongside the smoke tests that already run on every push.</dd></div>
    </dl>
   </article>
  </div>
@@ -1331,6 +1459,7 @@ footer .links-f a:hover{text-decoration:underline}
  <div class="promises">
   <h2>Working with me.</h2>
   <ul>
+   <li><b>Anywhere in the US.</b>Everything runs remotely: calls, previews and launch. Location doesn't matter.</li>
    <li><b>You talk to me.</b>No account managers, no handoffs, no ticket queue.</li>
    <li><b>Straight answers, fast.</b>A reply within one working day, usually much sooner.</li>
    <li><b>Fixed prices.</b>The number we agree on is the number you pay.</li>
@@ -1400,7 +1529,7 @@ footer .links-f a:hover{text-decoration:underline}
     <div class="ba sk-ba" id="ba">
      <div class="old">
       <div class="o-mq bo1"></div>
-      <h4>Welcome to <span class="bo2"></span>!!!</h4>
+      <h4>Welcome to <span class="bo2">Bob's Plumbing</span>!!!</h4>
       <div class="nv"><a>Home</a> | <a>About Us</a> | <a>Services</a> | <a>Coupons</a> | <a>Testimonials</a> | <a>Contact</a></div>
       <table class="o-t"><tr><td class="o-side"><b>Our Services</b><br><span class="bo3"></span><br><br><span class="o-gif">[ UNDER CONSTRUCTION ]</span></td><td><p class="bo4"></p><div class="bx"><b>NEW!!</b> <span class="bo5"></span></div></td></tr></table>
       <p class="o-ft">Best viewed in Internet Explorer 6 at 800x600. You are visitor number <span>004213</span></p>
@@ -1498,7 +1627,7 @@ footer .links-f a:hover{text-decoration:underline}
      <div class="lu-page lu-before" id="lu-0" hidden>
       <header><b class="bu"></b><span>Home &nbsp; Shop &nbsp; About &nbsp; Blog &nbsp; Contact &nbsp; Cart</span></header>
       <div class="ph">Hero image</div>
-      <h6>Welcome to <span class="bn2"></span></h6>
+      <h6>Welcome to <span class="bn2">Lumen Skin</span></h6>
       <p class="bbp"></p>
       <span class="b">Shop all</span><p class="sm">Free shipping on orders over $60</p>
      </div>
@@ -1610,6 +1739,9 @@ footer .links-f a:hover{text-decoration:underline}
 <section class="band" id="faq"><div class="wrap faq">
  <h2>Questions people ask.</h2>
  <div>
+  <details><summary>Do you only work with Maryland businesses?</summary>
+   <p>No. Everything is remote, so I work with businesses anywhere in the US. My first two live builds happen to be Maryland contractors, which is why you see them here.</p>
+  </details>
   <details open><summary>Does it work with my current website?</summary><p>Yes. Tools embed into WordPress, Squarespace, Wix, Webflow, Shopify or a custom site with one snippet. Reskins can stay on your current platform or move to a faster one.</p></details>
   <details><summary>What do you need from me?</summary><p>About an hour for the scope call, quick replies while I build, your logo and colors, and for calculators, how you actually price the work. Rough is fine; we tighten it together.</p><p>If the new site is replacing one on the domain you already use, I'll also need access to your domain's DNS settings, or a quick call with whoever manages them, so I can point the domain at the new site without downtime. If you're starting fresh on a brand-new domain, that step doesn't apply.</p></details>
   <details><summary>What if I don't like the direction?</summary><p>You see the blueprint before the build starts, so we change course early, when it's cheap. Nothing gets built until you've signed off.</p></details>
@@ -1626,6 +1758,7 @@ footer .links-f a:hover{text-decoration:underline}
   <p style="margin-top:28px" class="small">Or call or text</p>
   <a class="mail" href="tel:+14104467884">410-446-7884</a>
   <p class="small" style="margin-top:12px"><a href="sms:+14104467884">Send a text</a></p>
+  <p class="book-slot" id="book-slot" hidden style="margin-top:28px"><span class="small" style="display:block;margin-bottom:10px">Or skip the form</span><a class="btn k" id="book-link" href="#" target="_blank" rel="noopener">Book a free 30-minute call</a></p>
  </div>
  <form id="f" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
   <input type="hidden" name="form-name" value="contact">
@@ -1650,6 +1783,7 @@ footer .links-f a:hover{text-decoration:underline}
   <div class="field"><label for="f-m">Anything else</label><textarea name="message" id="f-m" placeholder="What you sell, what's not working"></textarea></div>
   <p class="small" id="f-err" role="alert" style="color:#c2300a;font-weight:600;margin:0 0 10px"></p>
   <button class="btn k" type="submit" id="f-go">Send my request</button>
+  <p class="small mute" style="margin:12px 0 0">Your details go only to me and are used to reply to you. <a href="/privacy/">How your info is handled</a>.</p>
   <div id="f-ok" hidden role="status" style="margin-top:18px"><p class="lede" style="margin:0">Thanks, it's in. I'll reply within one working day with a fixed price.</p></div>
   <div id="f-out" hidden style="margin-top:18px">
    <p class="small">The form didn't go through from here. Your message is below: copy it into an email to baileycrosby99@gmail.com, or open it in your email app.</p>
@@ -1661,29 +1795,9 @@ footer .links-f a:hover{text-decoration:underline}
 </div></section>
 
 <div class="est-mini" id="est-mini" aria-hidden="true"><span>Your estimate <b id="e-mini"></b></span><a class="btn o" href="#e-card">See breakdown</a></div>
-<section class="band" id="hire"><div class="wrap hire-grid">
- <div>
-  <h2>Hiring for a remote team?</h2>
-  <p class="lede mute">I'm open to remote web developer roles as well as client projects. Everything on this page, and both live builds, is my own work from first sketch to launch. I write things down, test on real phones, and keep a log of every decision so anyone can pick up where I left off.</p>
-  <div class="hire-cta">
-   <a class="btn o" href="https://www.linkedin.com/in/bailey-crosby-079767193/" target="_blank" rel="noopener">LinkedIn and résumé</a>
-   <a class="btn" href="https://github.com/NotFibonacci" target="_blank" rel="noopener">GitHub</a>
-  </div>
- </div>
- <dl class="hire-facts">
-  <div><dt>Name</dt><dd>Bailey Crosby</dd></div>
-  <div><dt>Time zone</dt><dd>US Eastern (ET)</dd></div>
-  <div><dt>Looking for</dt><dd>Remote web developer roles: front end, interactive and 3D, conversion tools</dd></div>
-  <div><dt>Email</dt><dd><a href="mailto:baileycrosby99@gmail.com">baileycrosby99@gmail.com</a></dd></div>
-  <div><dt>Phone</dt><dd><a href="tel:+14104467884">410-446-7884</a> (call or text)</dd></div>
-  <div><dt>Résumé</dt><dd><a href="https://www.linkedin.com/in/bailey-crosby-079767193/" target="_blank" rel="noopener">On LinkedIn</a></dd></div>
-  <div><dt>Code</dt><dd><a href="https://github.com/NotFibonacci" target="_blank" rel="noopener">github.com/NotFibonacci</a></dd></div>
- </dl>
-</div></section>
-
 <footer><div class="wrap">
  <div class="big" aria-hidden="true">CrosbyConfigurations</div>
- <div class="row"><span>Websites and tools, configured to sell.</span><span class="links-f"><a href="mailto:baileycrosby99@gmail.com">Email</a><a href="tel:+14104467884">410-446-7884</a><a href="https://github.com/NotFibonacci" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/bailey-crosby-079767193/" target="_blank" rel="noopener">LinkedIn</a><a href="#hire">Hire me</a></span><span>© 2026 CrosbyConfigurations</span></div>
+ <div class="row"><span>Websites and tools, configured to sell.</span><span class="links-f"><a href="mailto:baileycrosby99@gmail.com">Email</a><a href="tel:+14104467884">410-446-7884</a><a href="https://github.com/NotFibonacci" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/bailey-crosby-079767193/" target="_blank" rel="noopener">LinkedIn</a><a href="/privacy/">Privacy</a><a href="/hire/">For employers</a></span><span>© 2026 CrosbyConfigurations</span></div>
  <p class="fine">Hand-coded, with automated tests on desktop and phone before every release. <a href="https://github.com/NotFibonacci/crosbyconfigurations" target="_blank" rel="noopener" style="color:inherit">Source on GitHub</a>.</p>
 </div></footer>
 
@@ -2399,5 +2513,259 @@ $('#e-send').addEventListener('click',()=>{const st=estState;
 $('#f-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#f-msg').textContent);$('#f-copied').textContent='Copied. Paste it into an email to baileycrosby99@gmail.com.'}catch(_){$('#f-copied').textContent='Copy was blocked here. Select the message above and copy it by hand.'}});
 }
 </script>
+<!-- ---------- chat helper ---------- -->
+<div class="cc-chat" id="cc-chat">
+ <button class="cc-launch" id="cc-launch" type="button" aria-expanded="false" aria-controls="cc-panel">
+  <span class="cc-av"><img src="bailey.webp" alt="" width="44" height="44"></span>
+  <span class="cc-lt"><b>What can I help you with?</b><small>Bailey · replies within one working day</small></span>
+  <span class="cc-hp">Open chat</span>
+ </button>
+ <section class="cc-panel" id="cc-panel" role="dialog" aria-labelledby="cc-title" hidden>
+  <header class="cc-head">
+   <img src="bailey.webp" alt="" width="42" height="42">
+   <div><b id="cc-title">Bailey Crosby</b><small><i></i>A real person. Replies within one working day.</small></div>
+   <button type="button" class="cc-x" id="cc-x" aria-label="Close chat">×</button>
+  </header>
+  <div class="cc-log" id="cc-log" aria-live="polite"></div>
+  <div class="cc-chips" id="cc-chips"></div>
+  <form class="cc-form" id="cc-form" name="chat" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+   <input type="hidden" name="form-name" value="chat">
+   <input type="hidden" name="subject" value="New chat message from CrosbyConfigurations">
+   <input type="hidden" name="transcript" id="cc-transcript">
+   <input type="hidden" name="contact" id="cc-contact">
+   <p class="cc-hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+   <label class="cc-hp" for="cc-in">Message</label>
+   <textarea id="cc-in" name="message" rows="1" placeholder="Type a question for Bailey…"></textarea>
+   <button type="submit" id="cc-send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </form>
+  <p class="cc-note">Messages go straight to Bailey. <a href="/privacy/">How your info is handled</a>.</p>
+ </section>
+</div>
+
+<!-- ---------- spec popup ---------- -->
+<div class="sp-wrap" id="sp" hidden>
+ <div class="sp" role="dialog" aria-modal="true" aria-labelledby="sp-h1">
+  <button type="button" class="sp-x" id="sp-x" aria-label="Close">×</button>
+  <form class="sp-main" id="sp-form" name="spec" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+   <input type="hidden" name="form-name" value="spec">
+   <input type="hidden" name="subject" value="New project spec from CrosbyConfigurations">
+   <input type="hidden" name="goals" id="sp-goals">
+   <input type="hidden" name="starting_point" id="sp-start">
+   <input type="hidden" name="business_type" id="sp-biz">
+   <input type="hidden" name="timeline" id="sp-time">
+   <input type="hidden" name="ballpark" id="sp-ball">
+   <p class="cc-hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+   <div class="sp-who"><img src="bailey.webp" alt="Bailey Crosby" width="48" height="48"><p>Still looking around? Five quick taps and I'll draw up a spec sheet and a ballpark price while you watch.</p></div>
+   <div class="sp-mini" aria-hidden="true"><span id="sp-mini-l">Your spec sheet</span><b id="sp-mini-t">$0</b></div>
+
+   <div class="sp-step on" data-s="0">
+    <p class="sp-k">Part 1 of 5</p>
+    <h2 id="sp-h1">What should your site do for you?</h2>
+    <p class="sp-sub">Pick as many as you like.</p>
+    <div class="sp-opts" data-k="goals">
+     <button type="button" class="sp-opt" aria-pressed="false" data-v="quote"><span class="bx"></span><span>Let customers price the job<small>Quote builder</small></span></button>
+     <button type="button" class="sp-opt" aria-pressed="false" data-v="book"><span class="bx"></span><span>Take bookings online<small>Booking widget</small></span></button>
+     <button type="button" class="sp-opt" aria-pressed="false" data-v="seo"><span class="bx"></span><span>Get found on Google and AI answers<small>SEO foundations</small></span></button>
+     <button type="button" class="sp-opt" aria-pressed="false" data-v="product"><span class="bx"></span><span>Let buyers design their own product<small>Product configurator</small></span></button>
+     <button type="button" class="sp-opt" aria-pressed="false" data-v="qualify"><span class="bx"></span><span>Weed out tire-kickers<small>Lead qualifier</small></span></button>
+     <button type="button" class="sp-opt" aria-pressed="false" data-v="savings"><span class="bx"></span><span>Show customers what they'll save<small>Savings calculator</small></span></button>
+     <button type="button" class="sp-opt" aria-pressed="false" data-v="look"><span class="bx"></span><span>Look as good as my work<small>Design and copy</small></span></button>
+     <button type="button" class="sp-opt" aria-pressed="false" data-v="unsure"><span class="bx"></span><span>Not sure yet<small>Help me make a plan</small></span></button>
+    </div>
+   </div>
+
+   <div class="sp-step" data-s="1">
+    <p class="sp-k">Part 2 of 5</p>
+    <h2>Where are you starting from?</h2>
+    <p class="sp-sub">Pick one.</p>
+    <div class="sp-opts one" data-k="start">
+     <button type="button" class="sp-opt" data-single aria-pressed="false" data-v="new"><span class="bx"></span><span>No website yet<small>A new 5-page site, from $3,500</small></span></button>
+     <button type="button" class="sp-opt" data-single aria-pressed="false" data-v="reskin"><span class="bx"></span><span>I have a site, but it needs a rebuild<small>A redesign, from $2,500</small></span></button>
+     <button type="button" class="sp-opt" data-single aria-pressed="false" data-v="tools"><span class="bx"></span><span>Keep my site, just add tools<small>Tools drop into WordPress, Squarespace, Wix, Shopify and more</small></span></button>
+    </div>
+   </div>
+
+   <div class="sp-step" data-s="2">
+    <p class="sp-k">Part 3 of 5</p>
+    <h2>What kind of business is it?</h2>
+    <p class="sp-sub">So the plan speaks your customers' language.</p>
+    <div class="sp-opts" data-k="biz">
+     <button type="button" class="sp-opt" data-single aria-pressed="false" data-v="Home services or trades"><span class="bx"></span><span>Home services or trades</span></button>
+     <button type="button" class="sp-opt" data-single aria-pressed="false" data-v="Local shop or restaurant"><span class="bx"></span><span>Local shop or restaurant</span></button>
+     <button type="button" class="sp-opt" data-single aria-pressed="false" data-v="Product brand"><span class="bx"></span><span>Product brand</span></button>
+     <button type="button" class="sp-opt" data-single aria-pressed="false" data-v="Professional office"><span class="bx"></span><span>Professional office<small>Law, dental, accounting…</small></span></button>
+     <button type="button" class="sp-opt" data-single aria-pressed="false" data-v="Something else"><span class="bx"></span><span>Something else</span></button>
+    </div>
+   </div>
+
+   <div class="sp-step" data-s="3">
+    <p class="sp-k">Part 4 of 5</p>
+    <h2>When do you want it live?</h2>
+    <p class="sp-sub">No pressure either way.</p>
+    <div class="sp-opts one" data-k="time">
+     <button type="button" class="sp-opt" data-single aria-pressed="false" data-v="As soon as possible"><span class="bx"></span><span>As soon as possible</span></button>
+     <button type="button" class="sp-opt" data-single aria-pressed="false" data-v="In the next 1 to 3 months"><span class="bx"></span><span>In the next 1 to 3 months</span></button>
+     <button type="button" class="sp-opt" data-single aria-pressed="false" data-v="Just exploring"><span class="bx"></span><span>Just exploring for now</span></button>
+    </div>
+   </div>
+
+   <div class="sp-step" data-s="4">
+    <p class="sp-k">Part 5 of 5</p>
+    <h2>Where should I send your plan?</h2>
+    <p class="sp-sub">I'll reply within one working day with a written plan and a fixed price.</p>
+    <div class="sp-f">
+     <div><label for="sp-n">Your name</label><input id="sp-n" name="name" autocomplete="name"></div>
+     <div><label for="sp-e">Email</label><input id="sp-e" name="email" type="email" autocomplete="email"></div>
+     <div><label for="sp-p">Phone <span style="font-weight:400;color:var(--mute)">(optional)</span></label><input id="sp-p" name="phone" type="tel" autocomplete="tel"></div>
+     <div><label for="sp-w">Business or website <span style="font-weight:400;color:var(--mute)">(optional)</span></label><input id="sp-w" name="business"></div>
+     <div class="full"><label for="sp-m">Anything I should know? <span style="font-weight:400;color:var(--mute)">(optional)</span></label><textarea id="sp-m" name="message"></textarea></div>
+    </div>
+   </div>
+
+   <div class="sp-step sp-done" data-s="5">
+    <p class="sp-k">Spec received</p>
+    <h2>Thanks, it's on my desk.</h2>
+    <p class="sp-sub" id="sp-done-t">I'll reply within one working day with your written plan and a fixed price.</p>
+    <p class="sp-sub" id="sp-book-wrap" hidden>Rather talk it through? <a class="sp-go" id="sp-book" href="#" target="_blank" rel="noopener" style="text-decoration:none">Book a 30-minute call</a></p>
+   </div>
+
+   <p class="sp-err" id="sp-err" role="alert"></p>
+   <div class="sp-foot" id="sp-foot">
+    <div class="sp-ruler" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <div class="sp-btns"><button type="button" class="sp-back" id="sp-back" hidden>Back</button><button type="button" class="sp-go" id="sp-go">Continue <span aria-hidden="true">→</span></button></div>
+   </div>
+   <p class="sp-note" id="sp-note">An estimate, not a quote. Your answers go only to me. <a href="/privacy/">Privacy</a>.</p>
+  </form>
+  <aside class="sp-sheet" aria-label="Your spec sheet">
+   <h3>SPEC SHEET</h3>
+   <p class="sp-pn" id="sp-pn">Your project</p>
+   <dl class="sp-tb">
+    <div><dt>Business</dt><dd id="sp-d-biz" class="empty">–</dd></div>
+    <div><dt>Starting point</dt><dd id="sp-d-start" class="empty">–</dd></div>
+    <div><dt>Parts</dt><dd id="sp-d-parts" class="empty">–</dd></div>
+    <div><dt>Live by</dt><dd id="sp-d-time" class="empty">–</dd></div>
+   </dl>
+   <div class="sp-total"><small>Ballpark</small><b id="sp-total">–</b><p id="sp-total-n">Pick a few parts to see a price.</p></div>
+  </aside>
+ </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* Booking link for the scope call. Paste a Calendly/Cal.com URL here and every "Book a call" button appears. */
+const BOOK_URL='';
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const post=form=>fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()}).then(r=>{if(!r.ok)throw 0});
+
+/* ---------- chat helper ---------- */
+const chat=$('#cc-chat'),launch=$('#cc-launch'),panel=$('#cc-panel'),log=$('#cc-log'),chips=$('#cc-chips'),cform=$('#cc-form'),cin=$('#cc-in');
+const transcript=[];let stage='talk',started=false;
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function say(html,who='bot'){const d=document.createElement('div');d.className='cc-msg '+who;d.innerHTML=html;log.append(d);log.scrollTop=log.scrollHeight;transcript.push((who==='me'?'Visitor: ':'Bailey (auto): ')+d.textContent);return d}
+function bot(html,after){if(reduce){say(html);after&&after();return}const t=document.createElement('div');t.className='cc-typing';t.innerHTML='<i></i><i></i><i></i>';log.append(t);log.scrollTop=log.scrollHeight;
+ setTimeout(()=>{t.remove();say(html);after&&after()},Math.min(1100,350+html.length*4))}
+const ANS={
+ cost:{q:'What does a site cost?',a:'New sites start at $3,500 for five pages, redesigns at $2,500 and single landing pages at $1,500. Tools like booking widgets and quote builders run $900 to $2,200 each. You get a fixed price in writing before any work starts.',act:['Work out my price','#estimate']},
+ tools:{q:'Can you add a tool to my current site?',a:'Yes. Every tool drops into WordPress, Squarespace, Wix, Webflow, Shopify or a custom site with one snippet, so you keep the site you have.',act:['Try the tools','#tools']},
+ how:{q:'How does a project work?',a:'A free 30-minute scope call, then a written plan and fixed price. You approve the design before I build, watch it come together on a private link, get two rounds of changes, and 30 days of fixes after launch. Half up front, half at launch.'},
+ where:{q:'Do you work outside Maryland?',a:'Yes. Everything I do is remote, so I work with businesses anywhere in the US. My first two live builds just happen to be Maryland contractors.'},
+ plan:{q:'Help me plan my project',a:'Let\'s do it. Five quick taps and you\'ll have a spec sheet and a ballpark price.',fn:()=>openSpec('chat')},
+ talk:{q:'I\'d like to talk to Bailey',a:'Type your question below and I\'ll get it straight away. You can also call or text <a href="tel:+14104467884">410-446-7884</a>.'+(BOOK_URL?` Or <a href="${BOOK_URL}" target="_blank" rel="noopener">book a 30-minute call</a>.`:''),fn:()=>cin.focus()}
+};
+function showChips(){chips.innerHTML='';Object.entries(ANS).forEach(([k,v])=>{const b=document.createElement('button');b.type='button';b.textContent=v.q;b.dataset.k=k;chips.append(b)})}
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;chips.classList.add('compact');const v=ANS[b.dataset.k];say(esc(v.q),'me');
+ bot(v.a+(v.act?`<br><a class="cc-act" href="${v.act[1]}">${v.act[0]} →</a>`:''),()=>{v.fn&&v.fn()})});
+log.addEventListener('click',e=>{const a=e.target.closest('a.cc-act');if(a&&a.hash){closeChat()}});
+function openChat(){panel.hidden=false;launch.setAttribute('aria-expanded','true');launch.hidden=true;store.set('cc-chat-opened','1');
+ if(!started){started=true;bot('Hi, I\'m Bailey. What can I help you with?<br><small style="color:var(--mute)">Tap a question for a quick answer. Anything you type comes straight to me.</small>',showChips)}setTimeout(()=>cin.focus({preventScroll:true}),50)}
+function closeChat(){panel.hidden=true;launch.hidden=false;launch.setAttribute('aria-expanded','false');launch.focus({preventScroll:true})}
+launch.addEventListener('click',openChat);$('#cc-x').addEventListener('click',closeChat);
+panel.addEventListener('keydown',e=>{if(e.key==='Escape')closeChat()});
+cin.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();cform.requestSubmit()}});
+cin.addEventListener('input',()=>{cin.style.height='auto';cin.style.height=Math.min(cin.scrollHeight,110)+'px'});
+let pending='';
+cform.addEventListener('submit',e=>{e.preventDefault();const t=cin.value.trim();if(!t)return;cin.value='';cin.style.height='';say(esc(t),'me');
+ if(stage==='talk'){pending=t;stage='contact';cin.placeholder='Your email or phone number';
+  bot('Got it. Where should I reply? Leave your email or phone number and it comes straight to me.');return}
+ if(stage==='contact'){if(!/\S+@\S+\.\S+/.test(t)&&t.replace(/\D/g,'').length<10){bot('That doesn\'t look like an email or phone number. Mind trying again?');return}
+  $('#cc-contact').value=t;$('#cc-transcript').value=transcript.join('\n');cin.value=pending;$('#cc-send').disabled=true;
+  post(cform).then(()=>{store.set('cc-lead','1');stage='done';cin.value='';cin.placeholder='Anything else? Type it here';
+   bot('Thanks, it\'s with me now. I\'ll reply within one working day.')})
+  .catch(()=>{cin.value='';bot('That didn\'t send from here. Email me at <a href="mailto:baileycrosby99@gmail.com">baileycrosby99@gmail.com</a> or text <a href="sms:+14104467884">410-446-7884</a>.')})
+  .finally(()=>{$('#cc-send').disabled=false});return}
+ if(stage==='done'){pending=t;cin.value=t;$('#cc-transcript').value=transcript.join('\n');post(cform).then(()=>{cin.value='';bot('Added to your message.')}).catch(()=>{cin.value=''})}
+});
+// keep the launcher out of the way of the contact form
+const startSec=$('#start');let nearForm=false;
+if(startSec&&'IntersectionObserver' in window)new IntersectionObserver(es=>{nearForm=es[0].isIntersecting;chat.classList.toggle('is-away',nearForm&&panel.hidden)},{threshold:.15}).observe(startSec);
+
+/* ---------- spec popup ---------- */
+const sp=$('#sp'),spf=$('#sp-form'),steps=$$('.sp-step'),go=$('#sp-go'),back=$('#sp-back'),err=$('#sp-err');
+const PART={quote:['Quote builder',1800],book:['Booking widget',900],seo:['SEO foundations',1000],product:['Product configurator',2200],qualify:['Lead qualifier',1000],savings:['Savings calculator',1200],look:['Design and copy',0],unsure:['Plan together',0]};
+const BASE={new:['A new 5-page website',3500],reskin:['A redesign of my site',2500],tools:['Tools for my current site',0]};
+const ans={goals:[],start:'',biz:'',time:''};let cur=0,lastFocus=null;
+function sel(k){return $$(`.sp-opts[data-k="${k}"] .sp-opt[aria-pressed=true]`).map(b=>b.dataset.v)}
+function price(){const tools=ans.goals.filter(g=>PART[g][1]>0);let t=tools.reduce((s,g)=>s+PART[g][1],0);
+ if(tools.length>=2&&(ans.start==='new'||ans.start==='reskin'))t*=.9;
+ let base=ans.start?BASE[ans.start][1]:0;if(!ans.start&&ans.goals.includes('look'))base=2500;
+ if(ans.start==='tools'&&ans.goals.includes('look'))base=1500;return base+t}
+function paint(){const set=(id,v)=>{const d=$('#'+id);d.classList.toggle('empty',!v);d.innerHTML=v||'–'};
+ set('sp-d-biz',esc(ans.biz));set('sp-d-start',ans.start?BASE[ans.start][0]:'');set('sp-d-time',esc(ans.time));
+ const parts=ans.goals.map(g=>PART[g][0]);set('sp-d-parts',parts.length?'<span class="sp-parts">'+parts.map(p=>`<span>${p}</span>`).join('')+'</span>':'');
+ $('#sp-pn').textContent=ans.biz?ans.biz:'Your project';
+ const p=price(),unsure=ans.goals.length&&ans.goals.every(g=>g==='unsure');
+ $('#sp-total').textContent=p?'From '+fmt(p):(unsure?'Let\'s talk':'–');
+ $('#sp-total-n').textContent=p?'An estimate, not a quote. Fixed price after a free 30-minute call.':(unsure?'We\'ll shape it together on a free 30-minute call.':'Pick a few parts to see a price.');
+ $('#sp-mini-t').textContent=p?'From '+fmt(p):'–';$('#sp-mini-l').textContent=parts.length?parts.length+' part'+(parts.length>1?'s':'')+' so far':'Your spec sheet';}
+$$('.sp-opts').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.sp-opt');if(!b)return;const k=g.dataset.k;
+ if(b.hasAttribute('data-single')){g.querySelectorAll('.sp-opt').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+ else{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);
+  if(b.dataset.v==='unsure'&&on)g.querySelectorAll('.sp-opt').forEach(x=>{if(x!==b)x.setAttribute('aria-pressed','false')});
+  else if(on)g.querySelector('[data-v="unsure"]').setAttribute('aria-pressed','false')}
+ const v=sel(k);ans[k]=b.hasAttribute('data-single')?v[0]||'':v;err.textContent='';paint();
+ if(b.hasAttribute('data-single')&&cur<4)setTimeout(()=>show(cur+1),reduce?0:260)}));
+function show(i){cur=i;spf.classList.toggle('past',i>0);steps.forEach(s=>s.classList.toggle('on',+s.dataset.s===i));back.hidden=i===0||i===5;
+ $$('.sp-ruler i').forEach((r,j)=>r.classList.toggle('on',j<=Math.min(i,4)));
+ go.innerHTML=i===4?'Send my spec <span aria-hidden="true">→</span>':'Continue <span aria-hidden="true">→</span>';
+ $('#sp-foot').hidden=i===5;$('#sp-note').hidden=i===5;err.textContent='';
+ const f=steps[i].querySelector('button.sp-opt,input');if(f&&i>0)f.focus({preventScroll:true})}
+const need=['goals','start','biz','time'];
+go.addEventListener('click',()=>{if(cur<4){const k=need[cur];if(!ans[k]||!ans[k].length){err.textContent=cur===0?'Pick at least one to continue.':'Pick one to continue.';return}show(cur+1);return}
+ const n=$('#sp-n').value.trim(),em=$('#sp-e').value.trim();const miss=[];if(!n)miss.push('your name');if(!/^\S+@\S+\.\S+$/.test(em))miss.push('a valid email');
+ if(miss.length){err.textContent='Add '+miss.join(' and ')+' so I can send your plan.';return}
+ $('#sp-goals').value=ans.goals.map(g=>PART[g][0]).join(', ');$('#sp-start').value=ans.start?BASE[ans.start][0]:'';$('#sp-biz').value=ans.biz;$('#sp-time').value=ans.time;
+ const p=price();$('#sp-ball').value=p?'From '+fmt(p):'Not priced';
+ go.disabled=true;go.textContent='Sending…';
+ post(spf).then(()=>{store.set('cc-lead','1');store.set('cc-spec','done');$('#sp-done-t').textContent=`Thanks, ${n.split(' ')[0]}. I'll reply within one working day with your written plan and a fixed price.`;show(5)})
+ .catch(()=>{err.innerHTML='That didn\'t send from here. Email me at <a href="mailto:baileycrosby99@gmail.com">baileycrosby99@gmail.com</a> and I\'ll take it from there.'})
+ .finally(()=>{go.disabled=false;if(cur===4)go.innerHTML='Send my spec <span aria-hidden="true">→</span>'})});
+back.addEventListener('click',()=>show(Math.max(0,cur-1)));
+if(BOOK_URL){$('#sp-book').href=BOOK_URL;$('#sp-book-wrap').hidden=false;const bs=$('#book-slot');if(bs){$('#book-link').href=BOOK_URL;bs.hidden=false}}
+function openSpec(src){if(!sp.hidden)return;lastFocus=document.activeElement;sp.hidden=false;document.documentElement.style.overflow='hidden';
+ requestAnimationFrame(()=>sp.classList.add('on'));chat.classList.add('is-away');store.set('cc-spec-seen',String(Date.now()));if(src==='chat')closeChat();
+ setTimeout(()=>{(steps[cur].querySelector('.sp-opt,input')||go).focus({preventScroll:true})},60)}
+function closeSpec(){sp.classList.remove('on');chat.classList.toggle('is-away',nearForm);document.documentElement.style.overflow='';setTimeout(()=>{sp.hidden=true},reduce?0:300);lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true})}
+$('#sp-x').addEventListener('click',closeSpec);
+sp.addEventListener('click',e=>{if(e.target===sp)closeSpec()});
+sp.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSpec();return}
+ if(e.key==='Tab'){const f=$$('#sp button:not([hidden]):not(:disabled),#sp input:not([type=hidden]):not([tabindex="-1"]),#sp textarea,#sp a[href]').filter(x=>x.offsetParent);if(!f.length)return;
+  const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+paint();
+window.ccOpenSpec=openSpec;window.ccOpenChat=openChat;
+
+/* show the spec popup once, after a minute on the page, when the visitor isn't busy */
+const WEEK=7*864e5;const seen=+store.get('cc-spec-seen')||0;
+const eligible=()=>!store.get('cc-lead')&&store.get('cc-spec')!=='done'&&Date.now()-seen>WEEK&&!/[?&]nopop\b/.test(location.search);
+const busy=()=>document.hidden||!panel.hidden||nearForm||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
+if(eligible()){let tries=0;const tryOpen=()=>{if(!eligible())return;if(busy()){if(++tries<36)setTimeout(tryOpen,5000);return}openSpec('timer')};
+ setTimeout(tryOpen,/[?&]popnow\b/.test(location.search)?500:60000)}
+// the main contact form counts as a lead too
+const mainForm=$('#f');if(mainForm)mainForm.addEventListener('submit',()=>setTimeout(()=>{if(!$('#f-ok').hidden)store.set('cc-lead','1')},1500));
+}
+</script>
+
 </body>
 </html>
