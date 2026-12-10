@@ -113,5 +113,17 @@ export function mountCollection({ index, room, onTry }) {
     if (old) { root.classList.add('enter'); setTimeout(() => { oldLoops.forEach(L => { L.on = false; cancelAnimationFrame(L.raf); }); oldInst && oldInst.destroy && oldInst.destroy(); old.remove(); }, reduce ? 0 : 720); }
     cur.w = wid;
   }
+  // full screen: real Fullscreen API where it exists, a fixed overlay elsewhere (iPhone Safari)
+  const fsBtn = room.querySelector('[data-fs]');
+  const exit = ui.el('button', 'fs-exit', 'Exit full screen <span aria-hidden="true">✕</span>'); exit.type = 'button'; stage.append(exit);
+  const isFs = () => document.fullscreenElement === stage || stage.classList.contains('fs');
+  function enter() { if (stage.requestFullscreen && document.fullscreenEnabled) stage.requestFullscreen().catch(() => fake(true)); else fake(true); }
+  function leave() { if (document.fullscreenElement) document.exitFullscreen(); fake(false); }
+  function fake(on) { stage.classList.toggle('fs', on); document.documentElement.style.overflow = on ? 'hidden' : ''; sync(); }
+  function sync() { const on = isFs(); fsBtn && fsBtn.setAttribute('aria-pressed', on); stage.classList.toggle('is-fs', on); if (on) exit.focus({ preventScroll: true }); }
+  fsBtn && fsBtn.addEventListener('click', () => isFs() ? leave() : enter());
+  exit.addEventListener('click', leave);
+  document.addEventListener('fullscreenchange', sync);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && stage.classList.contains('fs')) fake(false); });
   return { open, get tool() { return cur.tool && cur.tool.id; } };
 }

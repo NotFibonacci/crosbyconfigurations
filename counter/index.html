@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preview: The Counter | CrosbyConfigurations</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/assets/counter.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="unit">
+ <span class="screw" style="top:12px;left:12px"></span><span class="screw" style="top:12px;right:12px"></span>
+ <div class="bar">
+  <a class="brand" href="#"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#22211f" stroke-width="5.2" stroke-linecap="round"><path d="M51.32 14.60A26 26 0 1 0 51.32 49.40"/><path d="M42.78 22.30A14.5 14.5 0 1 0 42.78 41.70"/></g><path d="M32 32H55" stroke="#ff5b1f" stroke-width="5.2" stroke-linecap="round"/><circle cx="32" cy="32" r="4.6" fill="#ff5b1f"/></svg><span><b>Crosby</b><small>Configurations</small></span></a>
+  <nav class="modes" aria-label="Main"><a class="key lt" href="#work">Work</a><a class="key lt" href="#collection">Tools</a><a class="key lt" href="#pricing">Pricing</a><a class="key lt" href="#about">About</a><a class="key act" href="#start">Start a project</a></nav>
+ </div>
+ <div class="hero">
+  <div>
+   <div class="scr">
+    <span class="k">Built for: <b id="bt">Home services</b></span>
+    <h1>Websites,<br><em>configured</em><br>to sell.</h1>
+    <p>Quote builders, calculators, configurators and redesigns for businesses that want their website doing real work. One person, start to finish, anywhere in the US.</p>
+    <div class="readout"><div><b id="ro1">3<i>/3</i></b><small>Founding spots open</small></div><div><b>30<i>%</i></b><small>Founding discount</small></div><div><b><i>$</i>500</b><small>Starter tools from</small></div></div>
+   </div>
+   <div class="slot" aria-hidden="true"></div>
+   <div class="receipts" id="receipts" aria-live="polite"></div>
+  </div>
+  <div class="pad">
+   <div class="pad-h"><span class="label">Press a tool</span><span class="label" id="rec">Lit = good fit</span></div>
+   <div class="keys" id="keys"></div>
+   <div class="pad-f">
+    <div class="knob" id="knob" role="slider" tabindex="0" aria-label="Your kind of business" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" aria-valuetext="Home services"><i></i></div>
+    <div class="knob-l"><span class="label">Turn for your business</span><b id="kb">Home services</b><span class="label" style="text-transform:none;letter-spacing:.02em">Drag, scroll or use the arrow keys</span></div>
+   </div>
+  </div>
+ </div>
+</div></div></header>
+
+<main>
+<section class="sec" id="collection"><div class="wrap">
+ <div class="sec-h"><div><span class="label">The collection</span><h2>Ten tools.<br>Thirty businesses.</h2></div><p>Every one works. Pick a tool, flip between businesses, and open it full screen to really explore.</p></div>
+ <div class="unit coll">
+  <div class="index" id="index" role="tablist" aria-label="Tools"></div>
+  <div id="room">
+   <div class="deck"><div class="room-l"><span class="label" id="room-no">No. 01</span><h3 id="room-name">Quote builder</h3><p id="room-blurb"></p></div><div class="deck-r"><div class="lcd" id="room-price"></div></div></div>
+   <div class="trades" role="tablist" aria-label="Sample businesses"></div>
+   <div class="bezel">
+    <div class="stage"></div>
+    <div class="bezel-f"><span class="label">Sample business · sample rates</span><button class="key lt" type="button" data-fs aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<script type="module">
+import { mountCollection, TOOLS, FOUNDING, fmt, found } from '/assets/collection.js';
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* collection, styled as keys */
+const coll = mountCollection({ index: $('#index'), room: $('#room') });
+document.querySelectorAll('#index button').forEach(b => b.classList.add('key'));
+const priceLcd = () => { const t = TOOLS.find(x => x.id === coll.tool); $('#room-price').innerHTML = `<span class="k">Founding price</span><s>${fmt(t.price)}</s><b>${fmt(found(t.price))}</b>`; };
+new MutationObserver(priceLcd).observe($('#room-name'), { childList: true });
+coll.open('quote'); priceLcd();
+
+/* hero keypad: each key prints a receipt */
+const FIT = { 0: ['quote', 'booking', 'savings', 'seo'], 1: ['booking', 'landing', 'seo', 'reskin'], 2: ['config', 'landing', 'seo', 'intake'], 3: ['intake', 'auto', 'dash', 'booking'] };
+const BIZ = ['Home services', 'Shop or restaurant', 'Product brand', 'Professional office'];
+$('#keys').innerHTML = TOOLS.map(t => `<button type="button" class="key" data-t="${t.id}" aria-pressed="false"><span class="led" aria-hidden="true"></span><small>${t.no}</small>${t.name}</button>`).join('');
+let biz = 0;
+function lights() { document.querySelectorAll('#keys .key').forEach(k => k.querySelector('.led').style.cssText = FIT[biz].includes(k.dataset.t) ? 'background:#ff5b1f;box-shadow:0 0 6px #ff5b1f' : ''); }
+$('#keys').addEventListener('click', e => { const k = e.target.closest('.key'); if (!k) return; const t = TOOLS.find(x => x.id === k.dataset.t);
+  document.querySelectorAll('#keys .key').forEach(x => x.setAttribute('aria-pressed', x === k));
+  const f = found(t.price), box = $('#receipts');
+  box.innerHTML = `<div class="receipt"><h5>${t.name}</h5><div class="ln"><span>For</span><span>${BIZ[biz]}</span></div><div class="ln"><span>List price</span><span>${fmt(t.price)}</span></div><div class="ln f"><span>Founding −30%</span><span>−${fmt(t.price - f)}</span></div><div class="ln"><span>Starter version</span><span>$500</span></div><div class="tot"><span>From</span><span>${fmt(f)}</span></div><a href="#collection" data-open="${t.id}">Try it live ▸</a></div>`; });
+$('#receipts').addEventListener('click', e => { const a = e.target.closest('[data-open]'); if (!a) return; e.preventDefault(); coll.open(a.dataset.open); priceLcd(); $('#collection').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
+
+/* the knob: four detents */
+const knob = $('#knob');
+function setBiz(i) { biz = (i + 4) % 4; knob.querySelector('i').style.transform = `rotate(${-60 + biz * 40}deg)`; knob.setAttribute('aria-valuenow', biz); knob.setAttribute('aria-valuetext', BIZ[biz]); $('#kb').textContent = $('#bt').textContent = BIZ[biz]; lights(); }
+knob.addEventListener('keydown', e => { if (/Arrow(Right|Up)/.test(e.key)) { e.preventDefault(); setBiz(biz + 1); } if (/Arrow(Left|Down)/.test(e.key)) { e.preventDefault(); setBiz(biz - 1); } });
+knob.addEventListener('wheel', e => { e.preventDefault(); setBiz(biz + (e.deltaY > 0 ? 1 : -1)); }, { passive: false });
+let drag = null; knob.addEventListener('pointerdown', e => { drag = e.clientX; knob.setPointerCapture(e.pointerId); });
+knob.addEventListener('pointermove', e => { if (drag == null) return; if (Math.abs(e.clientX - drag) > 28) { setBiz(biz + (e.clientX > drag ? 1 : -1)); drag = e.clientX; } });
+knob.addEventListener('pointerup', e => { if (drag != null && Math.abs(e.clientX - drag) < 4) setBiz(biz + 1); drag = null; });
+setBiz(0);
+$('#ro1').innerHTML = `${FOUNDING.left}<i>/${FOUNDING.total}</i>`;
+</script>
+</body>
+</html>
