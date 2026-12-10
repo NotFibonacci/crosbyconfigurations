@@ -165,6 +165,8 @@ a{color:inherit}
 .h3d .info{position:absolute;left:0;right:0;bottom:max(3.2vh,20px);display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 16px;z-index:2;text-align:center;will-change:opacity,transform}
 .h3d .info p{margin:0}
 .h3d .info .tape.sm{font-size:clamp(14px,1.35vw,19px);text-wrap:balance}
+.h3d .spots .narrow{display:none}
+@media(max-width:700px){.h3d .spots .wide{display:none}.h3d .spots .narrow{display:inline}}
 .h3d .info .row{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
 .h3d .info .lede{font-size:17px;line-height:1.45;background:rgba(245,246,248,.88);padding:9px 14px;border-radius:4px;box-shadow:0 1px 0 rgba(18,22,43,.06)}
 /* solid orange buttons: square-ish corners, ink text (white on #ff5b1f fails contrast) */
@@ -217,7 +219,7 @@ a{color:inherit}
  .nav{gap:12px}
  .nav .btn{min-height:36px;padding:0 11px;font-size:10.5px;letter-spacing:.06em}
  .h3d .info{bottom:max(2.4vh,14px);gap:9px;padding:0 14px}
- .h3d .info .tape.sm{font-size:13px}
+ .h3d .info .tape.sm{font-size:12.5px;padding:.3em .7em .34em;white-space:nowrap}
  .h3d .info .lede{font-size:15px;padding:8px 12px;text-wrap:balance}
  .h3d .info .btn{min-height:48px}
  .h3d .hint{display:none}

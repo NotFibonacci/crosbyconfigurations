@@ -187,20 +187,27 @@ export function mountLaptop({ canvas, hero, reduce, onDive, onReady, area }) {
     const A = W / H, Rr = (area && area()) || { l: W * .5, r: W * .97, t: H * .12, b: H * .92 };
     const rw = Math.max(40, Rr.r - Rr.l), rh = Math.max(40, Rr.b - Rr.t);
     const narrow = A < 1.1;
-    dir.set(narrow ? .3 : .5, narrow ? .62 : .28, 1).normalize();
+    // tall phones look down from higher, so the deck reads deeper and the laptop fills the tall frame
+    const tall = A < .6;
+    dir.set(narrow ? (tall ? .24 : .3) : .5, narrow ? (tall ? .92 : .62) : .28, 1).normalize();
     // wide screens: the pencil lies off the laptop's front-left corner, outside the fit, so the laptop gets the height;
     // narrow screens: in front of it, inside the laptop's width and inside the fit
     if (narrow) { pencil.position.set(2.9, .148, 4.75); pencil.rotation.y = .2; } else { pencil.position.set(-7.3, .148, 3.3); pencil.rotation.y = -.55; }
     pencil.updateMatrixWorld(true); renderer.shadowMap.needsUpdate = true;
     [-2.85, 2.85].forEach((x, i) => narrow ? pencilEnds[i].set(x, -.15, 0).applyMatrix4(pencil.matrixWorld) : pencilEnds[i].copy(hull[0]));
     cam.clearViewOffset(); cam.updateProjectionMatrix();
-    let d = 30, b;
-    for (let i = 0; i < 5; i++) {   // apparent size goes roughly as 1/distance, so a few rescales converge
+    let d = 30, b, k = 1;
+    const fit = () => { for (let i = 0; i < 5; i++) {   // apparent size goes roughly as 1/distance, so a few rescales converge
       cam.position.copy(lapC).addScaledVector(dir, d); cam.lookAt(lapC); b = bbox();
-      d *= Math.max((b.x1 - b.x0) / rw, (b.y1 - b.y0) / rh);
-    }
+      d *= Math.max((b.x1 - b.x0) / (rw * k), (b.y1 - b.y0) / rh);
+    } };
+    fit();
+    // tall phones: the free rectangle is far taller than the laptop is, so a width fit leaves a band of empty desk.
+    // Let it run a little past the sides (up to 9% each) so it takes that height instead.
+    if (tall) { const kk = Math.min(1.18, ((b.x1 - b.x0) / (b.y1 - b.y0)) / (rw / rh)); if (kk > 1.02) { k = kk; fit(); } }
     cam.position.copy(lapC).addScaledVector(dir, d); cam.lookAt(lapC); b = bbox();
-    start.d = d; start.ox = (b.x0 + b.x1) / 2 - (Rr.l + Rr.r) / 2; start.oy = (b.y0 + b.y1) / 2 - lerp(Rr.t + (b.y1 - b.y0) / 2, Rr.b - (b.y1 - b.y0) / 2, narrow ? .8 : .5);  // phones: sit low, right above the text
+    // phones sit low, right above the text; tall phones split what height is left above and below
+    start.d = d; start.ox = (b.x0 + b.x1) / 2 - (Rr.l + Rr.r) / 2; start.oy = (b.y0 + b.y1) / 2 - lerp(Rr.t + (b.y1 - b.y0) / 2, Rr.b - (b.y1 - b.y0) / 2, narrow ? (tall ? .45 : .8) : .5);
     scene.fog.near = Math.max(40, d + 12); scene.fog.far = scene.fog.near + 55;  // the desk fades at the horizon, never the laptop
   }
   function size() { const r = canvas.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height); renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); fitStart(); dirty = true; }

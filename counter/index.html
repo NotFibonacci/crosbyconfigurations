@@ -83,7 +83,8 @@ document.querySelectorAll('#index button').forEach(b => b.classList.add('key'));
 const priceLcd = () => { const t = TOOLS.find(x => x.id === coll.tool); $('#room-price').innerHTML = `<span class="k">Founding price</span><s>${fmt(t.price)}</s><b>${fmt(found(t.price))}</b>`; };
 new MutationObserver(priceLcd).observe($('#room-name'), { childList: true });
 coll.open('quote'); priceLcd();
-$('#spots').textContent = `Founding deal: ${FOUNDING.total - FOUNDING.left} of ${FOUNDING.total} claimed · ${FOUNDING.left} left`;
+// phones get the same facts in a line that fits: "Founding deal · 3 of 6 left"
+$('#spots').innerHTML = `<span class="wide">Founding deal: ${FOUNDING.total - FOUNDING.left} of ${FOUNDING.total} claimed · ${FOUNDING.left} left</span><span class="narrow">Founding deal · ${FOUNDING.left} of ${FOUNDING.total} left</span>`;
 const dive = () => { const c = $('#collection'); c.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); c.focus({ preventScroll: true }); };
 
 /* the hero: a 3D laptop showing the old site; scroll zooms into its screen and dives into the collection.
