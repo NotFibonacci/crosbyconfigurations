@@ -128,12 +128,12 @@ a{color:inherit}
 .stage .world.enter{animation:wIn .55s var(--ease) both}
 @keyframes wIn{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 .stage .sample{position:absolute;right:12px;bottom:12px;z-index:5;font:500 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:6px 8px;background:rgba(0,0,0,.6);color:#fff;border-radius:4px;pointer-events:none}
-.fs-exit{display:none;position:absolute;bottom:12px;left:12px;z-index:20;padding:10px 14px;border:0;border-radius:8px;background:rgba(20,20,20,.85);color:#fff;font:700 13px var(--key-f);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
-.stage.is-fs .fs-exit{display:block}
 .stage:fullscreen{min-height:100vh;border-radius:0}
 .stage.fs{position:fixed;inset:0;z-index:300;min-height:0;height:100dvh;border-radius:0}
-.bezel-f{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 4px 2px;color:#a39e95}
-.bezel-f .label{color:#a39e95}
+.bezel-f{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 4px 2px;color:#a39e95}
+.bezel-f .label{color:#a39e95;line-height:1.5}
+.bezel-f .mock-note{margin-right:auto}
+.bezel-f .mock-note::before{content:"\00b7";margin-right:12px}
 .bezel-f .key{min-height:44px;padding:8px 14px;flex-direction:row;align-items:center;gap:10px}
 
 /* the world base (each world styles itself) */
@@ -227,10 +227,35 @@ a{color:inherit}
 }
 .stage{display:grid;min-height:0!important}
 .stage>.world{position:relative!important;inset:auto!important;grid-area:1/1;min-height:clamp(560px,78vh,860px)}
-.stage>.fs-exit{grid-area:1/1;align-self:end;justify-self:start;margin:12px}
-.stage>.sample{grid-area:1/1;align-self:end;justify-self:end;margin:12px}
-.stage.is-fs{overflow-y:auto;-webkit-overflow-scrolling:touch}
-.stage.is-fs>.world{min-height:100vh;min-height:100dvh}
+/* each world is a column: its own header (logo) on top, then the page */
+.stage .world{flex-direction:column}
+.stage .world>.in{flex:1 0 auto;min-height:0}
+/* full screen: the stage scrolls as the page; a pinned bar carries the exit and the mockup note, and the stage is padded by its height */
+.fs-bar{display:none}
+.stage.is-fs{overflow-y:auto;-webkit-overflow-scrolling:touch;padding-top:var(--fsbar,60px)}
+.stage.is-fs>.fs-bar{display:flex;position:fixed;top:0;left:0;right:0;z-index:30;align-items:center;gap:8px 18px;padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));background:#0e1220;box-shadow:0 1px 0 rgba(245,246,248,.08)}
+.stage.is-fs>.world{align-self:start;min-height:calc(100vh - var(--fsbar,60px));min-height:calc(100dvh - var(--fsbar,60px))}
+.fs-exit{display:inline-flex;align-items:center;gap:10px;flex:none;min-height:44px;padding:0 14px;border:0;border-radius:3px;background:var(--act);color:var(--ink);font:400 11.5px/1 var(--key-f);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.fs-exit:hover{background:#ff7438}
+.fs-bar .mock-note{flex:1;text-align:right;font:400 10.5px/1.45 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#c6cbe0}
+@media(max-width:600px){
+ .coll.unit{padding:10px}
+ .bezel{padding:8px;border-radius:12px}
+ .bezel-f{padding:10px 2px 2px}
+ .bezel-f .label{font-size:9.5px;letter-spacing:.13em}
+ .bezel-f .label:first-child{flex:1}
+ .bezel-f .key{padding:8px 12px;font-size:10.5px}
+ .bezel-f .mock-note{order:3;flex-basis:100%;margin:0}
+ .bezel-f .mock-note::before{content:none}
+ .fs-bar .mock-note{font-size:9.5px;letter-spacing:.06em}
+ .fs-exit{padding:0 12px;font-size:10.5px;gap:8px}
+ /* the in-stage badge gets its own strip at the foot of each world, so it never sits on a control */
+ .stage .world{padding-bottom:38px}
+ /* thumbs: every control in a demo is at least 40px */
+ .stage .world button{min-height:40px;min-width:40px}
+ .stage .world input[type=range]{min-height:40px}
+ .stage .world .tgl{min-height:40px}
+}
 .coll-top{background:var(--scr);color:#f5f6f8;padding:clamp(28px,4vw,56px) 0 clamp(18px,2vw,26px);margin-top:-1px}
 .coll-top .sec-h p{color:#c6cbe0}
 .coll-top .sec-h{margin:0}

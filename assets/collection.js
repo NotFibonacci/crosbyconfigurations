@@ -21,6 +21,8 @@ const WORLDS = { ...A, ...B, ...C, moving };
 export const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
 export const found = p => Math.round(p * (1 - FOUNDING.off) / 10) * 10;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// shown under every demo, in the bezel and in full screen
+export const MOCK_NOTE = "3D mockups shown; we'd use your real product photos.";
 
 /* ---------- helpers every world can use ---------- */
 let uid = 0;
@@ -114,14 +116,21 @@ export function mountCollection({ index, room, onTry }) {
     if (old) { root.classList.add('enter'); setTimeout(() => { oldLoops.forEach(L => { L.on = false; cancelAnimationFrame(L.raf); }); oldInst && oldInst.destroy && oldInst.destroy(); old.remove(); }, reduce ? 0 : 720); }
     cur.w = wid;
   }
-  // full screen: real Fullscreen API where it exists, a fixed overlay elsewhere (iPhone Safari)
+  // the mockup note: once in the bezel footer, and again in the full-screen bar (the footer isn't on screen there)
+  const foot = room.querySelector('.bezel-f');
+  if (foot) { const n = ui.el('span', 'label mock-note', esc(MOCK_NOTE)); const lab = foot.querySelector('.label'); lab ? lab.after(n) : foot.prepend(n); }
+  // full screen: real Fullscreen API where it exists, a fixed overlay elsewhere (iPhone Safari).
+  // A bar pinned to the top holds the exit button and the note; the stage is padded by its height so it covers nothing.
   const fsBtn = room.querySelector('[data-fs]');
-  const exit = ui.el('button', 'fs-exit', 'Exit full screen <span aria-hidden="true">✕</span>'); exit.type = 'button'; stage.append(exit);
+  const bar = ui.el('div', 'fs-bar'); const exit = ui.el('button', 'fs-exit', 'Exit full screen <span aria-hidden="true">✕</span>'); exit.type = 'button';
+  bar.append(exit, ui.el('span', 'mock-note', esc(MOCK_NOTE))); stage.prepend(bar);
   const isFs = () => document.fullscreenElement === stage || stage.classList.contains('fs');
   function enter() { if (stage.requestFullscreen && document.fullscreenEnabled) stage.requestFullscreen().catch(() => fake(true)); else fake(true); }
   function leave() { if (document.fullscreenElement) document.exitFullscreen(); fake(false); }
   function fake(on) { stage.classList.toggle('fs', on); document.documentElement.style.overflow = on ? 'hidden' : ''; sync(); }
-  function sync() { const on = isFs(); fsBtn && fsBtn.setAttribute('aria-pressed', on); stage.classList.toggle('is-fs', on); if (on) exit.focus({ preventScroll: true }); }
+  const barH = () => stage.style.setProperty('--fsbar', bar.offsetHeight + 'px');
+  new ResizeObserver(barH).observe(bar);
+  function sync() { const on = isFs(); fsBtn && fsBtn.setAttribute('aria-pressed', on); stage.classList.toggle('is-fs', on); if (on) { barH(); stage.scrollTop = 0; exit.focus({ preventScroll: true }); } }
   fsBtn && fsBtn.addEventListener('click', () => isFs() ? leave() : enter());
   exit.addEventListener('click', leave);
   document.addEventListener('fullscreenchange', sync);
