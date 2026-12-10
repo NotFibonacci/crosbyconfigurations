@@ -16,7 +16,8 @@ export const moving = {
 .w-moving .nav{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:center;gap:22px;padding:16px clamp(16px,2.4vw,32px);font:700 13px Archivo;letter-spacing:.06em;text-transform:uppercase}
 .w-moving .nav b{font:400 24px/1 'Saira Stencil One';letter-spacing:.02em;margin-right:auto;color:#b5341c}
 .w-moving .nav span{opacity:.75}.w-moving .nav i{font-style:normal;padding:8px 12px;background:#2a1d12;color:#f4ead8}
-.w-moving .clip{position:absolute;z-index:2;left:clamp(14px,2.4vw,32px);top:70px;bottom:clamp(14px,2.4vw,28px);width:min(380px,40%);display:flex;flex-direction:column;padding:22px 22px 18px;background:#c79f70;border-radius:6px;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 22px 40px rgba(60,30,10,.35);overflow:auto}
+.w-moving{min-height:780px!important}
+.w-moving .clip{position:absolute;z-index:2;left:clamp(14px,2.4vw,32px);top:70px;bottom:clamp(14px,2.4vw,28px);width:min(380px,40%);display:flex;flex-direction:column;padding:22px 22px 18px;background:#c79f70;border-radius:6px;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 22px 40px rgba(60,30,10,.35)}
 .w-moving .clip::before{content:"";position:absolute;inset:0;border-radius:6px;background:repeating-linear-gradient(93deg,rgba(80,50,20,.06) 0 2px,transparent 2px 7px),repeating-linear-gradient(2deg,rgba(255,240,210,.08) 0 1px,transparent 1px 5px);pointer-events:none}
 .w-moving .clip::after{content:"";position:absolute;top:-10px;left:50%;width:120px;height:30px;margin-left:-60px;background:rgba(236,220,170,.85);transform:rotate(-2deg);box-shadow:0 2px 4px rgba(0,0,0,.12)}
 .w-moving h4{position:relative;font:400 clamp(34px,3.6vw,56px)/.9 'Saira Stencil One';margin:6px 0 8px}
@@ -44,7 +45,7 @@ export const moving = {
 .w-moving .go{margin-top:12px;width:100%;padding:13px;border:0;background:#b5341c;color:#fff;font:800 14px Archivo;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .w-moving .hint{position:absolute;z-index:2;left:50%;bottom:16px;transform:translateX(-50%);font:700 11px Archivo;letter-spacing:.14em;text-transform:uppercase;color:#5a4634;background:rgba(244,234,216,.85);padding:6px 10px;pointer-events:none}
 .w-moving .fallback{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;color:#7b6450}
-@media(max-width:800px){.w-moving{flex-direction:column}.w-moving canvas.truck3d{position:relative;height:340px;flex:none}.w-moving .clip,.w-moving .label{position:relative;inset:auto;width:auto;margin:12px;transform:none}.w-moving .clip{top:auto}.w-moving .nav span{display:none}.w-moving .hint{top:300px;bottom:auto}}`,
+@media(max-width:800px){.w-moving{flex-direction:column;min-height:0!important}.w-moving canvas.truck3d{position:relative;height:340px;flex:none}.w-moving .clip,.w-moving .label{position:relative;inset:auto;width:auto;margin:12px;transform:none}.w-moving .clip{top:auto}.w-moving .nav span{display:none}.w-moving .hint{top:300px;bottom:auto}}`,
   mount(root, c) {
     root.insertAdjacentHTML('beforeend', `<div class="nav"><b>Carryall</b><span>Local moves</span><span>Long distance</span><span>Packing</span><i>Get a price</i></div>
 <div class="clip"><h4>What's your move?</h4><p class="sub">Tell us the size and the distance. Watch the truck load, and your price lands on the label.</p><div class="ctrls"></div><div class="inv"><span class="ctl-l">On the truck</span><ul></ul></div></div>
