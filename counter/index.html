@@ -22,6 +22,7 @@
   </div>
   <div class="ovl" id="ovl">
    <h1><span class="tape">Websites,</span><br><span class="tape y">configured</span><br><span class="tape">to sell.</span></h1>
+   <p style="background:none;padding:0;margin:4px 0 0"><span class="tape b sm" id="spots"></span></p>
    <p>Quote builders, calculators and configurators for businesses that want their website doing real work. Press a key on the counter to print a price, or scroll to dive into the demos.</p>
   </div>
   <span class="hint" id="hint">Press a key · turn the knob · scroll to dive in</span>
@@ -63,6 +64,7 @@ document.querySelectorAll('#index button').forEach(b => b.classList.add('key'));
 const priceLcd = () => { const t = TOOLS.find(x => x.id === coll.tool); $('#room-price').innerHTML = `<span class="k">Founding price</span><s>${fmt(t.price)}</s><b>${fmt(found(t.price))}</b>`; };
 new MutationObserver(priceLcd).observe($('#room-name'), { childList: true });
 coll.open('quote'); priceLcd();
+$('#spots').textContent = `Founding deal: ${FOUNDING.total - FOUNDING.left} of ${FOUNDING.total} claimed · ${FOUNDING.left} left`;
 function dive(id) { if (id) coll.open(id); $('#collection').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }
 
 /* receipt text for a tool */
@@ -70,7 +72,7 @@ let last = null;
 function receiptLines(t) { const f = found(t.price), d = new Date();
   return [{ l: 'CROSBY CONFIG', c: 1, b: 1 }, { l: d.toLocaleDateString('en-US') + '  ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }), c: 1, rule: 1 },
     { l: t.name.toUpperCase(), b: 1 }, { l: 'For', r: BIZ[biz] }, { l: 'List price', r: fmt(t.price) }, { l: 'Founding -30%', r: '-' + fmt(t.price - f), rule: 1 },
-    { l: 'FROM', r: fmt(f), big: 1 }, { l: 'Starter version  $500', c: 1 }, { l: '', }, { l: '> TAP HERE TO TRY IT <', c: 1, b: 1 }]; }
+    { l: 'FROM', r: fmt(f), big: 1 }, { l: 'Starter version  $350', c: 1 }, { l: '', }, { l: '> TAP HERE TO TRY IT <', c: 1, b: 1 }]; }
 
 /* the 3D device (only where WebGL runs; otherwise the page still works) */
 const canvas = $('#dev'); let D = null;

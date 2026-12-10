@@ -4,18 +4,18 @@ import { B } from './worlds-b.js';
 import { C } from './worlds-c.js';
 import { moving } from './flag-moving.js';
 
-export const FOUNDING = { left: 3, total: 3, off: 0.3 };
+export const FOUNDING = { left: 3, total: 6, off: 0.3 };  // 6 founding spots in all, 3 already taken
 export const TOOLS = [
-  { id: 'quote', no: '01', name: 'Quote builder', price: 1800, blurb: 'Customers price the job themselves in under a minute. You get the lead with every detail filled in.', w: ['moving', 'millwork', 'tile'] },
-  { id: 'savings', no: '02', name: 'Savings calculator', price: 1200, blurb: 'Show customers what they save before they ask. "Too expensive" becomes "pays for itself".', w: ['solar', 'heat', 'windows'] },
-  { id: 'reskin', no: '03', name: 'Website reskin', price: 2500, blurb: 'Your content, rebuilt with a modern look, faster pages and clear ways to book.', w: ['plumber', 'bakery', 'landscape'] },
-  { id: 'booking', no: '04', name: 'Booking widget', price: 900, blurb: 'People grab a time without a phone call. Syncs with the calendar you already use.', w: ['clean', 'barber', 'groom'] },
-  { id: 'config', no: '05', name: 'Product configurator', price: 2200, blurb: 'Buyers pick colors, finishes and personalization and watch the product change as the price updates.', w: ['bottle', 'candle', 'planter'] },
-  { id: 'seo', no: '06', name: 'SEO foundations', price: 1000, blurb: 'Titles, structure, speed and schema done properly, so the right customers find you on Google and in AI answers.', w: ['coffee', 'dental', 'auto'] },
-  { id: 'landing', no: '07', name: 'Landing page', price: 1500, blurb: 'One page for a launch, an ad campaign or your best seller, built to make one thing happen.', w: ['skin', 'brew', 'sauce'] },
-  { id: 'dash', no: '08', name: 'Lead dashboard', price: 2000, blurb: 'One screen that shows where customers come from and which ones turn into money.', w: ['gym', 'resto', 'realty'] },
-  { id: 'auto', no: '09', name: 'Admin automation', price: 1200, blurb: 'Follow-ups, reminders and data entry that run on their own. You approve, it sends.', w: ['cpa', 'law', 'property'] },
-  { id: 'intake', no: '10', name: 'Lead qualifier', price: 1000, blurb: 'A few friendly questions that sort serious buyers from browsers and send each to the right place.', w: ['venue', 'cater', 'supper'] }
+  { id: 'quote', no: '01', name: 'Quote builder', price: 1260, blurb: 'Customers price the job themselves in under a minute. You get the lead with every detail filled in.', w: ['moving', 'millwork', 'tile'] },
+  { id: 'savings', no: '02', name: 'Savings calculator', price: 840, blurb: 'Show customers what they save before they ask. "Too expensive" becomes "pays for itself".', w: ['solar', 'heat', 'windows'] },
+  { id: 'reskin', no: '03', name: 'Website reskin', price: 1750, blurb: 'Your content, rebuilt with a modern look, faster pages and clear ways to book.', w: ['plumber', 'bakery', 'landscape'] },
+  { id: 'booking', no: '04', name: 'Booking widget', price: 630, blurb: 'People grab a time without a phone call. Syncs with the calendar you already use.', w: ['clean', 'barber', 'groom'] },
+  { id: 'config', no: '05', name: 'Product configurator', price: 1540, blurb: 'Buyers pick colors, finishes and personalization and watch the product change as the price updates.', w: ['bottle', 'candle', 'planter'] },
+  { id: 'seo', no: '06', name: 'SEO foundations', price: 700, blurb: 'Titles, structure, speed and schema done properly, so the right customers find you on Google and in AI answers.', w: ['coffee', 'dental', 'auto'] },
+  { id: 'landing', no: '07', name: 'Landing page', price: 1050, blurb: 'One page for a launch, an ad campaign or your best seller, built to make one thing happen.', w: ['skin', 'brew', 'sauce'] },
+  { id: 'dash', no: '08', name: 'Lead dashboard', price: 1400, blurb: 'One screen that shows where customers come from and which ones turn into money.', w: ['gym', 'resto', 'realty'] },
+  { id: 'auto', no: '09', name: 'Admin automation', price: 840, blurb: 'Follow-ups, reminders and data entry that run on their own. You approve, it sends.', w: ['cpa', 'law', 'property'] },
+  { id: 'intake', no: '10', name: 'Lead qualifier', price: 700, blurb: 'A few friendly questions that sort serious buyers from browsers and send each to the right place.', w: ['venue', 'cater', 'supper'] }
 ];
 const WORLDS = { ...A, ...B, ...C, moving };
 export const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
