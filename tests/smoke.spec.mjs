@@ -28,10 +28,38 @@ test.describe('CrosbyConfigurations smoke tests', () => {
     await expect(form.locator('input[name="bot-field"]')).toHaveCount(1);
   });
 
-  test('quote builder shows a price', async ({ page }) => {
-    await page.goto('/');
-    await page.locator('#tools').scrollIntoViewIfNeeded();
-    await expect(page.locator('#q-total')).toHaveText(/\$\d/);
+  test('the collection opens a world and switches businesses', async ({ page }) => {
+    await page.goto('/?nopop');
+    await page.locator('#collection').scrollIntoViewIfNeeded();
+    await expect(page.locator('.stage .w-moving')).toBeVisible();
+    await expect(page.locator('.w-moving .p')).toHaveText(/\$\d/);
+    await page.locator('.trades button', { hasText: 'Grout & Co. Tile' }).click();
+    await expect(page.locator('.stage .w-tile')).toBeVisible();
+    await page.locator('#index button[data-t="booking"]').click();
+    await expect(page.locator('.stage .w-clean')).toBeVisible();
+  });
+
+  test('every one of the thirty worlds mounts without errors', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto('/?nopop');
+    for (const t of await page.locator('#index button').evaluateAll(bs => bs.map(b => b.dataset.t))) {
+      await page.locator(`#index button[data-t="${t}"]`).click();
+      for (const w of await page.locator('.trades button').evaluateAll(bs => bs.map(b => b.dataset.w))) {
+        await page.locator(`.trades button[data-w="${w}"]`).click();
+        await expect(page.locator(`.stage .w-${w}`)).toBeAttached();
+      }
+    }
+    expect(errors).toEqual([]);
+  });
+
+  test('estimator applies the founding-client discount', async ({ page }) => {
+    await page.goto('/?nopop');
+    await expect(page.locator('#e-lines')).toContainText('Founding-client discount');
+    await page.locator('#e-found').uncheck();
+    await expect(page.locator('#e-lines')).not.toContainText('Founding-client discount');
+    await page.locator('#e-base button[data-v="starter"]').click();
+    await expect(page.locator('#e-total')).toHaveText('$500');
   });
 
   test('no sideways overflow', async ({ page }) => {
