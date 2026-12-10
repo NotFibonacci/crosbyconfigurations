@@ -153,20 +153,69 @@ a{color:inherit}
 .tape.y{background:var(--act);color:var(--ink);text-shadow:0 .04em 0 rgba(255,255,255,.5),0 -.02em 0 rgba(0,0,0,.25);transform:rotate(.8deg)}
 .tape.b{background:var(--cobalt);transform:rotate(-.4deg)}
 .tape.sm{font-size:clamp(18px,2vw,26px)}
-.h3d{position:relative;height:185vh}
-.h3d .sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.h3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.h3d .ovl{position:absolute;left:max(3vw,16px);bottom:max(5vh,24px);max-width:min(600px,92vw);transition:opacity .2s,transform .2s;will-change:opacity,transform}
+/* hero: the 3D laptop. The section's height is the scroll distance of the zoom and dive. */
+.h3d{position:relative;height:250vh;background:#c9c9c4}
+.h3d.flat{height:100vh;height:100svh}
+.h3d .sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#c9c9c4}
+.h3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .9s var(--ease)}
+.h3d canvas.on{opacity:1}
+.h3d .ovl{position:absolute;left:max(3vw,16px);bottom:max(5vh,24px);max-width:min(600px,92vw);z-index:2;will-change:opacity,transform}
+.h3d .ovl h1{margin:0}
 .h3d .ovl .tape{margin:0 0 10px}
-.h3d .ovl p{margin:14px 0 18px;font-size:18px;line-height:1.5;max-width:30em;background:rgba(245,246,248,.82);padding:12px 14px;border-radius:10px}
-.h3d .topbar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:14px;padding:16px max(3vw,16px);z-index:3}
+.h3d .ovl h1 .tape{font-size:clamp(30px,3.9vw,62px)}
+.h3d .ovl .spots{margin:4px 0 0}
+.h3d .ovl .lede{margin:14px 0 16px;font-size:18px;line-height:1.5;max-width:30em;background:rgba(245,246,248,.86);padding:12px 14px;border-radius:10px}
+.h3d .ovl .cta{margin:0}
+.h3d .ovl .cta .key{min-height:56px;padding:10px 16px;font-size:13px}
+.h3d .topbar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:14px;padding:16px max(3vw,16px);z-index:3;transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.h3d .topbar.away:not(:focus-within){opacity:0;transform:translateY(-14px);pointer-events:none}
 .h3d .topbar .brand{margin-right:auto}
-.h3d .hint{position:absolute;right:max(3vw,16px);bottom:max(5vh,24px);font:400 11px var(--key-f);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:rgba(245,246,248,.85);padding:8px 10px;border-radius:6px}
-.h3d .fade{position:absolute;inset:0;background:var(--scr);opacity:0;pointer-events:none}
-.sr-keys{position:absolute;left:-9999px}
-.sr-keys:focus-within{left:max(3vw,16px);top:80px;z-index:5;display:flex;flex-wrap:wrap;gap:6px;max-width:600px;background:var(--body);padding:10px;border-radius:12px}
-.sr-keys button{font:400 11px var(--key-f);padding:8px 10px;border:0;border-radius:8px;background:var(--key);color:#fff}
-#rx{position:absolute;left:-9999px}
+.h3d .hint{position:absolute;right:max(3vw,16px);bottom:max(5vh,24px);display:flex;align-items:center;gap:10px;font:400 11px var(--key-f);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);z-index:2}
+.h3d .hint i{display:block;width:1.5px;height:34px;background:linear-gradient(var(--ink) 50%,rgba(18,22,43,.18) 50%) 0 0/100% 200%;animation:hint 1.8s var(--ease) infinite}
+@keyframes hint{from{background-position:0 100%}to{background-position:0 -100%}}
+.h3d .caps{position:absolute;left:0;right:0;bottom:max(2.4vh,14px);display:grid;justify-items:center;padding:0 16px;pointer-events:none;z-index:2}
+.h3d .cap{grid-area:1/1;margin:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;opacity:0;transform:translateY(16px) rotate(-2deg) scale(1.05);transition:opacity .3s var(--ease),transform .55s var(--ease)}
+.h3d .cap.on{opacity:1;transform:none}
+.h3d .cap .tape{font-size:clamp(17px,2.1vw,30px)}
+.h3d .fade{position:absolute;inset:0;background:var(--scr);opacity:0;pointer-events:none;z-index:4}
+.h3d .still{display:none}
+.h3d.flat .more,.h3d.flat .hint{display:none}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;padding:10px 14px;border-radius:8px;background:var(--ink);color:#fff;font:400 12px var(--key-f);text-transform:uppercase;letter-spacing:.06em;text-decoration:none}
+.skip:focus{top:12px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* short landscape screens (phones on their side): a compact overlay that fits under the top bar */
+@media(max-height:560px) and (min-aspect-ratio:1/1){
+ .h3d .topbar{padding:10px max(3vw,14px)}
+ .h3d .topbar .brand svg{width:32px;height:32px}
+ .h3d .topbar .modes .key{min-height:36px;padding:6px 10px;font-size:10.5px}
+ .h3d .ovl{bottom:14px}
+ .h3d .ovl h1 .tape{font-size:clamp(20px,6.4vh,40px);margin-bottom:6px}
+ .h3d .ovl .tape.sm{font-size:13px}
+ .h3d .ovl .lede{display:none}
+ .h3d .ovl .cta{margin-top:12px}
+ .h3d .ovl .cta .key{min-height:44px}
+ .h3d .hint{display:none}
+}
+/* no WebGL: the old site in a plain screen frame */
+.no3d .h3d .still{display:block;position:absolute;right:max(3vw,16px);top:50%;width:min(50vw,780px);aspect-ratio:1280/820;transform:translateY(-50%) rotate(-1.2deg);border:clamp(8px,1vw,14px) solid #07080b;border-radius:16px;overflow:hidden;background:#2140e8;box-shadow:0 0 0 2px #b9bcc4,0 30px 60px -20px rgba(18,22,43,.45)}
+.no3d .h3d .still img{display:block;width:100%;height:auto}
+@media(max-width:900px){.h3d .topbar .modes{width:auto}.h3d .topbar .modes .key{flex:none}}
+@media(max-width:700px){
+ .h3d .topbar{padding:12px 14px;gap:10px;flex-wrap:nowrap}
+ .h3d .topbar .brand svg{width:34px;height:34px}
+ .h3d .topbar .modes{width:auto;flex-wrap:nowrap;gap:6px}
+ .h3d .topbar .modes .key{flex:none;min-height:38px;padding:6px 9px;font-size:10px}
+ .h3d .topbar .modes .key:nth-child(2),.h3d .topbar .modes .key:nth-child(3){display:none}
+ .h3d .ovl{left:14px;right:14px;bottom:max(3vh,16px);max-width:none}
+ .h3d .ovl .tape,.h3d .ovl h1 .tape{font-size:clamp(28px,8.4vw,40px);margin-bottom:8px}
+ .h3d .ovl .tape.sm{font-size:15px}
+ .h3d .ovl .lede{font-size:15.5px;margin:10px 0 12px;padding:10px 12px}
+ .h3d .ovl .lede .more{display:none}
+ .h3d .hint{display:none}
+ .h3d .caps{bottom:calc(63% + 33.5vw + 18px)}
+ .h3d .cap .tape{font-size:16px}
+ .no3d .h3d .still{left:14px;right:14px;top:78px;width:auto;transform:rotate(-1deg)}
+}
 .stage{display:grid;min-height:0!important}
 .stage>.world{position:relative!important;inset:auto!important;grid-area:1/1;min-height:clamp(560px,78vh,860px)}
 .stage>.fs-exit{grid-area:1/1;align-self:end;justify-self:start;margin:12px}
@@ -177,3 +226,4 @@ a{color:inherit}
 .coll-top .sec-h p{color:#c6cbe0}
 .coll-top .sec-h{margin:0}
 #collection{padding-top:0}
+#collection:focus{outline:none}
