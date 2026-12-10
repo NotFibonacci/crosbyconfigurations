@@ -114,3 +114,14 @@ test.describe('Secondary pages', () => {
     });
   }
 });
+
+test('spec pop-up scrolls to every option and keeps Continue visible', async ({ page }) => {
+  await page.goto('/?popnow');
+  await expect(page.locator('#sp')).toBeVisible({ timeout: 5000 });
+  const last = page.locator('.sp-opt[data-v="unsure"]');
+  await last.scrollIntoViewIfNeeded();
+  await expect(last).toBeInViewport();
+  await last.click();
+  await expect(last).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#sp-go')).toBeInViewport();
+});
