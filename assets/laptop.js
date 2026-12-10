@@ -121,7 +121,7 @@ export function mountLaptop({ canvas, hero, reduce, onDive, onReady, area }) {
   // the screen: a canvas that draws a browser frame and a window onto the tall old-site image
   const CW = 1280, BAR = 44, CH = SITE.view + BAR, SW = BW - .86, SH = SW * CH / CW;
   const screenTex = tex(CW, CH, () => {}); const sg = screenTex.userData.g;
-  const screen = new THREE.Mesh(new THREE.PlaneGeometry(SW, SH), new THREE.MeshBasicMaterial({ map: screenTex, toneMapped: false }));
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(SW, SH), new THREE.MeshBasicMaterial({ map: screenTex, toneMapped: false, fog: false }));
   screen.position.set(0, LH - .2 - .12 - SH / 2, .01); lid.add(screen);
   // the glass: reflection only (additive), so the blinds show faintly in it from an angle and vanish when we face it
   const glass = new THREE.Mesh(new THREE.PlaneGeometry(BW - .24, LH - .22), new THREE.MeshPhysicalMaterial({ color: 0x000000, roughness: .03, metalness: 0, envMap: env, envMapIntensity: GLASS, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
@@ -151,8 +151,9 @@ export function mountLaptop({ canvas, hero, reduce, onDive, onReady, area }) {
   drawScreen(0, 0, true); document.fonts.ready.then(() => { drawScreen(lastY, lastDark, true); dirty = true; });
 
   /* on the desk: a yellow pencil, so it reads as a real workspace */
+  let pencil;
   {
-    const pencil = new THREE.Group(); pencil.position.set(1.6, .148, 6.1); pencil.rotation.y = .16; scene.add(pencil);
+    pencil = new THREE.Group(); scene.add(pencil);  // placed per layout in fitStart()
     const shaft = new THREE.Mesh(new THREE.CylinderGeometry(.17, .17, 4.2, 6), new THREE.MeshStandardMaterial({ color: C.yellow, roughness: .45 })); shaft.rotation.z = Math.PI / 2; shaft.rotation.x = Math.PI / 6; shaft.castShadow = true; pencil.add(shaft);
     const cone = new THREE.Mesh(new THREE.ConeGeometry(.17, .55, 6), new THREE.MeshStandardMaterial({ color: 0xe6c79a, roughness: .8 })); cone.rotation.z = -Math.PI / 2; cone.position.x = 2.37; cone.castShadow = true; pencil.add(cone);
     const tip = new THREE.Mesh(new THREE.ConeGeometry(.06, .2, 6), new THREE.MeshStandardMaterial({ color: 0x2b2b2b, roughness: .6 })); tip.rotation.z = -Math.PI / 2; tip.position.x = 2.74; pencil.add(tip);
@@ -171,18 +172,27 @@ export function mountLaptop({ canvas, hero, reduce, onDive, onReady, area }) {
   const hull = [];
   [-1, 1].forEach(x => [-1, 1].forEach(z => hull.push(new THREE.Vector3(x * BW / 2, 0, z * BD / 2).applyMatrix4(lap.matrixWorld))));
   [-1, 1].forEach(x => [0, -LT].forEach(z => hull.push(new THREE.Vector3(x * BW / 2, LH, z).applyMatrix4(lid.matrixWorld))));
+  const pencilEnds = [new THREE.Vector3(), new THREE.Vector3()];  // the pencil stays in shot too
+  hull.push(...pencilEnds);
   const start = { d: 30, ox: 0, oy: 0 };
+  const lerp = (a, b, k) => a + (b - a) * k;
   function bbox() {
     cam.updateMatrixWorld(); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
     for (const c of hull) { v.copy(c).project(cam); const px = (v.x + 1) / 2 * W, py = (1 - v.y) / 2 * H; x0 = Math.min(x0, px); x1 = Math.max(x1, px); y0 = Math.min(y0, py); y1 = Math.max(y1, py); }
     return { x0, x1, y0, y1 };
   }
   // opening shot: a 3/4 view from the front right, distance and offset solved so the laptop fills the free rectangle
-  // the page gives us (right of the headline on wide screens, between the top bar and the text on phones)
+  // the page gives us (between the top bar and the info block under the laptop), centered in it
   function fitStart() {
     const A = W / H, Rr = (area && area()) || { l: W * .5, r: W * .97, t: H * .12, b: H * .92 };
     const rw = Math.max(40, Rr.r - Rr.l), rh = Math.max(40, Rr.b - Rr.t);
-    dir.set(A < 1.1 ? .36 : .5, .5, A < 1.1 ? 1 : .92).normalize();
+    const narrow = A < 1.1;
+    dir.set(narrow ? .3 : .5, narrow ? .62 : .28, 1).normalize();
+    // wide screens: the pencil lies off the laptop's front-left corner, outside the fit, so the laptop gets the height;
+    // narrow screens: in front of it, inside the laptop's width and inside the fit
+    if (narrow) { pencil.position.set(2.9, .148, 4.75); pencil.rotation.y = .2; } else { pencil.position.set(-7.3, .148, 3.3); pencil.rotation.y = -.55; }
+    pencil.updateMatrixWorld(true); renderer.shadowMap.needsUpdate = true;
+    [-2.85, 2.85].forEach((x, i) => narrow ? pencilEnds[i].set(x, -.15, 0).applyMatrix4(pencil.matrixWorld) : pencilEnds[i].copy(hull[0]));
     cam.clearViewOffset(); cam.updateProjectionMatrix();
     let d = 30, b;
     for (let i = 0; i < 5; i++) {   // apparent size goes roughly as 1/distance, so a few rescales converge
@@ -190,12 +200,12 @@ export function mountLaptop({ canvas, hero, reduce, onDive, onReady, area }) {
       d *= Math.max((b.x1 - b.x0) / rw, (b.y1 - b.y0) / rh);
     }
     cam.position.copy(lapC).addScaledVector(dir, d); cam.lookAt(lapC); b = bbox();
-    start.d = d; start.ox = (b.x0 + b.x1) / 2 - (Rr.l + Rr.r) / 2; start.oy = (b.y0 + b.y1) / 2 - (Rr.t + Rr.b) / 2;
+    start.d = d; start.ox = (b.x0 + b.x1) / 2 - (Rr.l + Rr.r) / 2; start.oy = (b.y0 + b.y1) / 2 - lerp(Rr.t + (b.y1 - b.y0) / 2, Rr.b - (b.y1 - b.y0) / 2, narrow ? .8 : .5);  // phones: sit low, right above the text
+    scene.fog.near = Math.max(40, d + 12); scene.fog.far = scene.fog.near + 55;  // the desk fades at the horizon, never the laptop
   }
   function size() { const r = canvas.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height); renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); fitStart(); dirty = true; }
   new ResizeObserver(size).observe(canvas); size();
   document.fonts.ready.then(() => { fitStart(); dirty = true; });  // the headline's width changes once its font arrives
-  const lerp = (a, b, k) => a + (b - a) * k;
   function camAt(p) {
     const A = W / H, narrow = A < .8, t = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
     const k = inOut(seg(p, BEATS.swing)), drift = inOut2(seg(p, [BEATS.swing[1], BEATS.dive[0]])), dive = seg(p, BEATS.dive);
@@ -218,7 +228,7 @@ export function mountLaptop({ canvas, hero, reduce, onDive, onReady, area }) {
     const oy = lerp(start.oy, H * (narrow ? .13 : A < 1.1 ? .05 : .03), k) * (1 - Math.min(1, dive * 1.7));
     cam.setViewOffset(W, H, ox, oy, W, H);
     cam.updateProjectionMatrix();
-    glass.material.envMapIntensity = GLASS * (1 - k);
+    glass.material.envMapIntensity = GLASS * (1 - k) * (A < 1.1 ? .4 : 1);
     // the old site scrolls once the camera is close enough to read it; then the screen goes dark for the dive
     // and once the screen covers the whole view, it turns the new collection's color as we go through
     drawScreen(inOut(seg(p, BEATS.site)) * SITE.end, clamp01((coverD - d) / (coverD * .3)));

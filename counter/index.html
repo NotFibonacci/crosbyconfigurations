@@ -21,14 +21,16 @@
   <canvas id="dev" aria-hidden="true"></canvas>
   <div class="still" aria-hidden="true"><img src="/assets/oldsite.jpg" alt="" width="1280" height="6188" decoding="async"></div>
   <div class="topbar" id="topbar">
-   <a class="brand" href="#top"><svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><g fill="none" stroke="#12162b" stroke-width="5.2" stroke-linecap="round"><path d="M51.32 14.60A26 26 0 1 0 51.32 49.40"/><path d="M42.78 22.30A14.5 14.5 0 1 0 42.78 41.70"/></g><path d="M32 32H55" stroke="#1e3a9e" stroke-width="5.2" stroke-linecap="round"/><circle cx="32" cy="32" r="4.6" fill="#ffd21f" stroke="#12162b" stroke-width="1.5"/></svg><span><b>Crosby</b><small>Configurations</small></span></a>
-   <nav class="modes" aria-label="Main"><a class="key" href="#collection">Tools</a><a class="key" href="#work">Work</a><a class="key" href="#pricing">Pricing</a><a class="key act" href="#start">Start</a></nav>
+   <a class="brand" href="#top"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><g fill="none" stroke="#12162b" stroke-width="5.2" stroke-linecap="round"><path d="M51.32 14.60A26 26 0 1 0 51.32 49.40"/><path d="M42.78 22.30A14.5 14.5 0 1 0 42.78 41.70"/></g><path d="M32 32H55" stroke="#ff5b1f" stroke-width="5.2" stroke-linecap="round"/><circle cx="32" cy="32" r="4.6" fill="#ff5b1f"/></svg><span class="wm"><b>Crosby</b> <span>Configurations</span></span></a>
+   <nav class="nav" aria-label="Main"><a class="ln tools" href="#collection">Tools</a><a class="ln" href="#work">Work</a><a class="ln" href="#pricing">Pricing</a><a class="btn" href="#start">Start</a></nav>
   </div>
-  <div class="ovl" id="ovl">
-   <h1><span class="tape">Websites,</span><br><span class="tape y">configured</span><br><span class="tape">to sell.</span></h1>
+  <div class="info" id="info">
+   <h1 class="vh">Websites, configured to sell.</h1>
    <p class="spots"><span class="tape b sm" id="spots"></span></p>
-   <p class="lede">Quote builders, calculators and configurators for businesses that want their website doing real work. <span class="more">Scroll to see where this site started.</span></p>
-   <p class="cta"><a class="key act" href="#collection" data-dive>Skip to the tools<small>Ten working demos</small></a></p>
+   <div class="row">
+    <p class="lede">Quote builders, calculators and configurators for businesses that want their website doing real work.</p>
+    <p class="cta"><a class="btn" href="#collection" data-dive>Skip to the tools <span aria-hidden="true">&darr;</span></a></p>
+   </div>
   </div>
   <div class="caps" id="caps">
    <p class="cap"><span class="tape sm">This was my site.</span></p>
@@ -82,11 +84,12 @@ let L = null;
 if (gl) {
   try {
     const { mountLaptop } = await import('/assets/laptop.js');
-    // the free part of the opening frame: right of the headline on wide screens, between the top bar and the text on narrow ones
+    // the free part of the opening frame: between the top bar and the info block under the laptop
     const area = () => {
-      const W = innerWidth, H = innerHeight, bar = $('#topbar'), ovl = $('#ovl'), top = bar.offsetTop + bar.offsetHeight + 4;
-      if (W / H >= 1.1) { const right = Math.max(...[...ovl.querySelectorAll('.tape,.lede,.cta .key')].map(e => e.getBoundingClientRect().right)); return { l: right + W * .035, r: W - Math.max(18, W * .03), t: top, b: H - Math.max(26, H * .07) }; }
-      return { l: 12, r: W - 12, t: top, b: ovl.offsetTop - 14 };
+      const W = innerWidth, bar = $('#topbar'), info = $('#info'), top = bar.offsetTop + bar.offsetHeight + 6, bottom = info.offsetTop - 14;
+      // centered; on wide screens capped near 74% of the width so the desk still frames it
+      if (W >= 700) return { l: W * .13, r: W * .87, t: top, b: bottom };
+      return { l: 8, r: W - 8, t: top, b: bottom };
     };
     L = mountLaptop({ canvas, hero, reduce, area, onDive: dive, onReady: () => canvas.classList.add('on') });
   } catch (e) { L = null; }
@@ -96,13 +99,13 @@ const flat = reduce || !L;
 hero.classList.toggle('flat', flat);
 
 /* the overlay, captions and the final fade follow the same scroll progress as the camera */
-const ovl = $('#ovl'), fade = $('#fade'), hint = $('#hint'), bar = $('#topbar'), caps = [...document.querySelectorAll('#caps .cap')];
+const info = $('#info'), fade = $('#fade'), hint = $('#hint'), bar = $('#topbar'), caps = [...document.querySelectorAll('#caps .cap')];
 const CAPS = [[.24, .48], [.5, .7], [.72, .89]];  // caption beats, inside the camera beats in /assets/laptop.js
 let capOn = -2;
 function onScroll() {
   const r = hero.getBoundingClientRect(), p = flat ? 0 : clamp01(-r.top / Math.max(1, r.height - innerHeight));
-  const o = 1 - seg(p, .015, .11);
-  ovl.style.opacity = o; ovl.style.transform = `translateY(${-seg(p, 0, .12) * 40}px)`; ovl.style.visibility = o < .02 ? 'hidden' : '';
+  const o = 1 - seg(p, .01, .09);  // the info block leaves as soon as the camera starts to move in
+  info.style.opacity = o; info.style.transform = `translateY(${seg(p, 0, .12) * 30}px)`; info.style.visibility = o < .02 ? 'hidden' : '';
   bar.classList.toggle('away', p > .25);
   hint.style.opacity = 1 - seg(p, 0, .04);
   fade.style.opacity = seg(p, .965, 1);
