@@ -154,58 +154,7 @@ ${hdCss('millwork', '--lg:46px;--lgm:44px;padding-bottom:14px;border-bottom:1px 
   }
 };
 
-/* ================= SAVINGS CALCULATOR ================= */
-const LG_windows = /*logo:windows*/'<svg viewBox="0 0 177.6 44" role="img" aria-label="Clearview Windows"><rect x="2.5" y="3.5" width="29" height="36" rx="2" fill="none" stroke="#efe7da" stroke-width="2.6"/><path d="M17 4V39M3 21.5H31" stroke="#efe7da" stroke-width="2"/><path d="M21.5 15L26.5 9.5M21.5 18.5L28 11.5" stroke="#ffd59a" stroke-width="1.5" stroke-linecap="round"/><path d="M53 27.5q-2.9 0-5.3-1.1q-2.3-1.2-3.7-3.6q-1.4-2.3-1.4-5.7q0-2.6.8-4.5q.9-2 2.3-3.3q1.5-1.3 3.4-2q1.9-.6 4-.6q1.7 0 3.2.4q1.4.3 2.7 1l.1 3.7h-.3l-1.5-2.4q-.3-.5-.7-1q-.3-.5-.9-.7q-.4-.2-.8-.3q-.5-.1-1.1-.1q-1.8 0-3.2.9q-1.4.9-2.3 3.1q-.8 2.1-.8 5.8q0 3.7.8 5.9q.8 2.1 2.2 3q1.4.9 3.1.9q1 0 1.5-.1q.6-.1 1.2-.4q.6-.2.9-.7q.3-.5.5-1l1.3-2.9h.3l-.1 4.2q-1.2.7-2.8 1.1q-1.6.4-3.4.4m15-.5h-7.2v-.3l.3-.1q1.1-.4 1.1-1.5v-16.1q0-.6-.2-.9q-.3-.3-.9-.4l-.3-.1v-.3l5.4-1.3l.4.2l-.1 4.2v10.3q0 1.1 0 2.2q0 1.1 0 2.2q0 .6.3 1q.2.3.8.5l.4.1v.3m8.8-14.9q2 0 3.3.8q1.4.8 2.1 2.2q.8 1.3.8 3.1q0 .3 0 .7q-.1.3-.2.6h-8.9q0 3.2 1.1 4.6q1.2 1.5 3.4 1.5q1.5 0 2.4-.5q1-.5 1.8-1.4l.3.2q-1 1.7-2.5 2.6q-1.6 1-3.7 1q-2.1 0-3.8-1q-1.6-.9-2.6-2.6q-.9-1.7-.9-4.1q0-2.4 1.1-4.2q1.1-1.7 2.7-2.6q1.7-.9 3.6-.9m-.1.6q-.9 0-1.5.5q-.6.6-.9 1.9q-.4 1.3-.4 3.8h5.1q.3-3.3-.2-4.7q-.6-1.5-2.1-1.5m12.2 14.8q-1.8 0-3-1q-1.1-1-1.1-2.9q0-1.4 1.4-2.6q1.4-1.2 4.5-1.8q.5-.1 1.1-.2q.6-.1 1.3-.2v-2.4q0-2-.5-2.8q-.5-.8-1.6-.8q-.7 0-1.1.4q-.4.5-.6 1.6v.4q-.1 1.2-.7 1.8q-.5.6-1.4.6q-.7 0-1.3-.4q-.5-.5-.5-1.3q0-1.3.9-2.1q.8-.8 2.3-1.3q1.4-.4 3-.4q2.7 0 4.1 1.3q1.5 1.3 1.5 4.3v6.6q0 1.4 1.3 1.4h.6l.3.2q-.6.7-1.3 1.1q-.6.4-1.9.4q-1.3 0-2-.6q-.8-.6-1.1-1.7q-.8 1-1.8 1.7q-.9.7-2.4.7m1.8-1.9q.6 0 1.1-.3q.5-.2 1.3-.8v-5.1q-.3.1-.6.1q-.3.1-.7.2q-1.4.3-2.2 1.2q-.9.8-.9 2.3q0 1.2.6 1.8q.6.6 1.4.6m17.1 1.4h-7.8v-.3l.5-.1q.6-.2.8-.6q.2-.3.2-.9v-9.4q0-.6-.2-1q-.2-.3-.8-.4l-.5-.1v-.3l5.2-1.7l.3.3l.3 2.5v.3q.4-.9 1-1.6q.7-.7 1.5-1.1q.9-.5 1.7-.5q1.1 0 1.7.7q.6.6.6 1.5q0 1.1-.6 1.6q-.5.6-1.4.6q-1.2 0-2.2-1.3q-.3-.5-.7-.5q-.4-.1-.7.4q-.3.2-.5.6q-.2.4-.4.9v8.3q0 1.2 1 1.5l1 .3v.3m13.9.1h-1.7l-5.3-12.8q-.5-1-1.5-1.3l-.4-.1v-.3h7.8v.3l-.6.1q-1.1.3-.7 1.6l3.2 8.3l2.9-8.3q.2-.6.1-1q-.1-.4-.7-.5l-.7-.2v-.3h4.3v.3l-.9.2q-.5.1-.9.4q-.3.3-.5.9l-4.4 12.7m11.1-16.5q-1.1 0-1.8-.7q-.7-.6-.7-1.6q0-1 .7-1.7q.7-.6 1.8-.6q1 0 1.7.6q.7.7.7 1.7q0 1-.7 1.6q-.7.7-1.7.7m3.4 16.4h-7v-.3l.4-.1q.6-.2.9-.6q.2-.3.2-.9v-9.4q0-.6-.2-1q-.3-.3-.9-.4l-.4-.1v-.3l5.5-1.7l.3.3l-.1 4.2v8.4q0 .6.2 1q.3.3.8.5l.3.1v.3m8.9-14.9q1.9 0 3.3.8q1.4.8 2.1 2.2q.8 1.3.8 3.1q0 .3-.1.7q0 .3-.1.6h-8.9q0 3.2 1.1 4.6q1.2 1.5 3.4 1.5q1.5 0 2.4-.5q.9-.5 1.7-1.4l.3.2q-.9 1.7-2.4 2.6q-1.6 1-3.7 1q-2.2 0-3.8-1q-1.7-.9-2.6-2.6q-.9-1.7-.9-4.1q0-2.4 1.1-4.2q1-1.7 2.7-2.6q1.7-.9 3.6-.9m-.1.6q-.9 0-1.5.5q-.6.6-1 1.9q-.3 1.3-.3 3.8h5.1q.3-3.3-.2-4.7q-.6-1.5-2.1-1.5m15.7 14.4h-1.8l-4.6-12.7q-.3-1-1.3-1.3l-.5-.2v-.3h7.3v.3l-.4.1q-1.2.4-.8 1.4l2.8 8.5l2.5-6.6l-.6-1.7q-.2-.6-.4-1q-.3-.3-.6-.5l-.5-.2v-.3h6.2v.3l-.4.2q-.5.1-.6.4q-.1.3.1.9l2.8 8.4l2.8-8.3q.5-1.1-.4-1.4l-.7-.2v-.3h3.6v.3l-.7.2q-.5.1-.7.4q-.2.4-.4.9l-4.3 12.7h-1.6l-3.3-9.8l-3.5 9.8" fill="#fff"/><path d="M45.7 39.5h-1.1l-1.4-5.4h1l.7 2.9q.1.3.2.6q0 .4.1.7q0 .1 0 .3q0-.2.1-.3q0-.3.1-.7q.1-.3.1-.6l.8-2.9h1l.7 2.9q.1.3.2.6q0 .4.1.7q0 .1 0 .2q0-.1.1-.2q0-.3.1-.7q.1-.3.1-.6l.7-2.9h1.1l-1.5 5.4h-1.1l-.8-3q-.1-.4-.2-.9q0-.2 0-.3q-.1.1-.1.3q-.1.5-.2.9l-.8 3m8.8-5.4h1v5.4h-1v-5.4m6.4 5.4h-1v-5.4h1.1l1.9 3q.1.2.2.4q.2.2.3.5q.1.2.2.3q-.1-.1-.1-.3q0-.3 0-.6q0-.3 0-.5v-2.8h1v5.4h-1.1l-1.7-2.7q-.2-.2-.3-.5q-.1-.2-.3-.5q-.1-.2-.2-.5q0 .2 0 .4q0 .4 0 .7q0 .3 0 .4v2.7m9.9 0h-1.8v-5.4h1.8q.8 0 1.4.3q.6.4.9 1q.3.6.3 1.4q0 .8-.3 1.4q-.3.7-.9 1q-.6.3-1.4.3m-.9-4.5v3.7h.8q.6 0 1-.2q.4-.3.6-.7q.1-.4.1-1q0-.6-.1-1q-.2-.4-.6-.6q-.4-.2-.9-.2h-.9m10.1 4.6q-.7 0-1.2-.4q-.6-.3-.9-.9q-.4-.6-.4-1.5q0-.9.4-1.5q.3-.6.9-.9q.5-.4 1.2-.4q.7 0 1.3.4q.5.3.9.9q.3.6.3 1.5q0 .9-.3 1.5q-.4.6-.9.9q-.6.4-1.3.4m0-.9q.5 0 .8-.2q.3-.2.5-.7q.2-.4.2-1q0-.6-.2-1q-.2-.5-.5-.7q-.3-.2-.8-.2q-.4 0-.8.2q-.3.2-.5.7q-.2.4-.2 1q0 .6.2 1q.2.5.5.7q.4.2.8.2m9 .8h-1.1l-1.5-5.4h1.1l.7 2.9q.1.3.1.6q.1.4.1.7q.1.1.1.3q0-.2 0-.3q.1-.3.2-.7q0-.3.1-.6l.7-2.9h1.1l.7 2.9q.1.3.1.6q.1.4.2.7q0 .1 0 .2q0-.1 0-.2q.1-.3.2-.7q0-.3.1-.6l.7-2.9h1l-1.4 5.4h-1.1l-.8-3q-.1-.4-.2-.9q0-.2-.1-.3q0 .1 0 .3q-.1.5-.2.9l-.8 3m10.7.1q-.7 0-1.1-.2q-.5-.2-.8-.6q-.2-.4-.2-.9h.9q0 .3.2.5q.1.2.4.3q.2.1.5.1q.4 0 .6-.1q.2-.1.4-.3q.1-.2.1-.4q0-.2-.1-.4q-.1-.1-.3-.2q-.3-.1-.5-.2l-.7-.1q-.6-.2-1-.5q-.4-.4-.4-1q0-.4.3-.8q.2-.4.7-.6q.4-.2 1-.2q.6 0 1 .2q.4.2.7.6q.2.3.2.8h-.9q-.1-.4-.3-.5q-.3-.2-.7-.2q-.3 0-.6.1q-.2 0-.3.2q-.1.2-.1.4q0 .2.1.3q.2.2.4.3q.2.1.4.1l.5.1q.3.1.6.2q.3.2.5.3q.2.2.4.5q.1.2.1.6q0 .5-.3.8q-.2.4-.7.6q-.4.2-1 .2" fill="#ffd59a"/></svg>'/*/logo*/;
-const windows = {
-  id: 'windows', biz: 'Clearview Windows', fonts: 'DM Serif Display:ital@0;1|Inter:wght@400;600',
-  css: `.w-windows{color:#fff;font-family:Inter,sans-serif;background:#1b2a3a}
-.w-windows .in{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,420px);gap:4vw;padding:clamp(24px,4vw,60px);align-items:center}
-.w-windows h4{font:400 clamp(40px,5vw,80px)/.95 'DM Serif Display';margin:0;text-shadow:0 2px 20px rgba(0,0,0,.35)}
-.w-windows h4 em{color:#ffd59a}
-.w-windows .hint{margin-top:14px;font-size:14px;opacity:.85}
-.w-windows .panel{background:rgba(255,255,255,.92);color:#1b2a3a;padding:24px;border-radius:4px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
-.w-windows .ctl{margin-bottom:16px}.w-windows .ctl-l,.w-windows .rng label{display:flex;justify-content:space-between;font:600 12px Inter;letter-spacing:.1em;text-transform:uppercase;color:#5c6b7a;margin-bottom:8px}
-.w-windows .rng output{color:#1b2a3a;font-size:16px}
-.w-windows input[type=range]{width:100%;accent-color:#c46b2c}
-.w-windows .opts{display:flex;flex-wrap:wrap;gap:6px}
-.w-windows .opts button{padding:8px 12px;border:1px solid #c9d2db;background:#fff;font:600 13px Inter;cursor:pointer;color:#1b2a3a;border-radius:3px}
-.w-windows .opts button[aria-pressed=true]{background:#1b2a3a;color:#fff;border-color:#1b2a3a}
-.w-windows .res{border-top:1px solid #d7dde3;padding-top:14px;display:flex;justify-content:space-between;align-items:end}
-.w-windows .res b{font:400 46px/1 'DM Serif Display'}.w-windows .res small{color:#5c6b7a;font-size:13px}
-.w-windows .go{margin-top:14px;width:100%;padding:13px;border:0;background:#c46b2c;color:#fff;font:600 15px Inter;cursor:pointer;border-radius:3px}
-@media(max-width:800px){.w-windows .in{grid-template-columns:1fr}}
-.w-windows .scene{position:absolute;inset:0}
-${hdCss('windows', '--lg:42px')}
-.w-windows>.hd nav span{font:600 13px Inter;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
-@media(max-width:600px){.w-windows>.hd{order:-2;padding-bottom:12px}.w-windows .scene{position:relative;inset:auto;order:-1;flex:none;height:280px}.w-windows .in{padding:20px 16px 18px;gap:20px}.w-windows h4{font-size:38px}.w-windows .panel{padding:20px 18px}.w-windows .res{flex-wrap:wrap;gap:6px 14px}}`,
-  mount(root, c) {
-    const scene = c.canvas(root, 'bgc'); const fog = c.canvas(root, 'bgc'); const box = c.el('div', 'scene'); root.prepend(box); box.append(scene.c, fog.c);
-    root.insertAdjacentHTML('beforeend', hd(LG_windows, '<span class="x">Replacement</span><span class="x">Doors</span><span class="x">Free check</span>') + `<div class="in"><div><h4>Stop paying to<br>heat the <em>outside</em>.</h4><p class="hint">Drag across the glass. Every window you upgrade clears a little more.</p></div><div class="panel"><div class="ctrls"></div><div class="res"><div><small>Saved each year</small><br><b class="p">$0</b></div><small class="f2"></small></div><button class="go" type="button">Book a free window check</button></div></div>`);
-    const ctr = $(root, '.ctrls');
-    const n = c.range({ label: 'Windows to replace', min: 4, max: 30, value: 12 });
-    const glass = c.chips({ label: 'What you have now', options: [['single', 'Single pane'], ['old', 'Old double pane'], ['newer', 'Newer double pane']], value: 'old' });
-    const clim = c.chips({ label: 'Winters', options: [['1', 'Mild'], ['1.4', 'Cold'], ['1.8', 'Very cold']], value: '1.4' });
-    [n, glass, clim].forEach(x => { ctr.append(x.el); x.on(calc); });
-    $(root, '.go').addEventListener('click', () => c.tryIt('Window savings'));
-    const paintScene = () => { const { g, w, h } = scene; const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#24384f'); gr.addColorStop(1, '#41566e'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
-      g.fillStyle = 'rgba(255,255,255,.9)'; const R = c.rand(11); for (let i = 0; i < 70; i++) g.fillRect(R() * w, R() * h * .5, 1.5, 1.5);
-      g.fillStyle = '#e8eef4'; g.beginPath(); g.moveTo(0, h * .82); for (let x = 0; x <= w; x += 40) g.lineTo(x, h * .8 + Math.sin(x * .01) * 10); g.lineTo(w, h); g.lineTo(0, h); g.fill();
-      for (let i = 0; i < 6; i++) { const x = w * (.08 + i * .17), y = h * .8; g.fillStyle = '#16212d'; g.beginPath(); g.moveTo(x, y - 120); g.lineTo(x - 34, y); g.lineTo(x + 34, y); g.fill(); }
-      g.fillStyle = 'rgba(255,190,110,.9)'; g.fillRect(w * .62, h * .55, 46, 40); g.fillStyle = 'rgba(255,210,140,.25)'; g.beginPath(); g.arc(w * .62 + 23, h * .55 + 20, 90, 0, 7); g.fill();
-      // window frame
-      g.strokeStyle = '#efe7da'; g.lineWidth = 18; g.strokeRect(9, 9, w - 18, h - 18); g.lineWidth = 10; g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w / 2, h); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke(); };
-    new ResizeObserver(paintScene).observe(scene.c); paintScene();
-    let clear = 0;
-    const frost = k => { const { g, w, h } = fog; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, w, h); g.fillStyle = `rgba(225,235,245,${.82 - k * .5})`; g.fillRect(0, 0, w, h);
-      const R = c.rand(5); g.globalCompositeOperation = 'destination-out'; const holes = Math.round(k * 26); for (let i = 0; i < holes; i++) { const x = R() * w, y = R() * h, r = 60 + R() * 90; const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); } };
-    fog.c.style.pointerEvents = 'auto'; fog.c.style.zIndex = 1;
-    fog.c.addEventListener('pointermove', e => { const r = fog.c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, g = fog.g; g.globalCompositeOperation = 'destination-out'; const gr = g.createRadialGradient(x, y, 0, x, y, 70); gr.addColorStop(0, 'rgba(0,0,0,.6)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - 70, y - 70, 140, 140); });
-    new ResizeObserver(() => frost(clear)).observe(fog.c);
-    function calc() { const per = { single: 38, old: 22, newer: 9 }[glass.get()] * +clim.get(), s = per * n.get(), cost = n.get() * 650;
-      c.tween($(root, '.p'), s); $(root, '.f2').textContent = `About ${Math.round(cost / s)} years to pay back`; clear = Math.min(1, n.get() / 30 * (glass.get() === 'newer' ? .5 : 1)); frost(clear); }
-    calc();
-  }
-};
+/* ================= SAVINGS CALCULATOR: flag-solar.js, flag-heat.js, flag-windows.js ================= */
 
 /* ================= WEBSITE RESKIN (shared before/after rig, three very different "afters") ================= */
 function reskin(cfg) {
@@ -325,4 +274,4 @@ const landscape = reskin({
       blades.forEach(b => { const x = b.x * w, sway = Math.sin(t * 1.4 + b.p + x * .004) * 14; g.strokeStyle = `hsl(${85 + b.c * .3},${45 + b.c * .3}%,${18 + b.c * .4}%)`; g.lineWidth = 3; g.beginPath(); g.moveTo(x, h); g.quadraticCurveTo(x + sway * .3, h - b.h * .5, x + sway, h - b.h); g.stroke(); }); }); }
 });
 
-export const A = { moving, millwork, windows, plumber, bakery, landscape };
+export const A = { moving, millwork, plumber, bakery, landscape };
