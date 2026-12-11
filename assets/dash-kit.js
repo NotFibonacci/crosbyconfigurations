@@ -131,7 +131,11 @@ export function lineChart({ w, h, xs, series, max, ref, band, T, fmt = int, yfmt
     // the label goes in the clear band: under the line if the data runs above it at the right end, over it otherwise
     const ly = above && !below ? y + 15 : above && below ? y + 15 : y - 6;
     s += `<line x1="${left}" x2="${left + pw}" y1="${y}" y2="${y}" stroke="${T.mute}" stroke-width="1.5" stroke-dasharray="6 4"/>` + `<text x="${left + 6}" y="${ly}" fill="${T.ink}" font-size="11" font-weight="600" font-family="${T.font}" class="tn">${esc(ref.label)}</text>`; }
-  for (const S of series) { const v = S.vals[n - 1], x = X(n - 1), y = Y(v); s += `<circle cx="${x}" cy="${y}" r="4" fill="${S.color}" stroke="${T.surf}" stroke-width="2"/>`; if (S.ends) s += `<text x="${x + 9}" y="${y + 4}" fill="${T.ink}" font-size="12" font-weight="600" font-family="${T.font}" class="tn">${esc(fmt(v))}</text>` + (endW > 40 ? tx(x + 9, y + 18, S.name, T) : ''); }
+  // end labels: pushed apart so two series that finish close together never collide
+  const gap = endW > 40 ? 32 : 16, ends = series.map(S => ({ S, y: Y(S.vals[n - 1]) })).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) ends[i].ly = Math.max(ends[i].y, (ends[i - 1].ly ?? ends[i - 1].y) + gap);
+  if (ends.length) { ends[0].ly = ends[0].ly ?? ends[0].y; const over = ends[ends.length - 1].ly - (top + ph + 4); if (over > 0) ends.forEach(e => e.ly -= over); }
+  for (const { S, y, ly } of ends) { const x = X(n - 1); s += `<circle cx="${x}" cy="${y}" r="4" fill="${S.color}" stroke="${T.surf}" stroke-width="2"/>`; if (S.ends) s += `<text x="${x + 9}" y="${ly + 4}" fill="${T.ink}" font-size="12" font-weight="600" font-family="${T.font}" class="tn">${esc(fmt(S.vals[n - 1]))}</text>` + (endW > 40 ? tx(x + 9, ly + 18, S.name, T) : ''); }
   // hover columns: one readout per week with every series
   xs.forEach((l, i) => { const cw = pw / Math.max(1, n - 1); s += `<rect x="${X(i) - cw / 2}" y="${top}" width="${cw}" height="${ph}" fill="transparent" data-tip="${esc(series.map(S => fmt(S.vals[i]) + ' ' + S.name).join(' · '))}|Week of ${esc(l)}"/>`; });
   return s + '</svg>';
@@ -142,14 +146,15 @@ export function hBars({ w, rows, max, fmt = int, T, rowH = 30, labelW = 96, thic
   const valW = 54, pw = Math.max(10, w - labelW - valW), h = rows.length * rowH + (ref ? 18 : 4);
   max = max || niceMax(Math.max(1, ...rows.map(r => r.v), ref ? ref.v * 1.2 : 0), 4);
   let s = `<svg class="ch" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(title)}">`;
+  // the reference line goes under the bars and their values
+  if (ref) { const x = labelW + ref.v / max * pw; s += `<line x1="${x}" x2="${x}" y1="12" y2="${h}" stroke="${T.mute}" stroke-width="1.5" stroke-dasharray="6 4"/>` + tx(x, 9, ref.label, T, x > w - 80 ? 'end' : 'middle', 'tn'); }
   rows.forEach((r, i) => {
     const y = i * rowH + (rowH - thick) / 2 + (ref ? 14 : 0), bw = Math.max(r.v > 0 ? 2 : 0, r.v / max * pw);
     s += `<text x="0" y="${y + thick / 2 + 4}" fill="${T.ink}" font-size="12.5" font-family="${T.font}">${esc(r.label)}</text>`;
     s += `<rect x="${labelW}" y="${y}" width="${pw}" height="${thick}" fill="${T.grid}" opacity=".5" rx="2"/>` + bar(labelW, y, bw, thick, r.color, 'right', 3);
-    s += `<text x="${labelW + bw + 8}" y="${y + thick / 2 + 4}" fill="${T.ink}" font-size="12.5" font-weight="600" font-family="${T.font}" class="tn">${esc(r.text != null ? r.text : fmt(r.v))}</text>`;
+    s += `<text x="${labelW + bw + 8}" y="${y + thick / 2 + 4}" fill="${T.ink}" font-size="12.5" font-weight="600" font-family="${T.font}" class="tn" stroke="${T.surf}" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${esc(r.text != null ? r.text : fmt(r.v))}</text>`;
     s += `<rect x="0" y="${y - (rowH - thick) / 2}" width="${w}" height="${rowH}" fill="transparent" data-tip="${esc(r.tip || fmt(r.v) + '|' + r.label)}"/>`;
   });
-  if (ref) { const x = labelW + ref.v / max * pw; s += `<line x1="${x}" x2="${x}" y1="12" y2="${h}" stroke="${T.mute}" stroke-width="1.5" stroke-dasharray="6 4"/>` + tx(x, 9, ref.label, T, x > w - 80 ? 'end' : 'middle', 'tn'); }
   return s + '</svg>';
 }
 
@@ -171,7 +176,7 @@ export function cols({ w, h, cats, stacks, max, ref, T, fmt = int, hi = -1, titl
       s += S.ghost ? `<rect x="${x + .75}" y="${y1 + .75}" width="${bw - 1.5}" height="${Math.max(0, hh - 1.5)}" fill="none" stroke="${S.color}" stroke-width="1.5" stroke-dasharray="3 2" rx="2"/>`
         : k === topK ? bar(x, y1, bw, hh, S.color) : `<rect x="${x}" y="${y1}" width="${bw}" height="${hh}" fill="${S.color}"/>`;
     });
-    if (i % every === 0 || i === n - 1) s += tx(left + slot * i + slot / 2, h - 6, c, T, 'middle');
+    if (i % every === 0 || (i === n - 1 && (n - 1) % every >= every * .6)) s += tx(left + slot * i + slot / 2, h - 6, c, T, 'middle');
     s += `<rect x="${left + slot * i}" y="${top}" width="${slot}" height="${ph}" fill="transparent" data-tip="${esc(stacks.map(S => fmt(S.vals[i]) + ' ' + S.name).join(' · '))}|${esc(c)}"/>`;
   });
   if (ref) { const y = Y(ref.v); s += `<line x1="${left}" x2="${left + pw}" y1="${y}" y2="${y}" stroke="${T.mute}" stroke-width="1.5" stroke-dasharray="6 4"/>` + tx(left + pw, y - 6, ref.label, T, 'end', 'tn'); }
