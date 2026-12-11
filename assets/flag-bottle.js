@@ -178,6 +178,7 @@ export const bottle = {
 
 /* ---------- the 3D studio ---------- */
 function build(THREE, host, root, reduce) {
+  let onResize = null;
   const panel = $(root, '.panel'), types = $(root, '.types');
   const S = makeStudio(THREE, host, {
     reduce, bg: 0xdfe4e7, exposure: 1.02, fov: 26,
@@ -190,7 +191,7 @@ function build(THREE, host, root, reduce) {
       const tr = types.getBoundingClientRect(), lift = side && tr.top < r.bottom ? Math.max(0, (r.bottom - tr.top) * .45) : 0;
       const tx = $(root, '.lead h4').getBoundingClientRect().right, cx = side ? (Math.max(tx, r.left + W * .3) + pr.left) / 2 - r.left : W / 2;
       return { x: cx - W / 2, y: side ? -lift + 18 : 6 }; },
-    watch: [panel]
+    watch: [panel], onSize: () => onResize && onResize()
   });
   const { prod } = S, V2 = THREE.Vector2;
 
@@ -317,6 +318,7 @@ function build(THREE, host, root, reduce) {
     strawMat.color.set(lt === LIDT.stone[0] ? 0xd9d6cf : 0x1c1e21);
   }
   let dead = false, focused = false, last = {};
+  onResize = () => { if (last.type) S.setView(frameFor(last.type, focused), true); };
   return {
     set(st, what) {
       const geo = what === 'all' || last.type !== st.type || last.oz !== st.oz || last.lid !== st.lid || last.lidT !== st.lidT;

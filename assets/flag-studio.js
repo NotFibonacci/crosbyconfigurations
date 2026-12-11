@@ -130,7 +130,7 @@ export function makeStudio(THREE, host, o) {
     THREE, renderer, scene, cam, prod, spin, key, hemi, cyc, tex, setContact, contact, setView, view, bump, turnBy, faceFront, kick, size,
     track: x => (extra.push(x), x),
     onFrame: f => frames.push(f),
-    keepAlive(on) { always = Math.max(0, always + (on ? 1 : -1)); kick(); },
+    keepAlive(on) { always = on ? 1 : 0; kick(); },
     setEnv(spec) { const old = envRT; envRT = envFrom(spec); scene.environment = envRT.texture; old.dispose(); kick(); },
     get size2() { return [W0, H0]; },
     dispose() {
