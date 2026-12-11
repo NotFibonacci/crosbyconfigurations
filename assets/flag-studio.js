@@ -87,7 +87,7 @@ export function makeStudio(THREE, host, o) {
     view.t.lerpVectors(from.t, to.t, e); view.d = from.d + (to.d - from.d) * e; view.p = from.p + (to.p - from.p) * e; view.y = from.y + (to.y - from.y) * e; if (k >= 1) to = null; return true; }
 
   /* ---------- drag to turn, with a little momentum ---------- */
-  let yaw = o.yaw0 || 0, vel = 0, drag = null, bumpT = -1;
+  let yaw = o.yaw0 || 0, vel = 0, drag = null, bumpT = -1, par = 0;
   const down = e => { if (e.button > 0) return; drag = { x: e.clientX, y: e.clientY, t: performance.now(), id: e.pointerId, on: false }; };
   const move = e => { if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x;
     if (!drag.on) { if (Math.abs(dx) < 6) return; if (Math.abs(e.clientY - drag.y) > Math.abs(dx)) { drag = null; return; } drag.on = true; host.setPointerCapture && host.setPointerCapture(e.pointerId); host.classList.add('dragging'); }
@@ -102,7 +102,7 @@ export function makeStudio(THREE, host, o) {
     if (turnTo) { const k = Math.min(1, (now - turnTo.t0) / 1), e = ease3(k); yaw = turnTo.a0 + (turnTo.a1 - turnTo.a0) * e; if (k >= 1) turnTo = null; busy = true; }
     else if (!drag && Math.abs(vel) > .0004) { yaw += vel; vel *= .92; busy = true; }
     let wob = 0; if (bumpT >= 0) { const k = (now - bumpT) / .9; if (k >= 1) bumpT = -1; else { wob = (1 - out3(k)) * .5; busy = true; } }
-    spin.rotation.y = yaw + wob; return busy || !!drag;
+    spin.rotation.y = yaw + wob + par; return busy || !!drag;
   }
   // a change of model: the product turns in to settle, so the change reads as physical
   const bump = () => { if (reduce) return; bumpT = performance.now() / 1000; kick(); };
@@ -110,7 +110,9 @@ export function makeStudio(THREE, host, o) {
   /* ---------- size, framing, render on demand ---------- */
   let W0 = 1, H0 = 1;
   function size() { const r = host.getBoundingClientRect(); W0 = Math.max(1, r.width); H0 = Math.max(1, r.height); renderer.setSize(W0, H0, false); cam.aspect = W0 / H0;
-    const sh = o.layout ? o.layout(W0, H0) : { x: 0, y: 0 }; cam.setViewOffset(W0, H0, -sh.x, -(sh.y || 0), W0, H0); cam.updateProjectionMatrix(); o.onSize && o.onSize(W0, H0); kick(); }
+    const sh = o.layout ? o.layout(W0, H0) : { x: 0, y: 0 }; cam.setViewOffset(W0, H0, -sh.x, -(sh.y || 0), W0, H0); cam.updateProjectionMatrix();
+    // the product sits off the lens axis, so the camera sees it a little from the side: turn it back to face the lens
+    par = -Math.atan(sh.x / (H0 / 2 / Math.tan(cam.fov * Math.PI / 360))); spin.rotation.y = yaw + par; o.onSize && o.onSize(W0, H0); kick(); }
   const frames = [];
   let raf = 0, visible = true, dead = false, always = 0;
   const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) kick(); }, { rootMargin: '60px' }); io.observe(host);

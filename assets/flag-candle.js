@@ -219,7 +219,7 @@ function build(THREE, host, root, reduce) {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;uniform float uGlow;uniform vec3 uFlame;uniform float uPool;uniform float uPoolR;')
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nfloat pr = length(vW.xz - uFlame.xz) / uPoolR;\nfloat pool = (1.0 - smoothstep(uPool - .08, uPool, pr)) * step(uFlame.y - .9, vW.y);\nroughnessFactor = mix(roughnessFactor, .08, pool);\ndiffuseColor.rgb *= mix(1.0, .82, pool);')
-      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\nfloat gd = distance(vW, uFlame);\ntotalEmissiveRadiance += vec3(1.0, .5, .18) * uGlow * (exp(-gd * 1.6) * .55 + pool * .12);');
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\nfloat gd = distance(vW, uFlame);\ntotalEmissiveRadiance += vec3(1.0, .56, .26) * uGlow * (exp(-gd * 1.8) * .36 + pool * .05);');
   };
   const waxSide = new THREE.MeshPhysicalMaterial({ color: 0xeee4d0, roughness: .62, sheen: .4, sheenRoughness: .6 }); waxSide.onBeforeCompile = waxGlow;
   const waxTop = new THREE.MeshPhysicalMaterial({ color: 0xeee4d0, roughness: .55, sheen: .4, sheenRoughness: .6, clearcoat: 0 }); waxTop.onBeforeCompile = waxGlow;

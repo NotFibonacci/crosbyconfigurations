@@ -185,7 +185,7 @@ function build(THREE, host, root, reduce) {
     env: { room: [.16, .17, .18], floor: [.42, .44, .45], boxes: [{ p: [-30, 22, 26], s: [24, 34], i: 3.6 }, { p: [34, 12, 14], s: [10, 36], i: 1.8 }, { p: [0, 44, 4], s: [36, 8], i: 2.2 }, { p: [22, 14, -32], s: [5, 40], i: 4.5 }, { p: [-26, 10, -26], s: [5, 30], i: 2.6 }] },
     envI: 1, hemi: [0xf4f8fb, 0xb9c1c7, .85], key: { p: [-20, 40, 12], i: 2.8, c: 0xfffaf4, box: 13, soft: 14 },
     cyc: { mat: new THREE.MeshStandardMaterial({ color: 0xd6dce0, roughness: .96 }), back: 24, r: 30 }, contact: .42,
-    view: { t: [0, 7, 0], d: 58, p: .1 }, yaw0: .12,
+    view: { t: [0, 7, 0], d: 58, p: .1 }, yaw0: 0,
     // the product sits in the open space left of the panel (desktop) or in its band (phone)
     layout(W, H) { const r = host.getBoundingClientRect(), pr = panel.getBoundingClientRect(), side = pr.top < r.bottom - 60 && pr.left > r.left + W * .4;
       const tr = types.getBoundingClientRect(), lift = side && tr.top < r.bottom ? Math.max(0, (r.bottom - tr.top) * .45) : 0;
@@ -338,7 +338,7 @@ function build(THREE, host, root, reduce) {
 /* ---------- no WebGL: the silhouette, in its color ---------- */
 function flat(host) {
   let st = null;
-  const f = flat2d(host, (g, w, h) => { if (!st) return; const sh = shape(st.type, st.oz), narrow = w < 700, cx = narrow ? w / 2 : (w - 400) / 2, s = Math.min(h * .62 / (sh.top + 2.5), 34), by = h * (narrow ? .9 : .78);
+  const f = flat2d(host, (g, w, h) => { if (!st) return; const sh = shape(st.type, st.oz), narrow = w < 700, cx = narrow ? w / 2 : w * .5 - 30, s = Math.min(h * .62 / (sh.top + 2.5), 34), by = h * (narrow ? .9 : .78);
     g.fillStyle = 'rgba(15,27,43,.12)'; g.beginPath(); g.ellipse(cx, by, sh.R * s * 1.4, sh.R * s * .3, 0, 0, 7); g.fill();
     drawProfile(g, sh.pts, cx, by, s, st.fin === 'steel' ? '#c9ccd0' : COLORS[st.col][0]);
     g.fillStyle = LIDT[st.lidT][0] || (st.fin === 'steel' ? '#b9bcc0' : COLORS[st.col][0]); const r = (st.type === 'tumbler' ? sh.R + .05 : sh.neck + .07) * s; g.fillRect(cx - r, by - (sh.top + .7) * s, r * 2, .9 * s);
