@@ -262,7 +262,8 @@ function build(THREE, host, root, reduce) {
     if (k === 'glass') { const l = new THREE.Mesh(new THREE.CylinderGeometry(1.64, 1.64, .55, 72), M.oak); l.position.set(3.7, .275, -1.6); l.castShadow = l.receiveShadow = true; cur.add(l);
       const gk = lathe([[1.66, .2], [1.66, .34]], M.gasket, 72); gk.position.set(3.7, 0, -1.6); cur.add(gk); }
     // the label: a band of paper on the front of the vessel
-    const [lr, y0, y1] = V.lab, span = 1.25, lab = lathe([[lr, y0], [lr, y1]], labelMat, 48, -span / 2, span);
+    const [lr, y0, y1] = V.lab, span = 1.25, tp = V.taper, rAt = y => tp ? tp[0] + (tp[2] - tp[0]) * (y - tp[1]) / (tp[3] - tp[1]) + .012 : lr;  // a tapered vessel: the paper follows the wall
+    const lab = lathe([[rAt(y0), y0], [rAt(y1), y1]], labelMat, 48, -span / 2, span);
     // lathe uv: u runs around from a0, v up the profile; both already 0..1 over the band
     lab.castShadow = false; cur.add(lab);
     prod.add(cur);
