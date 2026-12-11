@@ -49,6 +49,7 @@ ${P} .rk-before{position:absolute;inset:0;z-index:3;overflow:hidden;clip-path:in
 ${P} .rk-before>.old{transform-origin:0 0}
 ${P} .rk-wire{position:absolute;left:0;top:0;z-index:4;pointer-events:none;display:none;clip-path:inset(calc(var(--y,0px) - var(--band,0px)) calc(100% - var(--x,50%)) calc(100% - var(--y,0px)) 0)}
 ${P} .rk-view.scan .rk-wire{display:block}
+${P} .rk-view.scan::after{content:"";position:absolute;left:0;top:var(--y,0px);width:var(--x,50%);height:2px;margin-top:-1px;background:var(--rk-scan,#fff);z-index:6;pointer-events:none}
 ${P} .rk-div{position:absolute;top:0;bottom:0;left:var(--x,50%);z-index:5;width:0;pointer-events:none}
 ${P} .rk-div::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.18),0 0 14px rgba(0,0,0,.25)}
 ${P} .rk-knob{position:absolute;top:50%;left:0;width:46px;height:46px;margin:-23px 0 0 -23px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#14161a;box-shadow:0 8px 22px rgba(0,0,0,.32),0 0 0 1px rgba(0,0,0,.08);pointer-events:auto;cursor:ew-resize;touch-action:none}
