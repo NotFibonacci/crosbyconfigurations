@@ -161,7 +161,7 @@ export const gym = {
     const person = () => pick(R, FIRST) + ' ' + pick(R, INIT) + '.';
     const slotName = cl => `${DAYS[cl.i]} ${SLOTS[cl.r][0]} ${SLOTS[cl.r][1]} ${SLOTS[cl.r][2]}`;
     const DET = { lead: ['Asked about prices', 'Wants a class schedule', 'Asked about personal training', 'Downloaded the class pass'], join: ['Monthly plan', '12-month plan', 'Class pack, 20 visits'] };
-    [63, 47, 31, 22, 14, 9, 5, 2].forEach(m => { const ch = pickChan(R, CH, CH.map(x => x.id)), kind = m % 3 === 0 ? 'join' : m % 2 ? 'trial' : 'lead', cl = pick(R, cells);
+    [190, 171, 152, 140, 126, 113, 98, 86, 77, 63, 54, 47, 39, 31, 22, 14, 9, 5, 2].forEach(m => { const ch = pickChan(R, CH, CH.map(x => x.id)), kind = m % 3 === 0 ? 'join' : m % 2 ? 'trial' : 'lead', cl = pick(R, cells);
       fd.push({ t: Date.now() - m * 6e4, name: person(), ch, kind, det: kind === 'trial' ? slotName(cl) : pick(R, DET[kind]) }, true); });
 
     /* ---------- the numbers ---------- */

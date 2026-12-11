@@ -55,14 +55,14 @@ export const realty = {
 .w-realty .pins{position:absolute;inset:0;pointer-events:none}
 .w-realty .chip{position:absolute;left:0;top:0;transform:translate(-50%,-100%);padding:3px 7px;border-radius:5px;background:rgba(12,26,43,.86);color:#fff;font:700 11.5px Manrope;white-space:nowrap;transition:background-color .4s}
 .w-realty .chip.hot{background:var(--gold);color:var(--navy)}
-.w-realty .chip small{font-weight:500;color:#b8c6d8;margin-left:4px}.w-realty .chip.hot small{color:#3c3a2a}
+.w-realty .chip small{font-weight:500;color:#b8c6d8;margin-left:4px}.w-realty .chip.hot small{color:#13233a}
 .w-realty .sclab{position:absolute;left:16px;bottom:14px;font:600 11.5px Manrope;color:#a9bad0;pointer-events:none}
 .w-realty .board{background:var(--navy2);border-left:1px solid var(--ln);padding:16px 18px 14px;display:flex;flex-direction:column}
 .w-realty .board h5,.w-realty .rep h5{margin:0;font:italic 600 20px/1.15 'Playfair Display'}
 .w-realty .board .sub{display:block;margin:3px 0 8px;font-size:12px;color:var(--mute)}
 .w-realty .lst{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-between}
 .w-realty .lst li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;padding:7px 8px;margin:0 -8px;border-radius:7px;transition:background-color .6s}
-.w-realty .lst li.hot{background:rgba(255,200,87,.14)}
+.w-realty .lst li.hot{background:rgba(255,200,87,.09);box-shadow:inset 3px 0 0 var(--gold)}
 .w-realty .lst b{font-size:13.5px;font-weight:700}.w-realty .lst .n{font-size:15px;font-weight:800;text-align:right}
 .w-realty .lst small{font-size:11.5px;color:var(--mute)}.w-realty .lst .t{text-align:right}
 .w-realty .lst .br{grid-column:1/3;height:4px;border-radius:2px;background:#203a57;margin-top:4px;overflow:hidden}.w-realty .lst .br i{display:block;height:100%;border-radius:2px;background:var(--gold)}
@@ -175,7 +175,7 @@ export const realty = {
     const ASK = ['Asked for a showing Saturday', 'Wants the HOA details', 'Asked if the price is firm', 'Pre-approved, wants a tour', 'Asked about parking', 'Wants the disclosure packet', 'Asked about the school district'];
     const fd = feed($(root, '.fd'), { max: 6, reduce, row: it => `<div class="h"><b>${esc(it.head)}</b><time data-t="${it.t}"></time></div><div class="d">${esc(it.name)} · ${esc(LIST[it.li][0])}</div><div class="v">${esc(it.det)} · via ${esc(it.ch.name)}</div>` });
     const li0 = () => { const x = R(); let a = 0; for (let i = 0; i < LIST.length; i++) { a += [.22, .17, .11, .15, .1, .12, .13][i]; if (x <= a) return i; } return 0; };
-    [95, 71, 48, 33, 19, 8, 3].forEach(m => { const ch = pickChan(R, CH, CH.map(x => x.id)), tour = m % 2 === 1; fd.push({ t: Date.now() - m * 6e4, ch, li: li0(), name: pick(R, FIRST) + ' ' + pick(R, INIT) + '.', head: tour ? 'Tour booked' : 'New lead', det: tour ? 'Tour set for this weekend' : pick(R, ASK) }, true); });
+    [420, 380, 333, 290, 251, 214, 180, 151, 122, 95, 71, 48, 33, 19, 8, 3].forEach(m => { const ch = pickChan(R, CH, CH.map(x => x.id)), tour = m % 2 === 1; fd.push({ t: Date.now() - m * 6e4, ch, li: li0(), name: pick(R, FIRST) + ' ' + pick(R, INIT) + '.', head: tour ? 'Tour booked' : 'New lead', det: tour ? 'Tour set for this weekend' : pick(R, ASK) }, true); });
     const keep = it => chans.get().includes(it.ch.id);
     fd.filter(keep);
     // the <li> dot takes the channel's color
@@ -279,7 +279,7 @@ function town(THREE, host, reduce) {
   // the listings: the nearest house to each address point
   const goldM = new THREE.MeshStandardMaterial({ color: GOLD, roughness: .32, metalness: .35 }), stemM = new THREE.MeshStandardMaterial({ color: '#f4e7c4', roughness: .4, metalness: .2 });
   const stemG = new THREE.CylinderGeometry(.045, .045, 1, 8); stemG.translate(0, .5, 0);
-  const headG = new THREE.SphereGeometry(.23, 24, 16), ringG = new THREE.RingGeometry(.86, 1, 48); ringG.rotateX(-Math.PI / 2);
+  const headG = new THREE.SphereGeometry(.23, 24, 16), ringG = new THREE.RingGeometry(.84, 1, 64); ringG.rotateX(-Math.PI / 2);
   const pins = LIST.map(([, , , px, pz]) => {
     let best = houses[0], bd = 1e9; for (const hh of houses) { const dd = (hh.x - px) ** 2 + (hh.z - pz) ** 2; if (dd < bd && !hh.used) { bd = dd; best = hh; } } best.used = true;
     const stem = add(stemG, stemM, best.x, best.top, best.z), head = add(headG, goldM, best.x, best.top + 1, best.z);
@@ -299,7 +299,7 @@ function town(THREE, host, reduce) {
       const len = .5 + p.cur * 3.4, bt = t - p.bounce, by = bt < 1.1 && !reduce ? Math.sin(bt / 1.1 * Math.PI * 3) * .22 * (1 - bt / 1.1) : 0; if (bt < 1.1 && !reduce) busy = true;
       p.stem.scale.y = len; p.head.position.y = p.h.top + len + by;
     });
-    for (let i = rings.length - 1; i >= 0; i--) { const r = rings[i], k = (t - r.t0) / 1.8; if (k >= 1) { scene.remove(r.m); r.m.material.dispose(); rings.splice(i, 1); continue; } busy = true; const s = .5 + ease.out(k) * 2.4; r.m.scale.set(s, 1, s); r.m.material.opacity = .9 * (1 - k); }
+    for (let i = rings.length - 1; i >= 0; i--) { const r = rings[i], k = (t - r.t0) / 1.8; if (k >= 1) { scene.remove(r.m); r.m.material.dispose(); rings.splice(i, 1); continue; } busy = true; const s = .5 + ease.out(k) * 2.6; r.m.scale.set(s, 1, s); r.m.material.opacity = 1 - k * k * k; }
     chips.forEach((c, i) => c.classList.toggle('hot', i === hot && t < hotUntil)); if (hot >= 0 && t < hotUntil) busy = true;
     placeChips();
     return busy;
@@ -309,7 +309,7 @@ function town(THREE, host, reduce) {
     heights(arr, counts) { const t = performance.now() / 1000; pins.forEach((p, i) => { const v = Math.max(.04, arr[i]); if (Math.abs(v - p.to) > .001) { p.from = p.cur; p.to = v; p.t0 = t; } chips[i].innerHTML = `${counts[i]}<small>${esc(LIST[i][0].replace(/ (St|Ct|Pl|Ave|Ln|Rd|Hill)$/, ''))}</small>`; }); st.kick(); },
     ping(i) {
       const t = performance.now() / 1000, p = pins[i]; p.bounce = t; hot = i; hotUntil = t + 2.6;
-      if (!reduce) { const m = new THREE.Mesh(ringG, new THREE.MeshBasicMaterial({ color: GOLD, transparent: true, opacity: .9, depthWrite: false })); m.position.set(p.h.x, TOP + .03, p.h.z); scene.add(m); rings.push({ m, t0: t }); }
+      if (!reduce) { const m = new THREE.Mesh(ringG, new THREE.MeshBasicMaterial({ color: '#d9961c', transparent: true, opacity: 1, depthWrite: false })); m.position.set(p.h.x, p.h.top + .04, p.h.z); /* at roof height, so neighbors never hide it */ scene.add(m); rings.push({ m, t0: t }); }
       st.kick();
     },
     dispose() { rings.forEach(r => { scene.remove(r.m); r.m.material.dispose(); }); ringG.dispose(); st.dispose(); layer.innerHTML = ''; }
@@ -321,13 +321,14 @@ function flat(sceneEl) {
   const X = x => (x + 13) / 26 * 100, Z = z => (z + 9.4) / 18.8 * 100;
   const coast = `M${X(-13)} ${Z(-9.4)}H${X(13)}V${Z(5.4)}` + COAST.map(([x, z]) => `L${X(x).toFixed(1)} ${Z(z).toFixed(1)}`).join('') + `L${X(-13)} ${Z(-1.8)}Z`;
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'flat'); svg.setAttribute('viewBox', '0 0 100 100'); svg.setAttribute('preserveAspectRatio', 'none');
-  svg.innerHTML = `<rect width="100" height="100" fill="#21486b"/><path d="${coast}" fill="#d7cfba"/><path d="M0 ${Z(ROAD_Z)}H100" stroke="#efe9dc" stroke-width="1.4"/>${ROADS_X.map(x => `<path d="M${X(x)} 0V${Z(coastZ(x))}" stroke="#efe9dc" stroke-width="1.2"/>`).join('')}<g class="dots"></g>`;
-  sceneEl.prepend(svg); let last = null;
-  const draw = (arr, ping = -1) => { last = arr; svg.querySelector('.dots').innerHTML = LIST.map(([, , , x, z], i) => `<circle cx="${X(x)}" cy="${Z(z)}" r="${1.2 + arr[i] * 2.6}" fill="${GOLD}" stroke="#0c1a2b" stroke-width=".4"${i === ping ? ' opacity=".6"' : ''}/>`).join(''); };
-  const chips = sceneEl.querySelector('.pins');
+  svg.innerHTML = `<rect width="100" height="100" fill="#21486b"/><path d="${coast}" fill="#d7cfba"/><path d="M0 ${Z(ROAD_Z)}H100" stroke="#efe9dc" stroke-width="1.4"/>${ROADS_X.map(x => `<path d="M${X(x)} 0V${Z(coastZ(x))}" stroke="#efe9dc" stroke-width="1.2"/>`).join('')}`;
+  sceneEl.prepend(svg); const lab = sceneEl.querySelector('.sclab'); if (lab) lab.textContent = 'Dot size = share of inquiries';
+  const layer = sceneEl.querySelector('.pins'); let hot = -1, hotT = 0;
+  // dots are HTML so they stay round however the box is shaped
+  const dot = 'position:absolute;border-radius:50%;background:' + GOLD + ';border:2px solid #0c1a2b;transform:translate(-50%,-50%)';
   return {
-    heights(arr, counts) { draw(arr); chips.innerHTML = LIST.map(([a, , , x, z], i) => `<span class="chip" style="left:${X(x)}%;top:${Z(z) - 3}%">${counts[i]}<small>${esc(a.replace(/ (St|Ct|Pl|Ave|Ln|Rd|Hill)$/, ''))}</small></span>`).join(''); },
-    ping(i) { if (last) draw(last, i); const c = chips.children[i]; if (c) { c.classList.add('hot'); setTimeout(() => c.classList.remove('hot'), 2400); } },
-    dispose() { svg.remove(); chips.innerHTML = ''; }
+    heights(arr, counts) { layer.innerHTML = LIST.map(([a, , , x, z], i) => { const d = Math.round(12 + arr[i] * 22); return `<i style="${dot};left:${X(x)}%;top:${Z(z)}%;width:${d}px;height:${d}px"></i><span class="chip${i === hot ? ' hot' : ''}" style="left:${X(x)}%;top:calc(${Z(z)}% - ${d / 2 + 4}px)">${counts[i]}<small>${esc(a.replace(/ (St|Ct|Pl|Ave|Ln|Rd|Hill)$/, ''))}</small></span>`; }).join(''); },
+    ping(i) { hot = i; const c = layer.querySelectorAll('.chip')[i]; c && c.classList.add('hot'); clearTimeout(hotT); hotT = setTimeout(() => { hot = -1; layer.querySelectorAll('.chip.hot').forEach(x => x.classList.remove('hot')); }, 2400); },
+    dispose() { clearTimeout(hotT); svg.remove(); layer.innerHTML = ''; }
   };
 }

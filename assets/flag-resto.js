@@ -206,7 +206,7 @@ export const resto = {
     /* ---------- the feed ---------- */
     const fd = feed($(root, '.fd'), { max: 4, reduce, row: it => `<div class="h"><b>${esc(it.head)}</b><time data-t="${it.t}"></time></div>${esc(it.body)}<div class="v"><i style="background:${it.ch.color}"></i>${esc(it.via)}</div>` });
     const seatItem = (p, t) => ({ t, ch: p.ch, head: p.res ? 'Seated' : 'Walk-in', body: p.res ? `${p.name}, party of ${p.size} · table ${p.t.id}` : `Party of ${p.size} · table ${p.t.id}`, via: p.res ? `Booked via ${p.ch.name}` : 'No booking' });
-    P.filter(p => p.start <= st).sort((a, b) => a.start - b.start).slice(-6).forEach(p => fd.push(seatItem(p, Date.now() - (st - p.start) * 6e4 / 6), true));
+    P.filter(p => p.start <= st).sort((a, b) => a.start - b.start).slice(-18).forEach(p => fd.push(seatItem(p, Date.now() - (st - p.start) * 6e4 / 6), true));
     const keep = it => it.ch === WALK || chans.get().includes(it.ch.id);
     fd.filter(keep);
 

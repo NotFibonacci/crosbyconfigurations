@@ -99,8 +99,9 @@ export function tips(host) {
 
 /* ---------- SVG charts. T = { ink, mute, grid, surf, font }: text never wears a series color ---------- */
 export function niceMax(v, n = 4) {
-  if (!(v > 0)) return 1; const raw = v / n, p = Math.pow(10, Math.floor(Math.log10(raw)));
-  const s = [1, 2, 2.5, 5, 10].find(x => x * p >= raw) * p; return Math.ceil(v / s - 1e-9) * s;
+  // always n even steps, each a round number, so every tick label is clean
+  if (!(v > 0)) return n; const raw = v / n, p = Math.pow(10, Math.floor(Math.log10(raw)));
+  const s = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].filter(x => p >= 1 || x * p * 10 % 1 === 0).filter(x => x * p >= 1 || p < 1).find(x => x * p >= raw - 1e-9) * p; return n * s;
 }
 // an axis top for minutes: four even steps of 1, 2, 5, 10 or 20
 export const minuteMax = (vals, ref = 0) => { const m = Math.max(...vals, ref * 1.3); return 4 * ([1, 2, 2.5, 5, 10, 20, 30].find(k => 4 * k >= m) || 30); };
