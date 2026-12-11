@@ -89,7 +89,7 @@ export const sauce = {
 .w-sauce .lab>b span{display:block;font-weight:500;letter-spacing:.06em;color:var(--mute)}
 .w-sauce .lab .ctl{margin:0;min-width:0}
 .w-sauce .lab .ctl-l{display:block;margin-bottom:7px;font:900 10px 'Schibsted Grotesk';letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
-.w-sauce .lab .opts{display:flex;flex-wrap:wrap;gap:0;border:1.5px solid var(--ink)}
+.w-sauce .lab .opts{display:flex;flex-wrap:wrap;gap:0;width:max-content;max-width:100%;border:1.5px solid var(--ink)}
 .w-sauce .lab .opts button{min-height:38px;padding:0 12px;border:0;border-left:1.5px solid var(--ink);background:transparent;color:var(--ink);font:700 12.5px 'Schibsted Grotesk';cursor:pointer;white-space:nowrap}
 .w-sauce .lab .opts button:first-child{border-left:0}
 .w-sauce .lab .opts button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
@@ -147,7 +147,7 @@ export const sauce = {
  .w-sauce .heat{padding:26px 18px 30px}
  .w-sauce h4{font-size:52px}
  .w-sauce .lab{grid-template-columns:1fr;padding:20px 18px}
- .w-sauce .lab .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .w-sauce .lab .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:auto}
  .w-sauce .lab .opts button{min-height:46px;padding:4px 8px;font-size:12px;line-height:1.2;white-space:normal}
  .w-sauce .trio .tps{display:block;margin-top:6px}
  .w-sauce .sec{padding:48px 18px}
@@ -363,7 +363,7 @@ function build(THREE, host, c) {
   const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), post); quad.frustumCulled = false; const postScene = new THREE.Scene(); postScene.add(quad); const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 
   /* ---------- states ---------- */
-  const SHOTS = { bottle: { cam: [.12, .1, 8.2, 1.12], n: 1 }, harvest: { cam: [-.2, .2, 9.4, .95], n: 7 }, close: { cam: [.34, .06, 5.8, 1.42], n: 1 } };
+  const SHOTS = { bottle: { cam: [.12, .1, 8.2, 1.12], n: 1 }, harvest: { cam: [-.2, .2, 9.4, .95], n: 7 }, close: { cam: [.38, .05, 6.3, 1.24], n: 1 } };
   const S = { az: .12, el: .1, dist: 8.2, ty: 1.12, heat: .5 }, T = { ...S }, backC = new THREE.Color(0xe6955a), backT = backC.clone(), sauceC = new THREE.Color(0xd4501a), sauceT = sauceC.clone(), rimC = new THREE.Color(), tmp = new THREE.Color();
   let snap = true, nPep = 1, lvNow = 2, swap = 0;  // swap: 1 -> 0 as the new peppers grow in
   function hero(k, now) { const H = SHOTS[k] || SHOTS.bottle; [T.az, T.el, T.dist, T.ty] = H.cam; nPep = H.n; if (now || reduce) snap = true; kick(); }
