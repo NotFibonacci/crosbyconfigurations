@@ -23,7 +23,7 @@ const FALLBACK = `<svg class="fb" viewBox="0 0 300 380" aria-hidden="true"><defs
 
 export const skin = {
   id: 'skin', biz: 'Lumen Skin', fonts: 'Instrument Serif:ital@0;1|Instrument Sans:wght@400;500;600',
-  css: `.w-skin{--bone:#efe9e1;--ink:#2b2420;--mute:#75655b;--clay:#a5694f;--line:rgba(43,36,32,.16);--pinh:clamp(560px,calc(100vh - 130px),780px);background:var(--bone);color:var(--ink);font-family:'Instrument Sans',sans-serif;font-size:15px;line-height:1.5}
+  css: `.w-skin{container-type:inline-size;--bone:#efe9e1;--ink:#2b2420;--mute:#75655b;--clay:#a5694f;--line:rgba(43,36,32,.16);--pinh:clamp(560px,calc(100vh - 130px),780px);background:var(--bone);color:var(--ink);font-family:'Instrument Sans',sans-serif;font-size:15px;line-height:1.5}
 .w-skin em{font-style:italic}
 .w-skin .ann{position:relative;z-index:3;padding:9px 16px;background:var(--ink);color:#efe9e1;font:500 11px/1.3 'Instrument Sans';letter-spacing:.16em;text-transform:uppercase;text-align:center;transition:opacity .4s}
 .w-skin>.hd{position:relative;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:18px clamp(18px,3.4vw,52px);border-bottom:1px solid var(--line)}
@@ -104,8 +104,8 @@ export const skin = {
 .w-skin .ft .lg svg{display:block;height:26px;width:auto}
 .w-skin .ft span:last-child{margin-left:auto;margin-right:clamp(0px,14vw,210px)}
 .w-skin .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media(max-width:1100px){.w-skin .cards{grid-template-columns:1fr 1fr}.w-skin .cards .card:last-child{grid-column:1/-1}}
-@media(max-width:900px){
+@container (max-width:1100px){.w-skin .cards{grid-template-columns:1fr 1fr}.w-skin .cards .card:last-child{grid-column:1/-1}}
+@container (max-width:900px){
  .w-skin .story{display:flex;flex-direction:column}
  .w-skin .copy{border-right:0}
  .w-skin .track{order:-1}
@@ -115,7 +115,7 @@ export const skin = {
  .w-skin .hero,.w-skin .ingr{min-height:0}
  .w-skin .offer{grid-template-columns:1fr}
 }
-@media(max-width:600px){
+@container (max-width:600px){
  .w-skin{font-size:14.5px}
  .w-skin .ann{font-size:10px;letter-spacing:.12em}
  .w-skin>.hd{grid-template-columns:1fr;justify-items:center;padding:14px 16px}

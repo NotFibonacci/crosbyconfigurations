@@ -25,7 +25,7 @@ const fallbackCan = b => `<svg class="fb" viewBox="0 0 160 300" aria-hidden="tru
 
 export const brew = {
   id: 'brew', biz: 'Dockside Brewing', fonts: 'Alfa Slab One|Martian Mono:wght@400;500;700|Familjen Grotesk:wght@400;500;700',
-  css: `.w-brew{--bg:#0e1a22;--ink:#f1e7d3;--acc:#f0a73a;--acc2:#4fa3a5;--line:rgba(241,231,211,.16);--card:#13232d;--on:#0e1a22;background:var(--bg);color:var(--ink);font-family:'Familjen Grotesk',sans-serif;font-size:15.5px;line-height:1.5;transition:background-color .6s,color .6s}
+  css: `.w-brew{container-type:inline-size;--bg:#0e1a22;--ink:#f1e7d3;--acc:#f0a73a;--acc2:#4fa3a5;--line:rgba(241,231,211,.16);--card:#13232d;--on:#0e1a22;background:var(--bg);color:var(--ink);font-family:'Familjen Grotesk',sans-serif;font-size:15.5px;line-height:1.5;transition:background-color .6s,color .6s}
 .w-brew .mono{font-family:'Martian Mono',monospace}
 .w-brew>.hd{position:relative;z-index:3;display:flex;align-items:center;gap:clamp(14px,2.4vw,34px);padding:16px clamp(18px,3vw,44px);border-bottom:1px solid var(--line)}
 .w-brew>.hd .lg{margin-right:auto;line-height:0;color:var(--acc);--lg-bg:var(--bg);transition:color .6s}.w-brew>.hd .lg svg{display:block;height:42px;width:auto}
@@ -107,8 +107,8 @@ export const brew = {
 .w-brew .ft{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:24px clamp(18px,3vw,44px) 28px;font:500 11px 'Martian Mono';letter-spacing:.04em;text-transform:uppercase;opacity:.75}
 .w-brew .ft span:last-child{margin-right:clamp(0px,14vw,210px)}
 .w-brew .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media(max-width:1180px){.w-brew .bench{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.w-brew .bench>b{grid-column:1/-1}.w-brew .specs{grid-template-columns:1fr 1fr}.w-brew .specs div:nth-child(3){padding-left:0;border-left:0}.w-brew .specs div:nth-child(n+3){border-top:1px solid var(--line)}}
-@media(max-width:900px){
+@container (max-width:1100px){.w-brew .bench{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.w-brew .bench>b{grid-column:1/-1}.w-brew .specs{grid-template-columns:1fr 1fr}.w-brew .specs div:nth-child(3){padding-left:0;border-left:0}.w-brew .specs div:nth-child(n+3){border-top:1px solid var(--line)}}
+@container (max-width:900px){
  .w-brew .hero{grid-template-columns:1fr}
  .w-brew .can{border-right:0;border-bottom:1px solid var(--line)}
  .w-brew .can .cv{flex:none;height:clamp(380px,70vw,520px);min-height:0}
@@ -116,7 +116,7 @@ export const brew = {
  .w-brew .party .pl{border-right:0;border-bottom:2px dashed var(--ink)}
  .w-brew .party .pl::before{top:auto;bottom:-14px;left:-14px;right:auto}.w-brew .party .pl::after{right:-14px}
 }
-@media(max-width:600px){
+@container (max-width:600px){
  .w-brew{font-size:15px}
  .w-brew>.hd{padding:12px 16px}
  .w-brew>.hd nav,.w-brew>.hd .btn{display:none}
