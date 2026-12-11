@@ -119,7 +119,7 @@ export function reskin(cfg) {
 <aside class="rk-notes" id="rkn-${id}" hidden><div class="rk-np"><h5>What changed</h5><p>Same business, same content. Tap a note to see it on the new site.</p>
 <div class="rk-met">${cfg.metrics.map(m => `<div><small>${m[0]}</small><s>${m[1]}</s><b>${m[2]}</b></div>`).join('')}</div>
 <ol class="rk-nl">${cfg.notes.map((n, i) => `<li><button type="button" data-n="${i}"><em>${i + 1}</em><strong>${n.t}</strong><span>${n.now}</span></button></li>`).join('')}</ol><p class="rk-fine">Figures are sample estimates for a demo site.</p></div></aside></div>
-<div class="rk-foot"><p>${cfg.foot}</p><button type="button" class="rk-go">${cfg.cta || 'Start my reskin'}</button></div><span class="rk-vh" role="status"></span></div>`);
+<div class="rk-foot"><p>${cfg.foot}</p><button type="button" class="rk-go">${cfg.cta || 'Start my reskin'}</button></div><span class="rk-vh vh" role="status"></span></div>`);
 
       const view = $(root, '.rk-view'), after = $(root, '.rk-after'), site = $(root, '.site'), before = $(root, '.rk-before'), old = $(root, '.old'),
         wire = $(root, '.rk-wire'), knob = $(root, '.rk-knob'), seg = $(root, '.rk-seg'), cmp = $(root, '.rk-cmp'), tg = $(root, '.rk-tg'),
@@ -239,7 +239,7 @@ export function reskin(cfg) {
         if (!quiet && mode === 'after') { bring(win, 'start'); say(`${pg.dataset.title || name} page`); }
       }
       site.addEventListener('click', e => {
-        const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); go(g.dataset.go); return; }
+        const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); go(g.dataset.go, !!g.dataset.at); if (g.dataset.at) { const t = $(site, g.dataset.at); t && requestAnimationFrame(() => bring(t, 'center')); } return; }
         const d = e.target.closest('[data-demo]'); if (d) { const t0 = d.dataset.t0 || (d.dataset.t0 = d.innerHTML); d.textContent = d.dataset.demo; clearTimeout(d._t); d._t = later(() => { d.innerHTML = t0; }, 2600); }
       });
       site.addEventListener('submit', e => { e.preventDefault(); const f = e.target; f.classList.add('sent'); const s = $(f, '.rk-sent'); s && s.setAttribute('tabindex', '-1'); s && s.focus({ preventScroll: true }); say('Demo form: nothing was sent.'); });
