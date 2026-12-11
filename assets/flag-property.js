@@ -319,7 +319,7 @@ function build(THREE, box, reduce) {
   const phone = matchMedia('(max-width: 860px)').matches;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75)); renderer.setClearColor(0, 0);
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;  // only the van and envelopes move
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   const scene = new THREE.Scene(), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, .1, 200);
   const texs = [], geos = [], mats = [], aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
@@ -478,7 +478,7 @@ function build(THREE, box, reduce) {
   const colNow = {}, STC = { late: new THREE.Color('#ff6b57'), repair: new THREE.Color('#5b9dff'), renew: new THREE.Color('#b79cff'), none: new THREE.Color('#ece6da') };
   const tmpC = new THREE.Color(); UNITS.forEach(u => { colNow[u.id] = STC.none.clone(); });
   let vanX = VAN_OFF, vanGoal = VAN_OFF;
-  const lean = { x: 0, y: 0, tx: 0, ty: 0 };
+  const lean = { x: 0, y: 0, tx: 0, ty: 0 }; let shadowDirty = true;
 
   function fit() {
     const az = (32 + lean.x * 5) * Math.PI / 180, el = (17 + lean.y * 3) * Math.PI / 180, tgt = new THREE.Vector3(.6, 5.2, 0);
@@ -524,15 +524,16 @@ function build(THREE, box, reduce) {
     // the van drives in from the right and parks; leaves the same way
     if (vanGoal === VAN_X && vanX < VAN_X - .3) vanX = VAN_OFF;   // a new visit always comes in from the right
     const dv = vanGoal - vanX; if (reduce) vanX = vanGoal; else if (Math.abs(dv) > .01) { vanX += Math.sign(dv) * Math.min(Math.abs(dv), Math.min(9, Math.max(1.4, Math.abs(dv) * 2.4)) * dt); busy = true; } else vanX = vanGoal;
-    van.position.x = vanX; van.visible = vanX < VAN_OFF - .5 && vanX > VAN_GONE + .5;
+    van.position.x = vanX; const vv = vanX < VAN_OFF - .5 && vanX > VAN_GONE + .5; if (vv !== van.visible) shadowDirty = true; van.visible = vv;
     for (let i = flights.length - 1; i >= 0; i--) {
       const f = flights[i]; f.k += dt / 1.25; const e = Math.min(1, f.k), s = e * e * (3 - 2 * e);
       f.m.position.lerpVectors(DOOR, f.to, s); f.m.position.y += Math.sin(Math.PI * s) * 1.6; f.m.rotation.set(0, (32 * Math.PI / 180) * -1 + Math.sin(s * 6) * .15, Math.sin(s * 9) * .2);
       f.m.scale.setScalar(e < .1 ? e * 10 : e > .9 ? (1 - e) * 10 : 1);
-      if (e >= 1) { scene.remove(f.m); flights.splice(i, 1); }
+      if (e >= 1) { scene.remove(f.m); flights.splice(i, 1); shadowDirty = true; }
       busy = true;
     }
     lean.x += (lean.tx - lean.x) * .08; lean.y += (lean.ty - lean.y) * .08; if (Math.abs(lean.tx - lean.x) + Math.abs(lean.ty - lean.y) > .002) { busy = true; fit(); }
+    if (flights.length || Math.abs(dv) > .01 || shadowDirty) { renderer.shadowMap.needsUpdate = true; shadowDirty = false; }
     if (visible) { renderer.render(scene, cam); placeTags(); }
     if (busy && visible) kick();
   }
