@@ -64,7 +64,7 @@ const millwork = {
 .w-millwork .plaque{padding:14px 22px;border:1px solid #c8a46a;background:linear-gradient(135deg,#d9b77d,#a37d43 55%,#d9b77d);color:#2a1a0c;text-align:center;box-shadow:inset 0 0 0 4px rgba(255,255,255,.18),0 10px 30px rgba(0,0,0,.4)}
 .w-millwork .plaque small{display:block;font:500 10px Jost;letter-spacing:.3em;text-transform:uppercase}
 .w-millwork .plaque b{display:block;font:600 44px/1.08 'Cormorant Garamond';font-variant-numeric:lining-nums;margin:2px 0}
-.w-millwork svg.elev{width:100%;height:100%;max-height:min(300px,34vh);align-self:center}
+.w-millwork svg.elev{width:100%;height:min(310px,36vh);min-height:230px;align-self:center}
 .w-millwork .row{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:22px;align-items:end;border-top:1px solid rgba(200,164,106,.35);padding-top:18px}
 .w-millwork .ctl-l,.w-millwork .rng label{display:flex;justify-content:space-between;font:500 10.5px Jost;letter-spacing:.24em;text-transform:uppercase;color:#c8a46a;margin-bottom:10px}
 .w-millwork .rng output{font:italic 600 20px 'Cormorant Garamond';letter-spacing:0;text-transform:none;color:#f3e6cf}
@@ -84,7 +84,7 @@ const millwork = {
 @media(max-width:900px){.w-millwork .row{grid-template-columns:1fr 1fr}}
 ${hdCss('millwork', '--lg:46px;--lgm:44px;padding-bottom:14px;border-bottom:1px solid rgba(200,164,106,.22)')}
 .w-millwork>.hd nav span{font:500 10.5px Jost;letter-spacing:.26em;text-transform:uppercase;color:#c8a46a}
-@media(max-width:600px){.w-millwork .in{display:flex;flex-direction:column;gap:18px;padding:16px 18px 20px}.w-millwork svg.elev{order:-1;max-height:none;height:auto}.w-millwork .in>header{flex-direction:column;align-items:stretch;gap:14px}.w-millwork h4{font-size:40px}.w-millwork .plaque b{font-size:40px}.w-millwork .row{grid-template-columns:1fr;gap:20px}}`,
+@media(max-width:600px){.w-millwork .in{display:flex;flex-direction:column;gap:18px;padding:16px 18px 20px}.w-millwork svg.elev{order:-1;height:250px;min-height:0}.w-millwork .in>header{flex-direction:column;align-items:stretch;gap:14px}.w-millwork h4{font-size:40px}.w-millwork .plaque b{font-size:40px}.w-millwork .row{grid-template-columns:1fr;gap:20px}}`,
   mount(root, c) {
     const cv = c.canvas(root);
     const grain = () => { const { g, w, h } = cv; const R = c.rand(3); g.clearRect(0, 0, w, h); for (let y = 0; y < h; y += 3) { g.strokeStyle = `rgba(${R() > .5 ? '60,38,22' : '18,11,6'},${.25 + R() * .3})`; g.lineWidth = 1 + R() * 2; g.beginPath(); for (let x = 0; x <= w; x += 20) g.lineTo(x, y + Math.sin(x * .004 + y * .02) * 6 + Math.sin(x * .013) * 2); g.stroke(); } };
@@ -92,28 +92,61 @@ ${hdCss('millwork', '--lg:46px;--lgm:44px;padding-bottom:14px;border-bottom:1px 
     root.insertAdjacentHTML('beforeend', hd(LG_millwork, '<span class="x">Built-ins</span><span class="x">Libraries</span><span class="x">Kitchens</span>') + `<div class="in"><header><h4>Built-ins, <em>drawn</em><br>to your wall.</h4><div class="plaque"><small>Estimated</small><b class="p">$0</b><small class="det"></small></div></header><svg class="elev" viewBox="0 0 1000 340" aria-hidden="true"></svg><div class="row"></div></div>`);
     const row = $(root, '.row');
     const ft = c.range({ label: 'Linear feet', min: 4, max: 30, value: 12, out: v => v + ' ft' });
-    const sp = c.chips({ label: 'Wood', options: [['oak', 'White oak'], ['walnut', 'Walnut'], ['maple', 'Maple'], ['paint', 'Painted']], value: 'oak', cls: 'wd' });
+    const sp_ = c.chips({ label: 'Wood', options: [['oak', 'White oak'], ['walnut', 'Walnut'], ['maple', 'Maple'], ['paint', 'Painted']], value: 'oak', cls: 'wd' }), sp = sp_;
     const door = c.chips({ label: 'Doors', options: [['shaker', 'Shaker'], ['slab', 'Slab'], ['glass', 'Glass']], value: 'shaker' });
     const inst = c.toggle({ label: 'Delivered and installed', checked: true });
     const box = c.el('div', ''); box.append(inst.el); const go = c.el('button', 'go', 'Request a site visit'); go.type = 'button'; go.style.marginTop = '12px'; box.append(go);
     [ft, sp, door].forEach(x => { row.append(x.el); x.on(calc); }); row.append(box); inst.on(calc);
     go.addEventListener('click', () => c.tryIt('Millwork estimate'));
     const svg = $(root, '.elev');
+    // the elevation: each unit is drawn in the chosen wood (grain runs with the stiles), door style and hardware
+    const WOOD = { oak: ['#c39963', '#9f7645', '#ddba86'], walnut: ['#5d3c26', '#3d2617', '#7c543b'], maple: ['#e1c79a', '#c6a878', '#f2e0bd'], paint: ['#44545d', '#36444c', '#566871'] };
+    const grainPat = (id, w3, painted, rot) => { if (painted) return `<pattern id="${id}" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="${w3[0]}"/></pattern>`;
+      const R = c.rand(id.length * 31 + w3[0].charCodeAt(2)); let p = `<pattern id="${id}" width="120" height="320" patternUnits="userSpaceOnUse"${rot ? ' patternTransform="rotate(90)"' : ''}><rect width="120" height="320" fill="${w3[0]}"/>`;
+      for (let i = 0; i < 30; i++) { const x = R() * 120; p += `<path d="M${x.toFixed(1)} 0C${(x + (R() - .5) * 16).toFixed(1)} 110 ${(x + (R() - .5) * 16).toFixed(1)} 210 ${(x + (R() - .5) * 6).toFixed(1)} 320" stroke="${R() > .42 ? w3[1] : w3[2]}" stroke-width="${(.5 + R() * 1.7).toFixed(2)}" stroke-opacity="${(.22 + R() * .38).toFixed(2)}" fill="none"/>`; }
+      return p + '</pattern>'; };
+    const BOOKS = ['#8c3b2e', '#c8a46a', '#3d4a3e', '#e6dac3', '#5a4636', '#2f3b45', '#a8613d'];
+    let shownUnits = 0;
     function draw() {
-      const narrow = svg.clientWidth > 0 && svg.clientWidth < 520, f = ft.get(), units = Math.max(2, Math.round(f / 2.5)), W = narrow ? 520 : 900, u = W / units;
-      svg.setAttribute('viewBox', `0 0 ${W + 100} 340`); const x0 = 50, d = door.get(), wood = { oak: '#c9a675', walnut: '#5b3b25', maple: '#ead2a8', paint: '#41515a' }[sp.get()];
-      let s = `<rect x="${x0 - 10}" y="40" width="${W + 20}" height="14" fill="${wood}" stroke="#c8a46a"/>`;
-      for (let i = 0; i < units; i++) { const x = x0 + i * u; s += `<g style="animation:mwIn .5s ${c.reduce ? 0 : i * .04}s both">`;
-        s += `<rect x="${x + 3}" y="58" width="${u - 6}" height="270" fill="${wood}" fill-opacity=".22" stroke="#c8a46a" stroke-width="1.6"/>`;
-        if (d === 'glass') s += `<rect x="${x + 14}" y="70" width="${u - 28}" height="150" fill="rgba(200,220,230,.12)" stroke="#c8a46a"/><path d="M${x + 14} 145h${u - 28}" stroke="#c8a46a"/>`;
-        else if (d === 'shaker') s += `<rect x="${x + 14}" y="70" width="${u - 28}" height="150" fill="none" stroke="#c8a46a"/>`;
-        s += `<rect x="${x + 14}" y="232" width="${u - 28}" height="${d === 'slab' ? 86 : 40}" fill="none" stroke="#c8a46a"/>`;
-        if (d !== 'slab') s += `<rect x="${x + 14}" y="280" width="${u - 28}" height="38" fill="none" stroke="#c8a46a"/>`;
-        s += `<circle cx="${x + u / 2}" cy="${d === 'slab' ? 245 : 252}" r="3.2" fill="#e2c38c"/></g>`; }
-      s += `<path d="M${x0} 334h${W}" stroke="#c8a46a" stroke-dasharray="4 4"/><text x="${x0 + W / 2}" y="20" text-anchor="middle" fill="#c8a46a" font-family="Jost" font-size="14" letter-spacing="3">${f} FT · ${units} UNITS</text>`;
-      svg.innerHTML = s;
+      const narrow = svg.clientWidth > 0 && svg.clientWidth < 560, f = ft.get(), units = Math.max(2, Math.round(f / 2.5)), Wm = narrow ? 520 : 900, W = Math.min(Wm, units * (narrow ? 66 : 98)), u = W / units;  // units keep their width: the run grows with the feet
+      const d = door.get(), sp = sp_.get(), w3 = WOOD[sp], painted = sp === 'paint', x0 = 50 + (Wm - W) / 2;
+      const Y = narrow ? { up0: 64, up1: 262, led: 274, lo1: 392, toe: 404 } : { up0: 58, up1: 200, led: 212, lo1: 318, toe: 330 };
+      svg.setAttribute('viewBox', `0 0 ${Wm + 100} ${Y.toe + 46}`);
+      const G = 'url(#mw-g)', E = (x, y, w, h) => `<path d="M${x} ${y + h}V${y}H${x + w}" stroke="rgba(0,0,0,.35)" stroke-width="1.2" fill="none"/><path d="M${x} ${y + h}H${x + w}V${y}" stroke="rgba(255,240,215,.22)" stroke-width="1.2" fill="none"/>`;
+      const knob = (x, y) => `<circle cx="${x}" cy="${y}" r="3.4" fill="url(#mw-br)"/><circle cx="${x - 1}" cy="${y - 1}" r="1" fill="#fff3d6" fill-opacity=".7"/>`;
+      const bar = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.5" fill="url(#mw-br)"/>`;
+      // a shaker door: frame, recessed panel (shadow along the top and left edges inside it)
+      const shaker = (x, y, w, h, r = 10) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${G}"/>${E(x, y, w, h)}<rect x="${x + r}" y="${y + r}" width="${w - 2 * r}" height="${h - 2 * r}" fill="${G}"/><rect x="${x + r}" y="${y + r}" width="${w - 2 * r}" height="${h - 2 * r}" fill="#000" fill-opacity=".12"/><path d="M${x + r} ${y + h - r}V${y + r}H${x + w - r}" stroke="rgba(0,0,0,.45)" stroke-width="1.4" fill="none"/><path d="M${x + r} ${y + h - r}H${x + w - r}V${y + r}" stroke="rgba(255,240,215,.25)" stroke-width="1.2" fill="none"/>`;
+      const slab = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${G}"/>${E(x, y, w, h)}`;
+      // a glass door: lit interior, two shelves of books, the glass catching the light
+      const glass = (x, y, w, h, i) => { const r = 9, gx = x + r, gy = y + r, gw = w - 2 * r, gh = h - 2 * r, R = c.rand(i * 7 + 3); let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${G}"/>${E(x, y, w, h)}<rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" fill="url(#mw-in)"/>`;
+        for (const k of [1, 2]) { const sy = gy + gh * k / 3; s += `<rect x="${gx}" y="${sy}" width="${gw}" height="3" fill="${w3[2]}" fill-opacity=".9"/>`;
+          let bx = gx + 3 + R() * 6; while (bx < gx + gw - 8) { if (R() < .16) { bx += 6 + R() * 8; continue; } const bw = 3 + R() * 4.5, bh = gh / 3 * (.45 + R() * .32), lean = R() < .08 ? 1 : 0; s += `<rect x="${bx.toFixed(1)}" y="${(sy - bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="${BOOKS[Math.floor(R() * BOOKS.length)]}" fill-opacity=".85"${lean ? ` transform="rotate(-8 ${bx} ${sy})"` : ''}/>`; bx += bw + .6; } }
+        s += `<ellipse cx="${gx + gw * .7}" cy="${gy + gh - 9}" rx="${Math.min(9, gw * .12)}" ry="9" fill="#d9cdb4" fill-opacity=".8"/><rect x="${gx}" y="${gy + gh - 3}" width="${gw}" height="3" fill="${w3[2]}"/>`;
+        return s + `<path d="M${gx + gw * .15} ${gy}L${gx + gw * .45} ${gy}L${gx + gw * .05} ${gy + gh}L${gx} ${gy + gh}L${gx} ${gy + gh * .7}Z" fill="#fff" fill-opacity=".06"/>`; };
+      let s = `<defs>${grainPat('mw-g', w3, painted)}${grainPat('mw-h', w3, painted, true)}<linearGradient id="mw-br" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d49a"/><stop offset=".5" stop-color="#b8904f"/><stop offset="1" stop-color="#7d5e2c"/></linearGradient>
+        <linearGradient id="mw-in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4128"/><stop offset=".35" stop-color="#2e2015"/><stop offset="1" stop-color="#1a120b"/></linearGradient>
+        <linearGradient id="mw-sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs>`;
+      s += `<text x="${x0 + W / 2}" y="20" text-anchor="middle" fill="#c8a46a" font-family="Jost" font-size="13" letter-spacing="3">${units} UNITS · ${sp_.el.querySelector('[aria-pressed=true]').textContent.toUpperCase()} · ${door.el.querySelector('[aria-pressed=true]').textContent.toUpperCase()}</text>`;
+      s += `<rect x="${x0 - 14}" y="${Y.up0 - 20}" width="${W + 28}" height="13" fill="url(#mw-h)"/>${E(x0 - 14, Y.up0 - 20, W + 28, 13)}<rect x="${x0 - 7}" y="${Y.up0 - 7}" width="${W + 14}" height="7" fill="url(#mw-h)"/><rect x="${x0 - 7}" y="${Y.up0 - 7}" width="${W + 14}" height="7" fill="#000" fill-opacity=".18"/>`;
+      s += `<rect x="${x0}" y="${Y.up0}" width="${W}" height="${Y.toe - Y.up0}" fill="${w3[1]}"/><rect x="${x0}" y="${Y.up0}" width="${W}" height="${Y.toe - Y.up0}" fill="#000" fill-opacity=".35"/>`;
+      for (let i = 0; i < units; i++) { const x = x0 + i * u, dx = x + 3, dw = u - 6, top = Y.up0 + 3, uh = Y.up1 - Y.up0 - 6, left = i % 2;
+        s += `<g${i >= shownUnits && !c.reduce ? ` style="animation:mwIn .5s ${(i - shownUnits) * .05}s both"` : ''}>`;
+        s += d === 'glass' ? glass(dx, top, dw, uh, i) : d === 'slab' ? slab(dx, top, dw, uh) : shaker(dx, top, dw, uh);
+        s += d === 'slab' ? bar(left ? dx + 7 : dx + dw - 10, top + uh - 60, 3, 50) : knob(left ? dx + 9 : dx + dw - 9, top + uh - 14);
+        const ly = Y.led + 3, lh = Y.lo1 - Y.led - 6;
+        if (d === 'slab') { s += slab(dx, ly, dw, lh) + bar(dx + dw / 2 - 16, ly + 9, 32, 3); }
+        else { s += shaker(dx, ly, dw, 30, 6) + bar(dx + dw / 2 - 13, ly + 14, 26, 3) + shaker(dx, ly + 34, dw, lh - 34) + knob(left ? dx + 9 : dx + dw - 9, ly + 46); }
+        s += '</g>'; }
+      s += `<rect x="${x0 - 6}" y="${Y.up1}" width="${W + 12}" height="${Y.led - Y.up1}" fill="url(#mw-h)"/>${E(x0 - 6, Y.up1, W + 12, Y.led - Y.up1)}<rect x="${x0 - 6}" y="${Y.led}" width="${W + 12}" height="3" fill="#000" fill-opacity=".3"/>`;
+      s += `<rect x="${x0 + 4}" y="${Y.lo1}" width="${W - 8}" height="${Y.toe - Y.lo1}" fill="#120c08"/><rect x="${x0 - 14}" y="${Y.up0 - 20}" width="${W + 28}" height="${Y.toe - Y.up0 + 20}" fill="url(#mw-sh)" pointer-events="none"/>`;
+      // floor line and the width, dimensioned like a shop drawing
+      const dy = Y.toe + 24, lab = `${f}′-0″`;
+      s += `<path d="M${x0 - 30} ${Y.toe + .5}H${x0 + W + 30}" stroke="#c8a46a" stroke-opacity=".6"/><path d="M${x0} ${dy - 8}v16M${x0 + W} ${dy - 8}v16M${x0} ${dy}H${x0 + W}" stroke="#c8a46a" stroke-width="1.1"/><path d="M${x0} ${dy}l9 -3.5v7zM${x0 + W} ${dy}l-9 -3.5v7z" fill="#c8a46a"/>`;
+      s += `<rect x="${x0 + W / 2 - 34}" y="${dy - 10}" width="68" height="20" fill="#1f150e"/><text x="${x0 + W / 2}" y="${dy + 5}" text-anchor="middle" fill="#f3e6cf" font-family="Cormorant Garamond" font-style="italic" font-size="19">${lab}</text>`;
+      svg.innerHTML = s; shownUnits = units;
     }
-    let lastNarrow = null; new ResizeObserver(() => { const n = svg.clientWidth < 520; if (n !== lastNarrow) { lastNarrow = n; draw(); } }).observe(svg);
+    let lastNarrow = null; new ResizeObserver(() => { const n = svg.clientWidth < 560; if (n !== lastNarrow) { lastNarrow = n; draw(); } }).observe(svg);
     if (!document.getElementById('mwk')) document.head.insertAdjacentHTML('beforeend', '<style id="mwk">@keyframes mwIn{from{opacity:0;transform:translateY(10px)}}</style>');
     function calc() { const f = ft.get(), per = { oak: 420, walnut: 560, maple: 380, paint: 340 }[sp.get()], m = { shaker: 1, slab: .95, glass: 1.2 }[door.get()];
       let p = f * per * m; if (inst.get()) p *= 1.18; c.tween($(root, '.p'), p); $(root, '.det').textContent = `${f} ft · ${sp.el.querySelector('[aria-pressed=true]').textContent}`; draw(); }
