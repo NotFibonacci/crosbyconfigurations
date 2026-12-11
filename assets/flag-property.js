@@ -157,7 +157,7 @@ export const property = {
  .w-property .tag.x{display:none}
 }
 @media(max-width:600px){.stage .world.w-property{padding-bottom:40px}.w-property .hold .xl{display:none}.w-property .trans output{min-width:0;font-size:10px}.w-property .pp .lb{display:none}.w-property .pp{padding:0 13px}
- .w-property .stats>div{padding-right:8px}.w-property .stats>div+div{padding-left:9px}.w-property .stats b{font-size:18.5px}.w-property .stats small{font-size:11px}.w-property .stats .mono{font-size:9.5px}
+ .w-property .stats>div{padding-right:8px}.w-property .stats>div+div{padding-left:9px}.w-property .stats b{font-size:18.5px}.w-property .stats small{font-size:11px}.w-property .stats .mono{font-size:9px;letter-spacing:0;white-space:nowrap}
  .w-property .lgd{gap:4px 10px;bottom:10px}.w-property .lgd .mono{font-size:9.5px}.w-property .hud .when b{font-size:21px}}`,
   mount(root, c) {
     const reduce = c.reduce || reduceQ();
