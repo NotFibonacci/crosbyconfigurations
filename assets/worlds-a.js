@@ -155,60 +155,6 @@ ${hdCss('millwork', '--lg:46px;--lgm:44px;padding-bottom:14px;border-bottom:1px 
 };
 
 /* ================= SAVINGS CALCULATOR ================= */
-const LG_solar = /*logo:solar*/'<svg viewBox="-2 0 163.8 42" role="img" aria-label="Sunward Solar"><path d="M5 23.5A11 11 0 0 1 27 23.5Z" fill="#ffd166"/><path d="M1 23.5H31" stroke="#ffd166" stroke-width="1.6" stroke-linecap="round"/><path d="M3 27L11.2 27L8.3 40L-1 40ZM12.4 27L20.6 27L18.9 40L9.6 40ZM21.8 27L30 27L29.5 40L20.2 40Z" fill="#fff"/><path d="M48.6 31.4q-3.1 0-5-1.3q-1.9-1.3-2.3-3.7l3.6-.9q.2 1.1.7 1.7q.5.6 1.3.9q.8.2 1.7.2q1.3 0 2-.4q.6-.5.6-1.2q0-.8-.6-1.1q-.6-.4-2-.7l-.8-.1q-1.7-.3-3-.9q-1.3-.5-2.1-1.5q-.8-.9-.8-2.5q0-2.3 1.6-3.5q1.7-1.2 4.4-1.2q2.6 0 4.3 1.1q1.7 1.2 2.2 3l-3.6 1.2q-.2-1.2-1-1.7q-.7-.5-1.9-.5q-1.1 0-1.7.4q-.6.4-.6 1q0 .8.7 1.1q.6.4 1.6.6l.9.1q1.7.4 3.2.9q1.4.5 2.2 1.4q.8 1 .8 2.6q0 2.4-1.7 3.7q-1.8 1.3-4.7 1.3m14.3-.2q-1.8 0-3.2-.8q-1.3-.8-2.1-2.3q-.7-1.4-.7-3.3v-9.2h3.9v8.9q0 1.7.9 2.6q.8.9 2.4.9q1.8 0 2.8-1.2q1-1.2 1-3.4v-7.8h3.9v15.4h-3.9v-2h-.5q-.4.8-1.4 1.5q-1 .7-3.1.7m15.7-.2h-3.9v-15.4h3.9v2h.5q.4-.8 1.4-1.5q1-.7 3.1-.7q1.8 0 3.2.8q1.3.8 2.1 2.3q.7 1.4.7 3.3v9.2h-3.9v-8.9q0-1.7-.9-2.6q-.8-.8-2.4-.8q-1.8 0-2.8 1.2q-1 1.1-1 3.3v7.8m21.5 0h-6.4l-2.2-15.4h3.9l1.3 12.8h.6l2-12.8h6.2l2 12.8h.6l1.3-12.8h3.9l-2.2 15.4h-6.4l-2-12.7h-.6l-2 12.7m20 .4q-1.6 0-2.9-.5q-1.3-.6-2.1-1.7q-.8-1.1-.8-2.7q0-1.6.8-2.6q.8-1.1 2.1-1.7q1.4-.5 3.1-.5h4.2v-.9q0-1.1-.7-1.8q-.7-.6-2.1-.6q-1.5 0-2.2.6q-.7.7-.9 1.7l-3.6-1.2q.3-1.1 1.2-2.1q.8-1 2.2-1.6q1.3-.6 3.3-.6q3.1 0 4.8 1.5q1.8 1.5 1.8 4.4v5.7q0 1 .9 1h1.2v3.2h-2.6q-1.2 0-1.9-.6q-.7-.5-.7-1.4v-.1h-.6q-.2.4-.6 1q-.4.6-1.4 1.1q-.9.4-2.5.4m.7-3.1q1.6 0 2.7-.9q1-1 1-2.5v-.3h-3.9q-1.1 0-1.7.5q-.7.4-.7 1.3q0 .8.7 1.3q.6.6 1.9.6m15 2.7h-3.9v-15.4h3.8v1.8h.6q.3-1 1.1-1.4q.8-.4 1.8-.4h1.9v3.4h-1.9q-1.5 0-2.5.8q-.9.8-.9 2.5v8.7m12.6.4q-1.9 0-3.4-.9q-1.6-.9-2.6-2.7q-1-1.7-1-4.2v-.5q0-2.5 1-4.3q1-1.8 2.5-2.7q1.6-.9 3.5-.9q1.4 0 2.3.3q1 .3 1.6.8q.5.5.8 1.1h.6v-8.1h3.9v21.7h-3.8v-1.9h-.6q-.5.9-1.6 1.6q-1.1.7-3.2.7m1.2-3.4q1.8 0 3-1.1q1.2-1.2 1.2-3.4v-.3q0-2.3-1.2-3.4q-1.2-1.2-3-1.2q-1.8 0-3.1 1.2q-1.2 1.1-1.2 3.4v.3q0 2.2 1.2 3.4q1.3 1.1 3.1 1.1" fill="#fff"/></svg>'/*/logo*/;
-const solar = {
-  id: 'solar', biz: 'Sunward Solar', fonts: 'Space Grotesk:wght@400;500;700',
-  css: `.w-solar{color:#fff;font-family:'Space Grotesk',sans-serif}
-.w-solar .in{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;padding:clamp(24px,4vw,60px);align-items:end}
-.w-solar h4{font:700 clamp(38px,4.6vw,70px)/.95 'Space Grotesk';margin:0 0 20px;letter-spacing:-.03em;text-shadow:0 2px 30px rgba(0,0,0,.25)}
-.w-solar .glass{padding:22px;border-radius:22px;background:rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.3)}
-.w-solar .ctl{margin-bottom:16px}
-.w-solar .ctl-l,.w-solar .rng label{display:flex;justify-content:space-between;font:500 13px 'Space Grotesk';margin-bottom:8px;opacity:.9}
-.w-solar .rng output{font-weight:700;font-size:20px}
-.w-solar input[type=range]{width:100%;accent-color:#ffd166}
-.w-solar .opts{display:flex;gap:6px;flex-wrap:wrap}
-.w-solar .opts button{padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:500 14px 'Space Grotesk';cursor:pointer}
-.w-solar .opts button[aria-pressed=true]{background:#fff;color:#1d2b53}
-.w-solar .tgl{display:flex;gap:10px;align-items:center;cursor:pointer}.w-solar .tgl input{accent-color:#ffd166;width:18px;height:18px}.w-solar .tgl i{display:none}
-.w-solar .big small{display:block;font:500 14px 'Space Grotesk';opacity:.85}
-.w-solar .big b{display:block;font:700 clamp(64px,9vw,140px)/.9 'Space Grotesk';letter-spacing:-.05em}
-.w-solar .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
-.w-solar .facts div{padding:12px;border-radius:14px;background:rgba(0,0,0,.18)}
-.w-solar .facts b{display:block;font:700 24px 'Space Grotesk'}.w-solar .facts small{font-size:12px;opacity:.85}
-.w-solar .go{margin-top:14px;padding:14px 22px;border-radius:999px;border:0;background:#ffd166;color:#1d2b53;font:700 15px 'Space Grotesk';cursor:pointer}
-@media(max-width:800px){.w-solar .in{grid-template-columns:1fr}}
-${hdCss('solar', '--lg:40px')}
-.w-solar>.hd nav span{font:500 14px 'Space Grotesk';color:#fff}
-@media(max-width:600px){.w-solar{background:#1f3b66}.w-solar>.hd{order:-2;padding-bottom:12px}.w-solar .bgc{position:relative;inset:auto;order:-1;flex:none;height:230px}.w-solar .in{padding:20px 18px 18px;gap:24px}.w-solar h4{font-size:34px}.w-solar .facts{gap:6px}.w-solar .facts div{padding:10px 8px}.w-solar .facts b{font-size:18px}}`,
-  mount(root, c) {
-    const cv = c.canvas(root);
-    root.insertAdjacentHTML('beforeend', hd(LG_solar, '<span class="x">How it works</span><span class="x">Financing</span><span class="x">Reviews</span>') + `<div class="in"><div><h4>How much sun is on your roof?</h4><div class="glass ctrls"></div></div><div class="big"><small>You'd keep about</small><b class="p">$0</b><small>a year, instead of paying the utility</small><div class="facts"><div><b class="f1">0</b><small>panels</small></div><div><b class="f2">$0</b><small>over 25 years</small></div><div><b class="f3">0 yrs</b><small>to pay back</small></div></div><button class="go" type="button">Check my address</button></div></div>`);
-    const ctr = $(root, '.ctrls');
-    const bill = c.range({ label: 'Average electric bill', min: 60, max: 500, step: 10, value: 180, out: v => '$' + v + '/mo' });
-    const face = c.chips({ label: 'Roof faces', options: [['1', 'South'], ['.85', 'East or west'], ['.65', 'Mostly north']], value: '1' });
-    const bat = c.toggle({ label: 'Add a backup battery' });
-    [bill, face, bat].forEach(x => { ctr.append(x.el); x.on(calc); });
-    $(root, '.go').addEventListener('click', () => c.tryIt('Solar savings'));
-    let sunK = .5;
-    function calc() { const b = bill.get(), f = +face.get(), yr = b * 12 * .9 * f, kw = (b * 12 / .16) / (1300 * f), cost = kw * 2900 * .7 + (bat.get() ? 9000 * .7 : 0);
-      let tot = 0; for (let y = 0; y < 25; y++) tot += yr * Math.pow(1.03, y);
-      c.tween($(root, '.p'), yr); c.tween($(root, '.f1'), Math.ceil(kw / .4), v => Math.round(v)); c.tween($(root, '.f2'), tot); $(root, '.f3').textContent = (cost / yr).toFixed(1) + ' yrs';
-      sunK = (b - 60) / 440; }
-    let k = sunK;
-    c.loop(t => { const { g, w, h } = cv; k += (sunK - k) * .05;
-      const top = `hsl(${215 - k * 10},${55 + k * 20}%,${28 + k * 30}%)`, bot = `hsl(${30 + k * 15},${80}%,${55 + k * 15}%)`;
-      const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, top); gr.addColorStop(1, bot); g.fillStyle = gr; g.fillRect(0, 0, w, h);
-      const a = Math.PI * (1 - (.15 + k * .7)), sx = w / 2 + Math.cos(a) * w * .42, sy = h * .95 - Math.sin(a) * h * .8;
-      const glow = g.createRadialGradient(sx, sy, 0, sx, sy, h * .5); glow.addColorStop(0, 'rgba(255,240,200,.9)'); glow.addColorStop(.12, 'rgba(255,214,120,.55)'); glow.addColorStop(1, 'rgba(255,200,120,0)');
-      g.fillStyle = glow; g.fillRect(0, 0, w, h); g.fillStyle = '#fff6dc'; g.beginPath(); g.arc(sx, sy, 38 + Math.sin(t * 2) * 1.5, 0, 7); g.fill();
-      g.strokeStyle = 'rgba(255,255,255,.25)'; g.setLineDash([3, 8]); g.beginPath(); g.ellipse(w / 2, h * .95, w * .42, h * .8, 0, Math.PI, 0); g.stroke(); g.setLineDash([]);
-      // roofline of panels
-      const n = 14, pw = w / n; for (let i = 0; i < n; i++) { const lit = i / n < k * 1.1 + .1; g.fillStyle = lit ? 'rgba(20,40,90,.85)' : 'rgba(0,0,0,.35)'; g.fillRect(i * pw + 2, h - 46, pw - 4, 40); if (lit) { g.fillStyle = `rgba(255,255,255,${.12 + .1 * Math.sin(t * 2 + i)})`; g.fillRect(i * pw + 2, h - 46, pw - 4, 6); } }
-    });
-    calc();
-  }
-};
-
 const LG_heat = /*logo:heat*/'<svg viewBox="0 0 181.8 44" role="img" aria-label="Ember and Frost Heat Pumps"><path d="M4 20L17 7L30 20" fill="none" stroke="#ff7a3d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M4 26L17 39L30 26" fill="none" stroke="#3d9dff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M45.9 17.8h6v1.9h-6l-.3 2.1h6.7v2.2h-9.6l.8-5.2l-.8-5.3h9.5v2.2h-6.6l.3 2.1m19.4-4.3h4.1v10.5h-2.5v-8.2l-3.7 8.2h-2.7l-3.7-8.1v8.1h-2.5v-10.5h4.1l3.5 8l3.4-8m14.8 5q.5.1.8.2q.8.4 1.1 1q.4.6.4 1.4q0 .8-.4 1.5q-.4.6-1.1 1q-.8.4-2 .4h-7.5l.8-5.4l-.8-5.1h7.3q1.4 0 2.2.7q.8.7.8 1.8q0 .7-.3 1.3q-.3.6-1 1q-.1.1-.3.2m-5.5 1l-.4 2.6h4.1q.7 0 1.1-.3q.4-.3.4-.9q0-.7-.5-1q-.4-.4-1.2-.4h-3.5m0-1.8h3.1q.6 0 1-.3q.4-.4.4-.9q0-.5-.4-.8q-.3-.3-.9-.3h-3.6l.4 2.3m12.5.1h5.9v1.9h-5.9l-.4 2.1h6.8v2.2h-9.6l.8-5.2l-.8-5.3h9.5v2.2h-6.7l.4 2.1m12.7 2.3h-1.6v3.9h-2.7v-10.5h6.1q1.2 0 2.1.4q.9.4 1.4 1.2q.4.7.4 1.7q0 1-.4 1.7q-.5.8-1.4 1.2q-.4.2-1 .3l3.2 4h-3.1l-3-3.9m-1.6-4.6v2.6h3.1q.7 0 1.2-.3q.4-.4.4-1q0-.6-.4-.9q-.5-.4-1.2-.4h-3.1m22.6-2h9.1v2.3h-6.5v2.1h6.3v2.2h-6.3v3.9h-2.6v-10.5m15.3 6.6h-1.7v3.9h-2.7v-10.5h6.2q1.1 0 2 .4q.9.4 1.4 1.2q.5.7.5 1.7q0 1-.5 1.7q-.5.8-1.4 1.2q-.4.2-.9.3l3.1 4h-3.1l-2.9-3.9m-1.7-4.6v2.6h3.1q.8 0 1.2-.3q.4-.4.4-1q0-.6-.4-.9q-.4-.4-1.2-.4h-3.1m15.1 8.7q-1.9 0-3.3-.7q-1.4-.6-2.1-1.9q-.8-1.2-.8-2.8q0-1.7.8-2.9q.7-1.3 2.1-1.9q1.4-.7 3.3-.7q1.8 0 3.2.7q1.4.6 2.2 1.9q.8 1.2.8 2.9q0 1.6-.8 2.8q-.8 1.3-2.2 1.9q-1.4.7-3.2.7m0-2.3q1.1 0 1.9-.4q.7-.4 1.2-1.1q.4-.7.4-1.6q0-1-.4-1.7q-.5-.7-1.2-1.1q-.8-.4-1.9-.4q-1.1 0-1.9.4q-.8.4-1.2 1.1q-.4.7-.4 1.7q0 .9.4 1.6q.4.7 1.2 1.1q.8.4 1.9.4m7.5-1.3h2.7q.1.4.4.8q.4.4 1 .6q.6.2 1.4.2q1.2 0 1.8-.4q.7-.3.7-.9q0-.4-.4-.7q-.4-.2-1.4-.3l-2-.2q-2.2-.2-3.1-1q-.9-.8-.9-2.1q0-1.1.6-1.8q.6-.7 1.7-1.1q1.2-.4 2.7-.4q1.5 0 2.6.4q1.2.4 1.8 1.2q.7.8.8 1.8h-2.7q0-.4-.4-.7q-.3-.3-.9-.5q-.5-.2-1.3-.2q-1 0-1.7.3q-.6.3-.6.9q0 .4.4.7q.4.2 1.3.3l2.1.2q1.5.2 2.4.5q.9.4 1.3 1q.4.5.4 1.4q0 1.1-.7 1.9q-.6.8-1.8 1.3q-1.2.4-2.7.4q-1.6 0-2.9-.4q-1.2-.5-1.9-1.3q-.6-.8-.7-1.9m11.7-4.8v-2.3h10.8v2.3h-4.1v8.2h-2.6v-8.2h-4.1" fill="#fff"/><path d="M116.8 16.5h-2.6q0-.6-.5-1q-.4-.4-1.2-.4q-.4 0-.8.2q-.3.1-.5.3q-.2.2-.2.5q0 .3.2.5q.2.3.5.6l3.3 2.8l1.3-1.7h2.7l-2.6 2.9l3.2 2.8h-3.2l-1.4-1.2q-.3.3-.5.4q-.7.5-1.6.8q-.8.2-1.8.2q-1.3 0-2.2-.4q-.9-.4-1.4-1.1q-.5-.7-.5-1.6q0-.8.4-1.4q.4-.7 1.3-1.1q.4-.2.9-.3q-.5-.6-.9-1.1q-.4-.6-.4-1.2q0-.8.5-1.4q.5-.6 1.4-1q.9-.3 2.2-.3q1.4 0 2.4.4q.9.4 1.4 1.1q.6.7.6 1.7m-3.2 5.1l-2.8-2.3q-.4.1-.7.4q-.5.5-.5 1.1q0 .4.2.7q.2.4.7.6q.4.2 1 .2q1 0 1.7-.4q.2-.1.4-.3" fill="#ff9a5c"/><path d="M44 37.5h-1v-5.4h1v2.2h2.5v-2.2h1v5.4h-1v-2.3h-2.5v2.3m11.2 0h-3.5v-5.4h3.5v.8h-2.6v1.5h2.4v.8h-2.4v1.5h2.6v.8m4.7 0h-1l1.9-5.4h1.2l1.9 5.4h-1l-.5-1.3h-2l-.5 1.3m.7-2.1h1.5l-.2-.7q-.1-.4-.3-1q-.1-.4-.2-.8q-.1.4-.2.8q-.2.6-.3 1l-.3.7m8.6-2.5h-1.7v-.8h4.3v.8h-1.7v4.6h-.9v-4.6m12.5 4.6h-1v-5.4h2q.6 0 1.1.2q.4.3.6.7q.2.4.2.9q0 .5-.2.9q-.2.4-.6.6q-.5.3-1.1.3h-1v1.8m0-4.6v2h.9q.3 0 .6-.1q.2-.2.3-.4q.1-.2.1-.5q0-.3-.1-.5q-.1-.2-.3-.4q-.3-.1-.6-.1h-.9m9.1 4.7q-.7 0-1.2-.3q-.5-.2-.7-.7q-.3-.4-.3-1v-3.5h1v3.5q0 .3.1.6q.2.2.4.4q.3.1.7.1q.3 0 .6-.1q.3-.2.4-.4q.2-.3.2-.6v-3.5h1v3.5q0 .6-.3 1q-.3.5-.8.7q-.5.3-1.1.3m7.3-.1h-1v-5.4h1.5l1 2.8q.1.2.1.4q.1.2.2.5q.1.3.1.6q0 0 0 0q0 0 0 0q.1-.3.2-.6q0-.3.1-.5q.1-.2.1-.4l1-2.8h1.5v5.4h-1v-2.7q0-.2 0-.4q0-.3 0-.6q0-.2.1-.5q0-.2 0-.3q-.1.1-.1.3q-.1.3-.2.6q-.1.3-.1.5q-.1.2-.2.4l-1 2.7h-.8l-1-2.7q-.1-.2-.1-.4q-.1-.2-.2-.5q-.1-.3-.2-.6q0-.1 0-.3q0 .1 0 .2q0 .3 0 .6q0 .3 0 .6q0 .2 0 .4v2.7m9.9 0h-.9v-5.4h2q.6 0 1 .2q.5.3.7.7q.2.4.2.9q0 .5-.2.9q-.2.4-.7.6q-.4.3-1 .3h-1.1v1.8m0-4.6v2h1q.3 0 .6-.1q.2-.2.3-.4q.1-.2.1-.5q0-.3-.1-.5q-.1-.2-.4-.4q-.2-.1-.6-.1h-.9m8.9 4.7q-.7 0-1.1-.2q-.5-.2-.8-.6q-.2-.4-.2-.9h.9q0 .3.2.5q.1.2.4.3q.2.1.5.1q.4 0 .6-.1q.3-.1.4-.3q.1-.2.1-.4q0-.2-.1-.4q-.1-.1-.3-.2q-.3-.1-.5-.2l-.7-.1q-.6-.2-1-.5q-.4-.4-.4-1q0-.4.3-.8q.2-.4.7-.6q.4-.2 1-.2q.6 0 1 .2q.4.2.7.6q.2.3.2.8h-.9q-.1-.4-.3-.5q-.3-.2-.7-.2q-.3 0-.6.1q-.2 0-.3.2q-.1.2-.1.4q0 .2.1.3q.2.2.4.3q.2.1.4.1l.5.1q.3.1.6.2q.3.2.5.3q.2.2.4.5q.1.2.1.6q0 .5-.3.8q-.2.4-.6.6q-.5.2-1.1.2" fill="#fff" fill-opacity=".62"/></svg>'/*/logo*/;
 const heat = {
   id: 'heat', biz: 'Ember & Frost Heat Pumps', fonts: 'Unbounded:wght@400;600;800|Inter:wght@400;600',
@@ -430,4 +376,4 @@ const landscape = reskin({
       blades.forEach(b => { const x = b.x * w, sway = Math.sin(t * 1.4 + b.p + x * .004) * 14; g.strokeStyle = `hsl(${85 + b.c * .3},${45 + b.c * .3}%,${18 + b.c * .4}%)`; g.lineWidth = 3; g.beginPath(); g.moveTo(x, h); g.quadraticCurveTo(x + sway * .3, h - b.h * .5, x + sway, h - b.h); g.stroke(); }); }); }
 });
 
-export const A = { moving, millwork, solar, heat, windows, plumber, bakery, landscape };
+export const A = { moving, millwork, heat, windows, plumber, bakery, landscape };
