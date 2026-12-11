@@ -18,6 +18,7 @@ import { brew } from './flag-brew.js';
 import { sauce } from './flag-sauce.js';
 import { gym } from './flag-gym.js';
 import { resto } from './flag-resto.js';
+import { realty } from './flag-realty.js';
 
 export const FOUNDING = { left: 3, total: 6, off: 0.3 };  // 6 founding spots in all, 3 already taken
 export const TOOLS = [
@@ -32,7 +33,7 @@ export const TOOLS = [
   { id: 'auto', no: '09', name: 'Admin automation', price: 840, blurb: 'Follow-ups, reminders and data entry that run on their own. You approve, it sends.', w: ['cpa', 'law', 'property'] },
   { id: 'intake', no: '10', name: 'Lead qualifier', price: 700, blurb: 'A few friendly questions that sort serious buyers from browsers and send each to the right place.', w: ['venue', 'cater', 'supper'] }
 ];
-const WORLDS = { ...A, ...B, ...C, moving, tile, solar, heat, windows, plumber, bakery, landscape, bottle, candle, planter, skin, brew, sauce, gym, resto };
+const WORLDS = { ...A, ...B, ...C, moving, tile, solar, heat, windows, plumber, bakery, landscape, bottle, candle, planter, skin, brew, sauce, gym, resto, realty };
 export const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
 export const found = p => Math.round(p * (1 - FOUNDING.off) / 10) * 10;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

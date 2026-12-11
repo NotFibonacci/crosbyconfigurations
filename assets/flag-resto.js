@@ -133,6 +133,7 @@ export const resto = {
  .w-resto .side{display:contents}
  .w-resto .top{display:flex;flex-direction:column;gap:16px;padding:18px 14px 22px}
  .w-resto .svw{display:contents}.w-resto .svh{order:0;margin:0}.w-resto .sheet{order:1;padding:16px 16px 18px;align-self:stretch}.w-resto .plan{order:2;padding:4px}.w-resto .lgd{order:3;margin-top:-4px}.w-resto .cvr{order:4;margin:0}.w-resto .fdw{order:5}
+ .w-resto .room .pz{font-size:20px}.w-resto .room .tm{font-size:17px}.w-resto .room .no{display:none}.w-resto .room .lb{font-size:14px;letter-spacing:.1em}
  .w-resto .clk b{font-size:24px}.w-resto h4{font-size:30px}
  .w-resto .sk li{padding:5px 0}.w-resto .sk li.big b{font-size:24px}
  .w-resto .an{padding:22px 14px 30px}

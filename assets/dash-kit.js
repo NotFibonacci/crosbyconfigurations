@@ -102,6 +102,8 @@ export function niceMax(v, n = 4) {
   if (!(v > 0)) return 1; const raw = v / n, p = Math.pow(10, Math.floor(Math.log10(raw)));
   const s = [1, 2, 2.5, 5, 10].find(x => x * p >= raw) * p; return Math.ceil(v / s - 1e-9) * s;
 }
+// an axis top for minutes: four even steps of 1, 2, 5, 10 or 20
+export const minuteMax = (vals, ref = 0) => { const m = Math.max(...vals, ref * 1.3); return 4 * ([1, 2, 2.5, 5, 10, 20, 30].find(k => 4 * k >= m) || 30); };
 const tickVals = (max, n = 4) => { const out = []; for (let i = 0; i <= n; i++) out.push(max * i / n); return out; };
 const tx = (x, y, s, T, a = 'start', cls = '', size = 11) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}" fill="${T.mute}" font-size="${size}" font-family="${T.font}" class="${cls}">${esc(s)}</text>`;
 // a bar with a 4px rounded data end and a square baseline; dir 'up' or 'right'
