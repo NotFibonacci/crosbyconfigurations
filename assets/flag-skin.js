@@ -150,7 +150,7 @@ export const skin = {
     <div class="buy"><button type="button" class="go">Add to bag</button><span class="pr"></span></div>
     <p class="ofl"></p>
     <div class="lab"><div class="lab-in"><p class="lab-h"><span>Owner view</span><span>Try a variant</span></p><div class="ctrls"></div>
-     <div class="meter"><b class="cv">0%</b><small>Sample: visitors who add to bag</small><div class="bar"><i></i><em></em></div><small class="dl"></small></div></div></div>
+     <div class="meter"><b class="mval">0%</b><small>Sample: visitors who add to bag</small><div class="bar"><i></i><em></em></div><small class="dl"></small></div></div></div>
    </section>
    <section class="ingr">
     <span class="kick">What's inside</span>
@@ -198,7 +198,7 @@ export const skin = {
       $(root, '.pr').innerHTML = (O.was ? `<s>${O.was}</s>` : '') + O.price;
       $(root, '.inbox').innerHTML = `<li><span>Clarity serum, 30 ml</span><b>${O.price}</b></li>${O.extra}<li><span>Refills after that</span><b>15% less</b></li><li><span>Shipping</span><b>${of.get() === 'ship' ? 'Free' : '$4.95'}</b></li>`;
       const v = BASE + LIFT.hl[hl.get()] + LIFT.of[of.get()] + LIFT.hero[hero.get()], d = v - BASE;
-      c.tween($(root, '.cv'), v, x => x.toFixed(1) + '%'); $(root, '.meter .bar i').style.width = (v / 6 * 100) + '%';
+      c.tween($(root, '.mval'), v, x => x.toFixed(1) + '%'); $(root, '.meter .bar i').style.width = (v / 6 * 100) + '%';
       $(root, '.dl').textContent = Math.abs(d) < .05 ? 'The original page. Sample numbers, not a forecast.' : `${d > 0 ? '+' : '−'}${Math.abs(d).toFixed(1)} pts vs. the original page. Sample numbers.`;
       scene && scene.hero(hero.get());
     }
