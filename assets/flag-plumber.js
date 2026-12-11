@@ -68,7 +68,7 @@ function paintBefore(old) {
 }
 
 /* ---------- the new site ---------- */
-const SITE = `<div class="fx-e rk-sticky" data-blk><i class="fx-dot" aria-hidden="true"></i><p><b class="lg-t">Water where it shouldn't be?</b><b class="sm-t">24/7 emergency line</b><span> A licensed plumber answers 24/7.</span></p><button type="button" data-demo="Demo: this would call ${PHONE}">Call ${PHONE}</button></div>
+const SITE = `<div class="fx-e rk-sticky" data-blk><i class="fx-dot" aria-hidden="true"></i><p><b class="lg-t">Water where it shouldn't be?</b><b class="sm-t">24/7 line</b><span> A licensed plumber answers 24/7.</span></p><button type="button" data-demo="Demo: this would call ${PHONE}">Call ${PHONE}</button></div>
 <header class="fx-nav" data-blk><button type="button" class="fx-lg" data-go="home" aria-label="Flowline Plumbing home">${LG_plumber}</button>
 <nav class="fx-links" aria-label="Flowline Plumbing pages"><button type="button" data-go="home">Home</button><button type="button" data-go="services">Services</button><button type="button" data-go="about">About</button><button type="button" data-go="contact">Contact</button></nav>
 <button type="button" class="fx-book" data-go="contact">Book a visit</button></header>
