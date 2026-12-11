@@ -82,7 +82,7 @@ export const windows = {
  .stage>.world.w-windows{display:flex;flex-direction:column;padding:0}
  .w-windows>.hd{order:-3;padding:14px 18px 12px}.w-windows>.hd .lg svg{height:34px}.w-windows>.hd nav{display:none}
  .w-windows .bench{order:-2;flex:none;height:clamp(300px,62vw,420px);min-height:0;margin:0;border-bottom:1px solid var(--rule)}
- .w-windows .mast{padding:20px 18px 0}.w-windows .tot{text-align:left;padding:16px 18px 0}.w-windows .cap{order:-1;max-width:none;margin:0;padding:10px 18px 0;font-size:12.5px}.w-windows .fine{max-width:none}
+ .w-windows .mast{align-self:stretch;padding:20px 18px 0}.w-windows .tot{align-self:stretch;text-align:left;padding:16px 18px 0}.w-windows .cap{order:-1;max-width:none;margin:0;padding:10px 18px 0;font-size:12.5px}.w-windows .fine{max-width:none}
  .w-windows .spec{padding:16px 18px 22px;margin-top:18px}
  .w-windows .ctrls{grid-template-columns:1fr 1fr}
  .w-windows .side{font-size:17px}.w-windows .side small{font-size:10px}
@@ -276,7 +276,7 @@ function build(THREE, root, bench, reduce) {
       // no room on its side: the note moves off its point (above the heat arrow) instead of crossing the sample
       let left = it.dir < 0, under = false; const w = el.offsetWidth; if (left ? x - w < 6 : x + w > W0 - 6) { under = true; if (it.low) [x, y] = proj(it.low); }
       el.classList.toggle('l', left && !under); el.classList.toggle('dn', under); el.style.opacity = 1;
-      el.style.transform = under ? `translate(${Math.max(4, Math.min(W0 - w - 4, x - 14))}px,${it.low ? y - el.offsetHeight - 4 : y + 10}px)` : `translate(${left ? x - w : x}px,${y - el.offsetHeight / 2}px)`; });
+      el.style.transform = under ? `translate(${Math.max(4, Math.min(W0 - w - 4, x - w * .55))}px,${it.low ? y - el.offsetHeight - 4 : y + 10}px)` : `translate(${left ? x - w : x}px,${y - el.offsetHeight / 2}px)`; });
     const [ox, oy] = proj(anchors.outside), [ix, iy] = proj(anchors.inside);
     sides[0].style.opacity = sides[1].style.opacity = 1;
     const cy = y => Math.max(10, Math.min(H0 - 70, y - 30));

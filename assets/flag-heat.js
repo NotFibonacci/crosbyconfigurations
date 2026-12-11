@@ -101,7 +101,7 @@ export const heat = {
 .w-heat .go:hover{background:#ff8c55}
 .w-heat button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .w-heat .fine{margin:10px 0 0;font-size:11px;line-height:1.45;color:#8b8394}
-@media(max-width:1060px){.stage>.world.w-heat{grid-template-columns:minmax(230px,250px) minmax(0,1fr) minmax(230px,250px)}.w-heat>.hd nav{display:none}}
+@media(max-width:1100px) and (min-width:861px){.stage>.world.w-heat{grid-template-columns:minmax(250px,290px) minmax(0,1fr);grid-template-rows:auto auto auto}.w-heat .side{grid-row:2;grid-column:1}.w-heat .out{grid-row:3;grid-column:1}.w-heat .cam{grid-row:2/4;grid-column:2;align-self:start}.w-heat .thermo{flex:none;height:min(620px,78vh)}}
 @media(max-width:860px){
  .stage>.world.w-heat{display:flex;flex-direction:column;padding:0}
  .w-heat>.hd{order:-3;padding:14px 18px 12px}.w-heat>.hd .lg svg{height:34px}.w-heat>.hd nav{display:none}
