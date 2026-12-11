@@ -225,6 +225,8 @@ function build(THREE, host, root, reduce) {
   const waxTop = new THREE.MeshPhysicalMaterial({ color: 0xeee4d0, roughness: .55, sheen: .4, sheenRoughness: .6, clearcoat: 0 }); waxTop.onBeforeCompile = waxGlow;
   const labelTex = new THREE.CanvasTexture(document.createElement('canvas')); labelTex.colorSpace = THREE.SRGBColorSpace; labelTex.anisotropy = 8; S.track(labelTex);
   const labelMat = new THREE.MeshStandardMaterial({ map: labelTex, roughness: .82, polygonOffset: true, polygonOffsetFactor: -2 });
+  const ghost = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
+  [...M.amber, ...M.clear, M.tin, M.ceramic, M.concrete, M.oak, M.gasket, M.wick, M.wood, waxSide, waxTop, labelMat, ghost].forEach(S.track);
   M.amber.forEach(m => m.onBeforeCompile = waxGlow); M.clear.forEach(m => m.onBeforeCompile = waxGlow);  // the glass picks up the glow too
 
   const lathe = (pts, mat, seg = 96, a0 = -Math.PI, len = Math.PI * 2) => { const m = new THREE.Mesh(new THREE.LatheGeometry(pts.map(p => new V2(Math.max(p[0], .0001), p[1])), seg, a0, len), mat); m.castShadow = true; m.receiveShadow = true; return m; };
@@ -232,9 +234,9 @@ function build(THREE, host, root, reduce) {
 
   /* flames live in the scene (not on the turntable) and follow their wicks */
   const flameMats = [], flames = [];
-  const flameGeo = new THREE.PlaneGeometry(1, 1); flameGeo.translate(0, .5, 0);
+  const flameGeo = S.track(new THREE.PlaneGeometry(1, 1)); flameGeo.translate(0, .5, 0);
   for (let i = 0; i < 2; i++) { const m = new THREE.ShaderMaterial({ vertexShader: FLAME_V, fragmentShader: FLAME_F, uniforms: { uT: { value: 0 }, uSeed: { value: i * .37 + .1 }, uOn: { value: 1 }, uWide: { value: 1 }, uCrackle: { value: 0 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false });
-    const f = new THREE.Mesh(flameGeo, m); f.renderOrder = 5; f.frustumCulled = false; scene.add(f); flameMats.push(m); flames.push(f); }
+    S.track(m); const f = new THREE.Mesh(flameGeo, m); f.renderOrder = 5; f.frustumCulled = false; scene.add(f); flameMats.push(m); flames.push(f); }
   const glowL = new THREE.PointLight(0xff9a4a, 0, 14, 2); scene.add(glowL);
   const embers = [];
 
@@ -245,7 +247,7 @@ function build(THREE, host, root, reduce) {
     const k = st.vessel;
     if (V.glass) { const pair = k === 'amber' ? M.amber : M.clear; const back = lathe(V.pts, pair[0]); back.castShadow = false; back.renderOrder = 1; const front = lathe(V.pts, pair[1]); front.renderOrder = 4; front.castShadow = false; cur.add(back, front);
       // the glass still throws a light shadow: a shadow-only twin
-      const sh = lathe(V.pts, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false })); sh.castShadow = true; cur.add(sh); }
+      const sh = lathe(V.pts, ghost); sh.castShadow = true; cur.add(sh); }
     else { const m = lathe(V.pts, M[k]); if (k === 'ceramic' || k === 'concrete') heightUV(m.geometry, 0, V.top); cur.add(m); }
     // the wax: a column inside the vessel and its top
     const wr = V.inR - .012;

@@ -199,6 +199,7 @@ function build(THREE, host, root, reduce) {
     g.filter = 'none';
     const e = g.createLinearGradient(0, 0, w, 0); e.addColorStop(0, '#c9c486'); e.addColorStop(.045, '#b9b977'); e.addColorStop(.08, 'rgba(160,170,100,0)'); e.addColorStop(.92, 'rgba(160,170,100,0)'); e.addColorStop(.955, '#b9b977'); e.addColorStop(1, '#c9c486'); g.fillStyle = e; g.fillRect(0, 0, w, h); });
   const leafMat = new THREE.MeshStandardMaterial({ map: leafT, roughness: .48, side: THREE.DoubleSide });
+  [potMat, soilMat, oakMat, leafMat, cycMat].forEach(S.track); S.track({ dispose: () => sun.shadow.dispose() });
   function setMat(st) {
     const k = st.mat, F = MATS[k].fin[st.fin];
     potMat.setValues({ color: 0xffffff, map: null, bumpMap: null, bumpScale: 1, roughness: .9, clearcoat: 0, clearcoatRoughness: .2, sheen: 0, metalness: 0 });

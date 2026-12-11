@@ -218,6 +218,8 @@ function build(THREE, host, root, reduce) {
   const lidMat = new THREE.MeshPhysicalMaterial({ color: 0x1c1e21, roughness: .5, clearcoat: .15, clearcoatRoughness: .6 });
   const softMat = new THREE.MeshPhysicalMaterial({ color: 0xece9e3, roughness: .38, transmission: 0, transparent: true, opacity: .92 });  // silicone bite valve
   const strawMat = new THREE.MeshPhysicalMaterial({ color: 0x1c1e21, roughness: .35, clearcoat: .3 });
+  const slotMat = new THREE.MeshStandardMaterial({ color: 0x0b0c0d, roughness: .6 });
+  [body, steel, lidMat, softMat, strawMat, slotMat].forEach(S.track);  // freed on destroy even when the current model doesn't use them
 
   const lathe = (pts, seg = 96, mat = body) => { const g = new THREE.LatheGeometry(pts.map(p => new V2(Math.max(p[0], .0001), p[1])), seg, -Math.PI, Math.PI * 2); const m = new THREE.Mesh(g, mat); m.castShadow = true; m.receiveShadow = true; return m; };
   const mesh = (g, mat) => { const m = new THREE.Mesh(g, mat); m.castShadow = true; m.receiveShadow = true; return m; };
@@ -237,7 +239,7 @@ function build(THREE, host, root, reduce) {
         const s = mesh(new THREE.CylinderGeometry(.2, .2, 4.2, 28), strawMat); s.position.y = .7; g.add(s);
         const tip = mesh(new THREE.TorusGeometry(.2, .03, 10, 28), strawMat); tip.rotation.x = Math.PI / 2; tip.position.y = 2.8; g.add(tip);
       } else {
-        const slot = mesh(new THREE.CapsuleGeometry(.14, .62, 6, 16), new THREE.MeshStandardMaterial({ color: 0x0b0c0d, roughness: .6 })); slot.rotation.z = Math.PI / 2; slot.scale.set(1, 1, .4); slot.position.set(0, .3, R - .55); g.add(slot);
+        const slot = mesh(new THREE.CapsuleGeometry(.14, .62, 6, 16), slotMat); slot.rotation.z = Math.PI / 2; slot.scale.set(1, 1, .4); slot.position.set(0, .3, R - .55); g.add(slot);
         const tab = mesh(new THREE.BoxGeometry(.9, .14, .5), lidMat); tab.position.set(0, .37, R - 1.25); g.add(tab);
       }
       return g;

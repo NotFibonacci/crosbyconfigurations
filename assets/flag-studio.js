@@ -141,7 +141,7 @@ export function makeStudio(THREE, host, o) {
       const seen = new Set(), dm = m => { if (seen.has(m)) return; seen.add(m); for (const k in m) { const v = m[k]; if (v && v.isTexture) v.dispose(); } if (m.uniforms) for (const k in m.uniforms) { const v = m.uniforms[k].value; if (v && v.isTexture) v.dispose(); } m.dispose(); };
       scene.traverse(x => { if (x.geometry) x.geometry.dispose(); if (x.material) [].concat(x.material).forEach(dm); });
       extra.forEach(x => { if (x.dispose) x.dispose(); }); texs.forEach(t => t.dispose());
-      envRT.dispose(); key.shadow.map && key.shadow.map.dispose();
+      envRT.dispose(); key.shadow.dispose();
       renderer.dispose(); renderer.forceContextLoss(); canvas.remove();
     }
   };
