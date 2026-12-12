@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CrosbyConfigurations: quote builders, configurators and websites for growing businesses</title>
+<title>CrosbyConfigurations: quote builders, configurators &amp; sites</title>
 <meta name="description" content="Quote builders, calculators, configurators and websites for US businesses. Try 30 working demos. Fixed prices: new sites from $2,450, redesigns from $1,750.">
 <meta name="theme-color" content="#cfcfcb">
 <link rel="canonical" href="https://crosbyconfig.netlify.app/">
@@ -32,6 +32,14 @@
 <link rel="modulepreload" href="/assets/collection.js">
 <link rel="stylesheet" href="/assets/base.css">
 <link rel="stylesheet" href="/assets/home.css">
+<noscript><style>
+/* without JavaScript: the hero is one screen with the old site in a plain frame, and controls that need scripts step aside */
+.h3d{height:100vh;height:100svh}.h3d .hint{display:none}
+.h3d .still{display:block;position:absolute;left:50%;top:calc(50% - 60px);width:min(60vw,860px);aspect-ratio:1280/820;transform:translate(-50%,-50%) rotate(-1deg);border:clamp(8px,1vw,14px) solid #07080b;border-radius:16px;overflow:hidden;background:#2140e8;box-shadow:0 0 0 2px #b9bcc4,0 30px 60px -20px rgba(18,22,43,.45)}
+.h3d .still img{display:block;width:100%;height:auto}
+@media(max-width:700px){.h3d .still{left:12px;right:12px;top:76px;width:auto;transform:rotate(-1deg)}}
+.coll.unit,.chat-b,[data-spec],.est-grid{display:none!important}
+</style></noscript>
 <!-- below-the-fold styles: fetched now, applied without holding up the first paint -->
 <link rel="stylesheet" href="/assets/sections.css" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="/assets/sections.css"></noscript>
@@ -40,8 +48,8 @@
 <a class="skip" href="#collection">Skip to the tools</a>
 <header class="topbar" id="topbar">
  <a class="brand" href="#top" aria-label="CrosbyConfigurations, back to the top"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><g fill="none" stroke="#12162b" stroke-width="5.2" stroke-linecap="round"><path d="M51.32 14.60A26 26 0 1 0 51.32 49.40"/><path d="M42.78 22.30A14.5 14.5 0 1 0 42.78 41.70"/></g><path d="M32 32H55" stroke="#ff5b1f" stroke-width="5.2" stroke-linecap="round"/><circle cx="32" cy="32" r="4.6" fill="#ff5b1f"/></svg><span class="wm"><b>Crosby</b> <span>Configurations</span></span></a>
- <nav class="nav" aria-label="Main"><a class="ln" href="#collection">Tools</a><a class="ln" href="#work">Work</a><a class="ln" href="#pricing">Pricing</a><a class="ln" href="#about">About</a><button class="menu-b" type="button" aria-expanded="false" aria-controls="menu">Menu</button><a class="btn" href="#start">Start</a></nav>
- <div class="menu" id="menu" hidden><a href="#collection">Tools</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#faq">Questions</a><a href="#start">Start a project</a></div>
+ <a class="tb-est" id="tb-est" href="#e-card" hidden><small>Your estimate</small><b id="e-mini">$2,600</b></a>
+ <nav class="nav" aria-label="Main"><a class="ln" href="#collection">Tools</a><a class="ln" href="#work">Work</a><a class="ln" href="#pricing">Pricing</a><a class="ln" href="#about">About</a><button class="chat-b" id="cc-launch" type="button" aria-expanded="false" aria-controls="cc-panel"><span class="cc-av"><img src="/bailey.webp" alt="" width="30" height="30"></span><span class="chat-l">Ask Bailey</span></button><details class="menu-d"><summary class="menu-b">Menu</summary><div class="menu" id="menu"><a href="#collection">Tools</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#faq">Questions</a><a href="#start">Start a project</a></div></details><a class="btn" href="#start">Start</a></nav>
 </header>
 
 <section class="h3d" id="top" aria-label="Introduction">
@@ -71,6 +79,7 @@
  <span class="anchor" id="tools"></span>
  <div class="coll-top"><div class="wrap"><div class="sec-h"><div><span class="tape y sm">The collection</span><h2 id="coll-h" class="coll-h">Ten tools. Thirty businesses.</h2></div><p>Every one works. Pick a tool, flip between businesses, and open it full screen to really explore.</p></div></div></div>
  <div class="wrap coll-wrap">
+ <noscript><p class="nojs">The thirty demos run in your browser and need JavaScript turned on. Everything else on this page works without it.</p></noscript>
  <div class="unit coll">
   <div class="index" id="index" role="tablist" aria-label="Tools"></div>
   <div id="room">
@@ -171,7 +180,7 @@
 <section class="hs" id="pricing" aria-labelledby="pricing-h">
  <div class="wrap">
   <div class="sh">
-   <div><span class="tape sm">Pricing</span><h2 id="pricing-h">What will my site cost?</h2><p class="sh-tag">Real prices, not &ldquo;contact us for a quote&rdquo;.</p></div>
+   <div><span class="tape sm">Pricing</span><h2 id="pricing-h">What will my site cost?</h2><p class="sh-tag">Real prices, not &ldquo;contact us for a quote.&rdquo;</p></div>
    <p class="sh-lede">Every project gets a fixed price in writing before anything is built. The number we agree on is the number you pay.</p>
   </div>
 
@@ -208,17 +217,36 @@
   </div>
 
   <div class="plist sheet" aria-labelledby="plist-h">
-   <div class="plist-h"><h3 id="plist-h">The tools, one by one.</h3><p>Every tool drops into WordPress, Squarespace, Wix, Webflow, Shopify or a custom site with one snippet.</p></div>
-   <table>
-    <caption class="vh">Tool prices: list price and founding-client price</caption>
-    <thead><tr><th scope="col" class="no"><span class="vh">Number</span></th><th scope="col">Tool</th><th scope="col" class="r">List</th><th scope="col" class="r">Founding</th></tr></thead>
-    <tbody id="plist"><tr><td class="no">01</td><th scope="row"><a href="#collection" data-open="quote">Quote builder</a></th><td class="r"><s>$1,260</s></td><td class="r"><b>$880</b></td></tr><tr><td class="no">02</td><th scope="row"><a href="#collection" data-open="savings">Savings calculator</a></th><td class="r"><s>$840</s></td><td class="r"><b>$590</b></td></tr><tr><td class="no">03</td><th scope="row"><a href="#collection" data-open="reskin">Website reskin</a></th><td class="r"><s>$1,750</s></td><td class="r"><b>$1,230</b></td></tr><tr><td class="no">04</td><th scope="row"><a href="#collection" data-open="booking">Booking widget</a></th><td class="r"><s>$630</s></td><td class="r"><b>$440</b></td></tr><tr><td class="no">05</td><th scope="row"><a href="#collection" data-open="config">Product configurator</a></th><td class="r"><s>$1,540</s></td><td class="r"><b>$1,080</b></td></tr><tr><td class="no">06</td><th scope="row"><a href="#collection" data-open="seo">SEO foundations</a></th><td class="r"><s>$700</s></td><td class="r"><b>$490</b></td></tr><tr><td class="no">07</td><th scope="row"><a href="#collection" data-open="landing">Landing page</a></th><td class="r"><s>$1,050</s></td><td class="r"><b>$740</b></td></tr><tr><td class="no">08</td><th scope="row"><a href="#collection" data-open="dash">Lead dashboard</a></th><td class="r"><s>$1,400</s></td><td class="r"><b>$980</b></td></tr><tr><td class="no">09</td><th scope="row"><a href="#collection" data-open="auto">Admin automation</a></th><td class="r"><s>$840</s></td><td class="r"><b>$590</b></td></tr><tr><td class="no">10</td><th scope="row"><a href="#collection" data-open="intake">Lead qualifier</a></th><td class="r"><s>$700</s></td><td class="r"><b>$490</b></td></tr></tbody>
-   </table>
+   <div class="plist-h"><h3 id="plist-h">The tools, one by one.</h3><p>Every tool drops into WordPress, Squarespace, Wix, Webflow, Shopify or a custom site with one snippet. Open one to see what&rsquo;s included.</p></div>
+   <div class="pl-head" aria-hidden="true"><span>Tool</span><span class="r">List</span><span class="r">Founding</span></div>
+   <div class="pl-list">
+    <details class="pl-row"><summary><span class="no">01</span><span class="nm">Quote builder</span><span class="r"><span class="vh">List price </span><s>$1,260</s></span><span class="r"><span class="vh">, founding price </span><b>$880</b></span><span class="pl-x" aria-hidden="true"></span></summary>
+     <div class="pl-more"><p>Customers price the job themselves in under a minute. You get a qualified lead with every detail already filled in.</p><ul><li>Your pricing logic</li><li>Leads to email or CRM</li><li>Embeds on any site</li></ul><a class="pl-try" href="#collection" data-open="quote">See it working<span class="vh">: Quote builder</span> <span aria-hidden="true">&rarr;</span></a></div></details>
+    <details class="pl-row"><summary><span class="no">02</span><span class="nm">Savings calculator</span><span class="r"><span class="vh">List price </span><s>$840</s></span><span class="r"><span class="vh">, founding price </span><b>$590</b></span><span class="pl-x" aria-hidden="true"></span></summary>
+     <div class="pl-more"><p>Show customers what they save before they ask. Turns &quot;too expensive&quot; into &quot;pays for itself&quot;.</p><ul><li>Payback and ROI</li><li>Financing options</li><li>Shareable results</li></ul><a class="pl-try" href="#collection" data-open="savings">See it working<span class="vh">: Savings calculator</span> <span aria-hidden="true">&rarr;</span></a></div></details>
+    <details class="pl-row"><summary><span class="no">03</span><span class="nm">Website reskin</span><span class="r"><span class="vh">List price </span><s>$1,750</s></span><span class="r"><span class="vh">, founding price </span><b>$1,230</b></span><span class="pl-x" aria-hidden="true"></span></summary>
+     <div class="pl-more"><p>Your content and pages, rebuilt with a modern look, faster load times and clear calls to book.</p><ul><li>Up to 6 pages</li><li>Mobile first</li><li>Keeps your Google rankings</li></ul><a class="pl-try" href="#collection" data-open="reskin">See it working<span class="vh">: Website reskin</span> <span aria-hidden="true">&rarr;</span></a></div></details>
+    <details class="pl-row"><summary><span class="no">04</span><span class="nm">Booking widget</span><span class="r"><span class="vh">List price </span><s>$630</s></span><span class="r"><span class="vh">, founding price </span><b>$440</b></span><span class="pl-x" aria-hidden="true"></span></summary>
+     <div class="pl-more"><p>People grab a time slot without a phone call. Syncs with the calendar you already use.</p><ul><li>Google or Outlook sync</li><li>Text reminders</li><li>Deposits and no-show rules</li></ul><a class="pl-try" href="#collection" data-open="booking">See it working<span class="vh">: Booking widget</span> <span aria-hidden="true">&rarr;</span></a></div></details>
+    <details class="pl-row"><summary><span class="no">05</span><span class="nm">Product configurator</span><span class="r"><span class="vh">List price </span><s>$1,540</s></span><span class="r"><span class="vh">, founding price </span><b>$1,080</b></span><span class="pl-x" aria-hidden="true"></span></summary>
+     <div class="pl-more"><p>Customers pick colors, finishes and personalization and turn the product in 3D as the price updates.</p><ul><li>Live 3D preview</li><li>Bulk pricing</li><li>Shopify or Stripe checkout</li></ul><a class="pl-try" href="#collection" data-open="config">See it working<span class="vh">: Product configurator</span> <span aria-hidden="true">&rarr;</span></a></div></details>
+    <details class="pl-row"><summary><span class="no">06</span><span class="nm">SEO foundations</span><span class="r"><span class="vh">List price </span><s>$700</s></span><span class="r"><span class="vh">, founding price </span><b>$490</b></span><span class="pl-x" aria-hidden="true"></span></summary>
+     <div class="pl-more"><p>Titles, descriptions, structure, speed and schema done properly on every key page, aimed at what your customers actually search.</p><ul><li>Keyword map</li><li>Technical fixes</li><li>Search Console setup</li></ul><a class="pl-try" href="#collection" data-open="seo">See it working<span class="vh">: SEO foundations</span> <span aria-hidden="true">&rarr;</span></a></div></details>
+    <details class="pl-row"><summary><span class="no">07</span><span class="nm">Landing page</span><span class="r"><span class="vh">List price </span><s>$1,050</s></span><span class="r"><span class="vh">, founding price </span><b>$740</b></span><span class="pl-x" aria-hidden="true"></span></summary>
+     <div class="pl-more"><p>A page for a launch, an ad campaign or your best seller, or a rework of the one you have so it says the right thing first.</p><ul><li>Copy written with you</li><li>Two versions to A/B test</li><li>Analytics and pixels</li></ul><a class="pl-try" href="#collection" data-open="landing">See it working<span class="vh">: Landing page</span> <span aria-hidden="true">&rarr;</span></a></div></details>
+    <details class="pl-row"><summary><span class="no">08</span><span class="nm">Lead dashboard</span><span class="r"><span class="vh">List price </span><s>$1,400</s></span><span class="r"><span class="vh">, founding price </span><b>$980</b></span><span class="pl-x" aria-hidden="true"></span></summary>
+     <div class="pl-more"><p>One page that shows where customers come from and which ones turn into money, pulled from the tools you already use.</p><ul><li>Forms, Sheets, Stripe, CRM</li><li>Updates itself</li><li>Weekly email summary</li></ul><a class="pl-try" href="#collection" data-open="dash">See it working<span class="vh">: Lead dashboard</span> <span aria-hidden="true">&rarr;</span></a></div></details>
+    <details class="pl-row"><summary><span class="no">09</span><span class="nm">Admin automation</span><span class="r"><span class="vh">List price </span><s>$840</s></span><span class="r"><span class="vh">, founding price </span><b>$590</b></span><span class="pl-x" aria-hidden="true"></span></summary>
+     <div class="pl-more"><p>Follow-ups, write-ups, reminders and data entry that run on their own. You approve, it sends.</p><ul><li>Zapier, Make or scripts</li><li>Documented</li><li>Alerts when anything fails</li></ul><a class="pl-try" href="#collection" data-open="auto">See it working<span class="vh">: Admin automation</span> <span aria-hidden="true">&rarr;</span></a></div></details>
+    <details class="pl-row"><summary><span class="no">10</span><span class="nm">Lead qualifier</span><span class="r"><span class="vh">List price </span><s>$700</s></span><span class="r"><span class="vh">, founding price </span><b>$490</b></span><span class="pl-x" aria-hidden="true"></span></summary>
+     <div class="pl-more"><p>A short, friendly set of questions that sorts serious buyers from browsers and sends each to the right place.</p><ul><li>Scoring you control</li><li>Text alerts for hot leads</li><li>Helpful auto-replies</li></ul><a class="pl-try" href="#collection" data-open="intake">See it working<span class="vh">: Lead qualifier</span> <span aria-hidden="true">&rarr;</span></a></div></details>
+   </div>
   </div>
 
   <!-- the estimator -->
   <div class="est" id="estimate" aria-labelledby="est-h">
    <div class="est-head"><h3 id="est-h">Work out your number.</h3><p>Pick what you need and you'll see the number I'd quote, worked out live, before we've even spoken.</p></div>
+   <noscript><p class="nojs">The estimator needs JavaScript. Every price is listed above, and the form below works without it.</p></noscript>
    <div class="est-grid">
     <div class="est-in">
      <div class="est-step"><h4><i>1</i>Where are you starting?</h4><div class="est-base" id="e-base" role="group" aria-label="Starting point">
@@ -226,7 +254,7 @@
       <button type="button" aria-pressed="false" data-v="reskin"><b>A redesign of my site</b><span>Up to 6 pages, from $1,750</span></button>
       <button type="button" aria-pressed="false" data-v="landing"><b>One landing page</b><span>From $1,050</span></button>
       <button type="button" aria-pressed="false" data-v="none"><b>Just tools for my site</b><span>Added to the site you have</span></button></div></div>
-     <div class="est-step" id="e-pw"><h4><i>2</i>How many pages?</h4><label for="e-pages" class="est-pl"><span>Pages</span> <output id="e-pages-o">5</output></label><input type="range" id="e-pages" min="1" max="20" value="5"><p class="note" id="e-pn"></p></div>
+     <div class="est-step" id="e-pw"><h4><i>2</i>How many pages?</h4><label for="e-pages" class="est-pl"><span>Pages</span> <output id="e-pages-o">5</output></label><input type="range" id="e-pages" min="5" max="20" value="5" aria-describedby="e-pn"><p class="note" id="e-pn">5 pages included, then $245 for each extra page.</p></div>
      <div class="est-step"><h4><i>3</i>Tools to add</h4><div class="est-tools" id="e-tools" role="group" aria-label="Tools to add"></div><p class="note">Two or more tools with a site saves 10% on the tools.</p></div>
      <div class="est-step"><h4><i>4</i>Anything else?</h4><div class="est-x">
       <label><input type="checkbox" id="e-copy"> <span>I'd like help writing the words</span></label>
@@ -240,7 +268,7 @@
       <table><tbody id="e-lines"></tbody></table>
       <div class="rc-tot"><span>Total</span><b id="e-total" aria-live="polite">$2,450</b></div>
       <p class="rc-rng" id="e-range"></p>
-      <p class="rc-dep" id="e-dep"></p>
+      <p class="rc-dep" id="e-dep">$1,300 to get started, $1,300 at launch.</p>
       <button type="button" class="btn" id="e-send">Send me this as a quote</button>
       <p class="rc-note">I'll confirm a fixed price after a quick call. It won't creep up later.</p>
      </div>
@@ -327,7 +355,7 @@
    <input type="hidden" name="subject" value="New project inquiry from CrosbyConfigurations">
    <p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
    <input type="hidden" name="interests" id="h-int"><input type="hidden" name="budget" id="h-bud"><input type="hidden" name="look_and_feel" id="h-look">
-   <fieldset class="field"><legend class="lab">I'm interested in</legend><div class="chips" id="f-tools"></div></fieldset>
+   <fieldset class="field" id="f-int"><legend class="lab">I'm interested in</legend><p class="sub-lab" id="f-int-s">A site</p><div class="chips" id="f-sites" role="group" aria-labelledby="f-int-s"></div><p class="sub-lab" id="f-int-t">Tools</p><div class="chips" id="f-tools" role="group" aria-labelledby="f-int-t"></div></fieldset>
    <fieldset class="field"><legend class="lab">Budget</legend><div class="chips" id="f-bud"><button type="button" aria-pressed="false">Under $2k</button><button type="button" aria-pressed="false">$2k to $5k</button><button type="button" aria-pressed="false">$5k+</button><button type="button" aria-pressed="false">Not sure yet</button></div></fieldset>
    <details class="look" id="f-look"><summary>Look and feel <span>Optional, but it helps</span></summary>
     <fieldset class="field"><legend class="lab">Color palette</legend><div class="pals" id="f-pal"></div>
@@ -358,9 +386,6 @@
 </section>
 </main>
 
-<!-- phones: the running total while the receipt is off screen -->
-<div class="est-mini" id="est-mini" aria-hidden="true"><span>Your estimate <b id="e-mini">$2,600</b></span><a class="btn" href="#e-card" tabindex="-1">See breakdown</a></div>
-
 <footer class="site-foot">
  <div class="wrap">
   <div class="foot-top">
@@ -374,12 +399,7 @@
 </footer>
 
 <!-- ---------- chat helper ---------- -->
-<div class="cc-chat is-away" id="cc-chat">
- <button class="cc-launch" id="cc-launch" type="button" aria-expanded="false" aria-controls="cc-panel">
-  <span class="cc-av"><img src="/bailey.webp" alt="" width="44" height="44" loading="lazy"></span>
-  <span class="cc-lt"><b>What can I help you with?</b><small>Bailey · replies within one working day</small></span>
-  <span class="cc-hp">Open chat</span>
- </button>
+<div class="cc-chat" id="cc-chat">
  <section class="cc-panel" id="cc-panel" role="dialog" aria-labelledby="cc-title" hidden>
   <header class="cc-head">
    <img src="/bailey.webp" alt="" width="42" height="42" loading="lazy">

@@ -20,7 +20,11 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar-h) + 12px)}
 body{margin:0;color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;
  background:var(--desk) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.37 0 0 0 0 0.33 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--act);outline-offset:3px}
+/* `hidden` always wins, even over classes that set display */
+[hidden]{display:none!important}
+/* focus: an ink ring with an orange band inside it, so one of the two contrasts with any background (desk, paper, dark) */
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+html :focus-visible{box-shadow:0 0 0 2px var(--act)!important}
 .wrap{max-width:1320px;margin:0 auto;padding:0 max(3vw,14px)}
 .label{font:600 10.5px/1 var(--key-f);font-stretch:85%;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
 .vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
@@ -64,14 +68,28 @@ a{color:inherit}
 .nav .ln::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .2s var(--ease)}
 .nav .ln:hover::after,.nav .ln:focus-visible::after,.nav .ln[aria-current]::after{transform:scaleX(1)}
 .nav .btn{min-height:38px;padding:0 14px;font-size:11.5px;letter-spacing:.1em}
-.menu-b{display:none;min-height:38px;padding:0 12px;border:1.5px solid var(--ink);border-radius:3px;background:transparent;color:var(--ink);font:400 10.5px/1 var(--key-f);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
-.menu-b[aria-expanded=true]{background:var(--ink);color:var(--paper)}
+.menu-d{display:none}
+.menu-b{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border:1.5px solid var(--ink);border-radius:3px;background:transparent;color:var(--ink);font:400 10.5px/1 var(--key-f);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;list-style:none;user-select:none}
+.menu-b::-webkit-details-marker{display:none}
+.menu-d[open] .menu-b{background:var(--ink);color:var(--paper)}
 .topbar .menu{position:absolute;top:calc(100% - 4px);right:max(3vw,12px);width:min(320px,calc(100vw - 24px));display:grid;padding:6px;background:var(--paper);border-radius:3px;box-shadow:0 0 0 1px rgba(18,22,43,.12),0 18px 40px -12px rgba(18,22,43,.45)}
-.topbar .menu[hidden]{display:none}
+/* the chat lives in the bar, so it never floats over the page */
+.chat-b{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:3px 12px 3px 3px;border:1.5px solid var(--ink);border-radius:3px;background:var(--paper);color:var(--ink);font:400 11px/1 var(--key-f);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.chat-b:hover{background:#fff}
+.chat-b[aria-expanded=true]{background:var(--ink);color:var(--paper)}
+.chat-b .cc-av{position:relative;display:block;flex:none}
+.chat-b img{display:block;width:30px;height:30px;border-radius:2px;object-fit:cover}
+.chat-b .cc-av::after{content:"";position:absolute;right:-3px;bottom:-3px;width:10px;height:10px;border-radius:50%;background:#1d9a5b;border:2px solid var(--paper)}
+/* phones: while the estimator is on screen the bar carries the running total in place of the wordmark */
+.tb-est{display:flex;flex-direction:column;gap:3px;margin-right:auto;padding:4px 0;text-decoration:none;color:var(--ink)}
+.tb-est small{font:700 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#454a5c}
+.tb-est b{font:700 21px/1 var(--mono)}
+.topbar.est-on .brand{display:none}
 .topbar .menu a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:3px;font:400 12px/1 var(--key-f);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
 .topbar .menu a:hover,.topbar .menu a:focus-visible{background:#ece9e0}
 .topbar .menu a:last-child{margin-top:4px;background:var(--act);justify-content:center}
-@media(max-width:760px){.nav .ln{display:none}.menu-b{display:inline-flex;align-items:center}}
+@media(max-width:1100px){.chat-b{padding-right:3px}.chat-b .chat-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}}
+@media(max-width:760px){.nav .ln{display:none}.menu-d{display:block}}
 @media(max-width:700px){
  :root{--bar-h:58px}
  .topbar{padding:10px 12px;gap:10px}
@@ -81,8 +99,10 @@ a{color:inherit}
  .nav{gap:8px}
  .nav .btn{min-height:38px;padding:0 11px;font-size:10.5px;letter-spacing:.06em}
 }
-/* phones: the wordmark stacks on two lines so the menu and Start keep their room */
-@media(max-width:480px){.topbar .wm{display:grid;gap:3px;font-size:11px;line-height:1}}
+/* narrower screens: the wordmark stacks on two lines so the nav, chat, menu and Start keep their room */
+@media(max-width:1000px){.topbar .wm{display:grid;gap:3px;font-size:12px;line-height:1}}
+@media(max-width:480px){.topbar .wm{font-size:11px}}
+@media(max-width:374px){.topbar .wm{display:none}}
 
 /* ---------- footer (every page) ---------- */
 .site-foot{background:var(--scr);color:#f5f6f8;padding:clamp(40px,5vw,64px) 0 32px;border-top:1px solid rgba(245,246,248,.1)}
@@ -123,7 +143,7 @@ a{color:inherit}
 .pg .facts div:first-child{padding-top:0}
 .pg .facts div:last-child{border-bottom:0;padding-bottom:0}
 .pg .facts dt{padding-top:3px;font:700 11px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
-.pg .facts dd{margin:0;font-size:16px;line-height:1.5}
+.pg .facts dd{margin:0;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
 .pg .facts a,.pg .prose a,.pg .card a{color:var(--cobalt);font-weight:700;text-underline-offset:3px}
 .pg .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
 .pg .card{display:flex;flex-direction:column;background:var(--paper);border-radius:3px;box-shadow:var(--lift);padding:clamp(20px,2.4vw,28px)}

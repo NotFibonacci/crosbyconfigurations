@@ -1,8 +1,8 @@
-// Secondary pages: the phone menu in the top bar.
-const bar = document.getElementById('topbar'), b = bar && bar.querySelector('.menu-b'), m = document.getElementById('menu');
-if (b && m) {
-  const set = on => { m.hidden = !on; b.setAttribute('aria-expanded', on); b.textContent = on ? 'Close' : 'Menu'; };
-  b.addEventListener('click', () => { const on = m.hidden; set(on); if (on) m.querySelector('a').focus(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) { set(false); b.focus(); } });
-  document.addEventListener('click', e => { if (!m.hidden && !bar.contains(e.target)) set(false); });
+// Secondary pages: the phone menu is a <details> (it works without JavaScript); this adds the niceties.
+const d = document.querySelector('#topbar .menu-d');
+if (d) {
+  const b = d.querySelector('.menu-b');
+  d.addEventListener('toggle', () => { b.textContent = d.open ? 'Close' : 'Menu'; if (d.open) d.querySelector('.menu a').focus(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && d.open) { d.open = false; b.focus(); } });
+  document.addEventListener('click', e => { if (d.open && !d.contains(e.target)) d.open = false; });
 }

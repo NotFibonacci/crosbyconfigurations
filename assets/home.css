@@ -195,3 +195,7 @@
 .stage-wait.over i{width:60px}
 .stage-wait button{min-height:44px;padding:0 16px;border:0;border-radius:3px;background:var(--act);color:var(--ink);font:400 11.5px/1 var(--key-f);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 @media(max-width:600px){.stage-wait{min-height:620px}.stage-wait.over{min-height:0}}
+
+/* the tool tabs' small print at full strength (AA on blue and on the lit orange key) */
+#index .no{opacity:.9}
+#index .pr{opacity:1}
