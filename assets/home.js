@@ -35,7 +35,11 @@ const SITES = [['new', 'New website'], ['reskin', 'Redesign'], ['landing', 'Land
 const FTOOLS = TOOLS.filter(t => t.id !== 'reskin' && t.id !== 'landing');  // the reskin and landing page tools are the Redesign and Landing page above
 $('#f-sites').innerHTML = SITES.map(([id, n]) => `<button type="button" aria-pressed="false" data-t="${id}">${n}</button>`).join('');
 $('#f-tools').innerHTML = FTOOLS.map(t => `<button type="button" aria-pressed="false" data-t="${t.id}">${t.name}</button>`).join('');
-const want = ids => ids.forEach(id => { const b = id && $(`#f-int button[data-t="${id}"]`); if (b) b.setAttribute('aria-pressed', 'true'); });
+// replace: the estimator and spec hand over a whole project, so their picks replace earlier ones; trying a demo only adds its tool
+const want = (ids, replace = false) => {
+  if (replace) $$('#f-int button[data-t]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+  ids.forEach(id => { const b = id && $(`#f-int button[data-t="${id}"]`); if (b) b.setAttribute('aria-pressed', 'true'); });
+};
 
 /* ---------- collection (loaded on its own, so a failure here stays here) ---------- */
 let coll = null;
@@ -133,7 +137,7 @@ $('#f-int').addEventListener('click', () => { if ($('#f-int button[aria-pressed=
 ['#f-n', '#f-e'].forEach(s => $(s).addEventListener('input', () => flag($(s), false)));
 $('#e-send').addEventListener('click', () => {
   const st = estState;
-  want([st.base !== 'none' ? st.base : '', ...st.tools, st.care ? 'care' : '']);
+  want([st.base !== 'none' ? st.base : '', ...st.tools, st.care ? 'care' : ''], true);
   const bi = st.Q.total < 2000 ? 0 : st.Q.total <= 5000 ? 1 : 2; $$('#f-bud button').forEach((b, i) => b.setAttribute('aria-pressed', i === bi));
   const prev = $('#f-m').value.replace(/^From the estimator:[^\n]*\n*/, '');
   $('#f-m').value = `From the estimator: ${st.Q.lines.map(l => l.label).concat(st.tbd).join(', ')}${st.care ? ', plus a care plan' : ''}. Estimate ${fmt(st.Q.total)}.` + (prev ? '\n\n' + prev : '');
@@ -217,7 +221,7 @@ function paint() {
   $('#sp-total-n').textContent = Q.total ? `${Q.founding ? `Founding-client price, ${pct}% off the ${fmt(Q.list)} list. ` : ''}An estimate, not a quote. Fixed price after a free 30-minute call.` : (unsure ? 'We\'ll shape it together on a free 30-minute call.' : 'Pick a few parts to see a price.');
   $('#sp-mini-t').textContent = Q.total ? 'From ' + fmt(Q.total) : '–'; $('#sp-mini-l').textContent = parts.length ? parts.length + ' part' + (parts.length > 1 ? 's' : '') + ' so far' : 'Your spec sheet';
   // whatever they pick here is also picked in the contact form
-  const S = specSetup(); want([S.base !== 'none' ? S.base : '', ...S.tools]);
+  const S = specSetup(); want([S.base !== 'none' ? S.base : '', ...S.tools], true);
 }
 $$('.sp-opts').forEach(g => g.addEventListener('click', e => {
   const b = e.target.closest('.sp-opt'); if (!b) return; const k = g.dataset.k;
