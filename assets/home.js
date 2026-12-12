@@ -72,7 +72,7 @@ function est() {
   // rounded like the founding prices in the collection, so the total lands on a round $10
   if (useF) L.push([`Founding-client discount, ${Math.round(FOUNDING.off * 100)}%`, found(list) - list]);
   const t = L.reduce((a, l) => a + l[1], 0), care = $('#e-care').checked;
-  $('#e-total').textContent = fmt(t);
+  $('#e-total').textContent = fmt(t); $('#e-mini').textContent = fmt(t);
   $('#e-range').textContent = t ? `Likely between ${fmt(r50(t * .92))} and ${fmt(r50(t * 1.08))}${tbd.length ? ', plus anything priced on our call' : ''}.` : 'Pick something to get a number.';
   $('#e-lines').innerHTML = L.map(l => `<tr class="${/Founding/.test(l[0]) ? 'found' : ''}"><td>${l[0]}</td><td class="r">${l[1] < 0 ? '−' + fmt(-l[1]) : fmt(l[1])}</td></tr>`).join('') +
     tbd.map(x => `<tr class="tbd"><td>${x}</td><td class="r">on our call</td></tr>`).join('') + (care ? `<tr><td>Care plan</td><td class="r">${fmt(SITE.care)}/mo</td></tr>` : '');
@@ -81,6 +81,16 @@ function est() {
 }
 segm('#e-base', est); toggles($('#e-tools')); $('#e-tools').addEventListener('click', est);
 ['#e-pages', '#e-copy', '#e-brand', '#e-care', '#e-found'].forEach(s => $(s).addEventListener('input', est)); est();
+// phones: the running total while the receipt is off screen
+const mini = $('#est-mini'), estSec = $('#estimate'), card = $('#e-card'), small = matchMedia('(max-width:1000px)');
+let miniOn = false;
+function miniBar() {
+  const vh = innerHeight, r = estSec.getBoundingClientRect(), c = card.getBoundingClientRect();
+  const on = small.matches && r.top < vh * .25 && r.bottom > vh * .75 && !(c.top < vh && c.bottom > vh * .3);
+  if (on === miniOn) return; miniOn = on;
+  mini.classList.toggle('show', on); mini.setAttribute('aria-hidden', !on); mini.querySelector('a').tabIndex = on ? 0 : -1; away();
+}
+addEventListener('scroll', miniBar, { passive: true }); addEventListener('resize', miniBar);
 // the package cards preset the estimator
 $$('[data-base]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); $(`#e-base button[data-v="${a.dataset.base}"]`).click(); go('#estimate', $(`#e-base button[data-v="${a.dataset.base}"]`)); }));
 $$('[data-care]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); $('#e-care').checked = true; est(); go('#estimate', $('#e-care')); }));
@@ -190,7 +200,7 @@ cform.addEventListener('submit', e => {
 // the launcher stays out of the way: not over the hero, the demos or the contact form, and never during full screen or the pop-up
 const inView = { top: true, room: false, start: false };
 let specOpen = false;
-function away() { chat.classList.toggle('is-away', panel.hidden && (inView.top || inView.room || inView.start || specOpen || !!document.querySelector('.stage.is-fs'))); }
+function away() { chat.classList.toggle('is-away', panel.hidden && (inView.top || inView.room || inView.start || specOpen || miniOn || !!document.querySelector('.stage.is-fs'))); }
 const watch = (el, k, opt) => new IntersectionObserver(es => { inView[k] = es[0].isIntersecting; away(); }, opt).observe(el);
 watch($('#top'), 'top', { rootMargin: '0px 0px -40% 0px' });
 watch($('#room'), 'room', { threshold: .2 });

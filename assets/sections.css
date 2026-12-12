@@ -411,7 +411,7 @@
 .sp-f input:focus,.sp-f textarea:focus{outline:2px solid var(--act);outline-offset:1px;border-color:var(--ink)}
 .sp-err{min-height:1.4em;margin:10px 0 0;color:#b02a00;font-weight:700;font-size:14px}
 .sp-err a{color:inherit}
-.sp-foot{position:sticky;bottom:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding:14px 0;background:var(--paper);box-shadow:0 -12px 14px -12px rgba(18,22,43,.3)}
+.sp-foot{position:sticky;bottom:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding:14px 0;background:var(--paper);box-shadow:0 -1px 0 rgba(18,22,43,.12)}
 .sp-foot[hidden]{display:none}
 .sp-ruler{display:flex;gap:5px;align-items:center}
 .sp-ruler i{width:26px;height:6px;border-radius:1px;background:#d9d6cc;transition:background .25s}
@@ -445,9 +445,18 @@
  .sp{grid-template-columns:minmax(0,1fr);max-height:100svh;height:100svh;width:100%;box-shadow:none;border-radius:0}
  .sp-main{max-height:none;padding:22px 18px 0}
  .sp-sheet{display:none}
- .sp-mini{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 16px;padding:10px 12px;border-radius:3px;background:var(--scr);color:#c6cbe0;font:400 13px/1.2 var(--mono)}
+ .sp-mini{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 52px 16px 0;padding:10px 12px;border-radius:3px;background:var(--scr);color:#c6cbe0;font:400 13px/1.2 var(--mono)}
  .sp-mini b{color:var(--act);font-size:15px}
  .sp-opts{grid-template-columns:minmax(0,1fr)}
  .sp-f{grid-template-columns:minmax(0,1fr)}
  .sp-x{top:10px;right:10px}
+}
+
+/* phones and tablets: the running estimate rides along while the receipt is off screen */
+.est-mini{display:none}
+@media(max-width:1000px){
+ .est-mini{position:fixed;left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:70;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 14px;border-radius:3px;background:var(--scr);color:#c6cbe0;font:400 13px/1.2 var(--mono);box-shadow:0 14px 30px -10px rgba(0,0,0,.5);transform:translateY(140%);opacity:0;pointer-events:none;transition:transform .3s var(--ease),opacity .3s}
+ .est-mini b{display:block;margin-top:2px;font:700 20px/1 var(--mono);color:#fff}
+ .est-mini .btn{min-height:44px;padding:0 14px;font-size:11px}
+ .est-mini.show{transform:none;opacity:1;pointer-events:auto}
 }

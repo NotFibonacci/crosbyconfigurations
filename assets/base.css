@@ -81,10 +81,11 @@ a{color:inherit}
  .nav{gap:8px}
  .nav .btn{min-height:38px;padding:0 11px;font-size:10.5px;letter-spacing:.06em}
 }
-@media(max-width:370px){.wm span{display:none}}
+/* phones: the wordmark stacks on two lines so the menu and Start keep their room */
+@media(max-width:480px){.topbar .wm{display:grid;gap:3px;font-size:11px;line-height:1}}
 
 /* ---------- footer (every page) ---------- */
-.site-foot{background:var(--scr);color:#f5f6f8;padding:clamp(40px,5vw,64px) 0 32px}
+.site-foot{background:var(--scr);color:#f5f6f8;padding:clamp(40px,5vw,64px) 0 32px;border-top:1px solid rgba(245,246,248,.1)}
 .site-foot .foot-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding-bottom:22px}
 .site-foot .brand{margin:0}
 .site-foot .wm{color:#f5f6f8}
