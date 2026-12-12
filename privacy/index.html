@@ -5,30 +5,30 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Privacy policy | CrosbyConfigurations</title>
 <meta name="description" content="How CrosbyConfigurations handles the information you send through its forms and chat.">
-<meta name="theme-color" content="#2140e8">
+<meta name="theme-color" content="#cfcfcb">
 <link rel="canonical" href="https://crosbyconfig.netlify.app/privacy/">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Geist:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/pages.css">
+<link rel="preload" href="/fonts/krona-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/base.css">
 </head>
-<body>
-<header class="top">
- <div class="wrap">
-  <nav aria-label="Main">
-   <a class="mark" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13z" fill="none" stroke="#fff" stroke-width="2"/><path d="M16 2v13L3 9.5M16 15l13-5.5M16 15v15" fill="none" stroke="#fff" stroke-width="2"/><circle cx="16" cy="15" r="3" fill="#ff5b1f"/></svg><span>Crosby<b>Configurations</b></span></a>
-   <a class="back" href="/">← Back to the site</a>
-  </nav>
-  <div class="hero" style="padding-bottom:clamp(36px,5vw,64px)">
-   <h1>Privacy policy</h1>
-   <p class="lede" style="margin:0">Plain English: what you send me, where it goes, and how to have it deleted. Last updated December 9, 2026.</p>
-  </div>
- </div>
+<body class="pg">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar docked" id="topbar">
+ <a class="brand" href="/" aria-label="CrosbyConfigurations home"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><g fill="none" stroke="#12162b" stroke-width="5.2" stroke-linecap="round"><path d="M51.32 14.60A26 26 0 1 0 51.32 49.40"/><path d="M42.78 22.30A14.5 14.5 0 1 0 42.78 41.70"/></g><path d="M32 32H55" stroke="#ff5b1f" stroke-width="5.2" stroke-linecap="round"/><circle cx="32" cy="32" r="4.6" fill="#ff5b1f"/></svg><span class="wm"><b>Crosby</b> <span>Configurations</span></span></a>
+ <nav class="nav" aria-label="Main"><a class="ln" href="/#collection">Tools</a><a class="ln" href="/#work">Work</a><a class="ln" href="/#pricing">Pricing</a><a class="ln" href="/#about">About</a><button class="menu-b" type="button" aria-expanded="false" aria-controls="menu">Menu</button><a class="btn" href="/#start">Start</a></nav>
+ <div class="menu" id="menu" hidden><a href="/#collection">Tools</a><a href="/#work">Work</a><a href="/#pricing">Pricing</a><a href="/#about">About</a><a href="/#faq">Questions</a><a href="/#start">Start a project</a></div>
 </header>
-<main class="band"><div class="wrap prose">
+
+<main id="main">
+<section class="pg-head"><div class="wrap">
+ <span class="tape sm">Privacy</span>
+ <h1>Privacy policy</h1>
+ <p class="lede">Plain English: what you send me, where it goes, and how to have it deleted. Last updated December 11, 2026.</p>
+</div></section>
+<section class="pg-sec"><div class="wrap"><div class="paper prose">
  <p>This site is run by Bailey Crosby, trading as CrosbyConfigurations. "I" and "me" below means Bailey.</p>
 
  <h2>What I collect</h2>
@@ -48,7 +48,7 @@
 
  <h2>Where it's stored</h2>
  <p>Form and chat submissions are handled by <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener">Netlify</a>, the company that hosts this site, and stored in my Netlify account. They may also be forwarded to my email inbox. Netlify, like any web host, also keeps standard server logs, such as IP addresses and the pages requested, to run and protect the site.</p>
- <p>Fonts load from Google Fonts and the 3D library loads from Cloudflare's cdnjs, so those services see your IP address when your browser downloads them. This site has no analytics, advertising or tracking scripts.</p>
+ <p>The site's own fonts and its 3D library are served from this site. The fonts for each sample business in the demos, and the font previews in the project form, load from Google Fonts when you reach them, so Google sees your IP address when your browser downloads them. This site has no analytics, advertising or tracking scripts.</p>
 
  <h2>Cookies and local storage</h2>
  <p>No cookies are set for tracking. Your browser's local storage keeps a few small notes on your own device, like whether you've already seen or sent the spec sheet pop-up, so it doesn't keep appearing. You can clear them at any time in your browser settings.</p>
@@ -64,7 +64,19 @@
 
  <h2>Changes</h2>
  <p>If this policy changes, I'll update it here and change the date at the top.</p>
-</div></main>
-<footer><div class="wrap"><span>© 2026 CrosbyConfigurations</span><span><a href="/">Home</a><a href="/hire/">For employers</a></span></div></footer>
+</div></div></section>
+</main>
+
+<footer class="site-foot">
+ <div class="wrap">
+  <div class="foot-top">
+   <a class="brand" href="/"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><g fill="none" stroke="#f5f6f8" stroke-width="5.2" stroke-linecap="round"><path d="M51.32 14.60A26 26 0 1 0 51.32 49.40"/><path d="M42.78 22.30A14.5 14.5 0 1 0 42.78 41.70"/></g><path d="M32 32H55" stroke="#ff5b1f" stroke-width="5.2" stroke-linecap="round"/><circle cx="32" cy="32" r="4.6" fill="#ff5b1f"/></svg><span class="wm"><b>Crosby</b> <span>Configurations</span></span></a>
+   <p>Websites and tools, configured to sell.</p>
+  </div>
+  <nav class="foot-links" aria-label="More"><a href="/">Home</a><a href="mailto:baileycrosby99@gmail.com">Email</a><a href="tel:+14104467884">410-446-7884</a><a href="/hire/">For employers</a><a href="https://www.linkedin.com/in/bailey-crosby-079767193/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/NotFibonacci" target="_blank" rel="noopener">GitHub</a><a href="/privacy/">Privacy</a></nav>
+  <p class="fine">&copy; 2026 CrosbyConfigurations &middot; Bailey Crosby &middot; Remote, working with businesses across the US.</p>
+ </div>
+</footer>
+<script type="module" src="/assets/page.js"></script>
 </body>
 </html>
