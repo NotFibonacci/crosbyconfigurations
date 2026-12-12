@@ -32,6 +32,9 @@
 <link rel="modulepreload" href="/assets/collection.js">
 <link rel="stylesheet" href="/assets/base.css">
 <link rel="stylesheet" href="/assets/home.css">
+<!-- below-the-fold styles: fetched now, applied without holding up the first paint -->
+<link rel="stylesheet" href="/assets/sections.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/assets/sections.css"></noscript>
 </head>
 <body class="home">
 <a class="skip" href="#collection">Skip to the tools</a>
