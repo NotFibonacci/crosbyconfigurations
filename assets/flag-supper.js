@@ -275,9 +275,9 @@ function build(THREE, host, reduce) {
   const spot = new THREE.SpotLight(0xffc68a, 24, 7, .6, .85, 2); spot.position.set(.25, 3.1, .35); spot.target.position.set(0, .7, 0);
   spot.castShadow = true; spot.shadow.mapSize.set(1024, 1024); spot.shadow.radius = 10; spot.shadow.blurSamples = 16; spot.shadow.bias = -.0004; spot.shadow.normalBias = .02; scene.add(spot, spot.target);
   S.track({ dispose: () => spot.shadow.dispose() });
-  let span = 1.2;
+  let span = 1.2, spanZ = 1.2;
   const fit = (dur) => { const [W, H] = S.size2, a = W / H, vf = cam.fov * Math.PI / 180, hf = 2 * Math.atan(Math.tan(vf / 2) * a);
-    const d = Math.max(span * 1.1 / Math.tan(hf / 2), span * .82 / Math.tan(vf / 2)) * (a < 1.4 ? 1.08 : 1); S.setView({ d, t: [0, .58, 0], dur: 1.2 }, !dur); };
+    const d = Math.max(span * 1.1 / Math.tan(hf / 2), spanZ * .82 / Math.tan(vf / 2)) * (a < 1.4 ? 1.08 : 1); S.setView({ d, t: [0, .58, 0], dur: 1.2 }, !dur); };
 
   /* the room: a dark floor and a far wall with gilded fan panels, barely lit */
   const deco = S.tex(1024, 512, (g, w, h) => { g.fillStyle = '#141110'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(212,175,106,.22)'; g.lineWidth = 2;
@@ -344,12 +344,12 @@ function build(THREE, host, reduce) {
       g.add(mesh(new THREE.CylinderGeometry(r, r, .04, 64), M.wood, 0, TOP - .02, 0)); const rim = mesh(new THREE.TorusGeometry(r, .008, 8, 64), M.brass, 0, TOP - .02, 0); rim.rotation.x = Math.PI / 2; g.add(rim);
       g.add(mesh(new THREE.CylinderGeometry(.06, .08, TOP - .04, 16), M.wood, 0, (TOP - .04) / 2, 0)); g.add(mesh(new THREE.CylinderGeometry(.3, .32, .03, 32), M.brass, 0, .015, 0));
       for (let i = 0; i < n; i++) { const th = i / n * Math.PI * 2 + (n === 2 ? Math.PI / 2 : Math.PI / n); places.push([Math.sin(th) * (r - .17), Math.cos(th) * (r - .17), th, Math.sin(th) * (r + .26), Math.cos(th) * (r + .26)]); }
-      span = r + .6; }
+      span = spanZ = r + .6; }
     else { const per = n / 2, L = per * .62 + .3, D = 1.0;
       g.add(mesh(new THREE.BoxGeometry(L, .04, D), M.wood, 0, TOP - .02, 0)); g.add(mesh(new THREE.BoxGeometry(L + .016, .012, D + .016), M.brass, 0, TOP - .034, 0));
       for (const [x, z] of [[-L / 2 + .08, -D / 2 + .08], [L / 2 - .08, -D / 2 + .08], [-L / 2 + .08, D / 2 - .08], [L / 2 - .08, D / 2 - .08]]) g.add(mesh(new THREE.BoxGeometry(.06, TOP - .04, .06), M.wood, x, (TOP - .04) / 2, z));
       for (const s of [1, -1]) for (let i = 0; i < per; i++) { const x = (i - (per - 1) / 2) * .62; places.push([x, s * .3, s > 0 ? 0 : Math.PI, x, s * .78]); }
-      span = L / 2 + .55; }
+      span = L / 2 + .55; spanZ = 1.5; }
     places.forEach(([x, z, th, cx, cz], i) => { const s = setting(wine, i); s.position.set(x, TOP, z); s.rotation.y = th; g.add(s);
       const ch = chairG(); ch.position.set(cx, 0, cz); ch.rotation.y = th; g.add(ch); });
     // candles down the middle: two for a couple, three up to six, five for the long table
@@ -371,7 +371,7 @@ function build(THREE, host, reduce) {
     tbl = tableFor(o.n, o.wine, o); tbl.userData.an = { t0: performance.now() / 1000 + (old.length ? .35 : 0), in: true }; prod.add(tbl);
     if (reduce) { old.forEach(x => { prod.remove(x); kill(x); }); old = []; tbl.userData.an = null; }
     else tbl.scale.setScalar(1e-4);
-    S.setContact(span * .9, span * .75);
+    S.setContact(span * .9, spanZ * .75); spot.angle = o.n >= 8 ? .95 : .6; spot.intensity = o.n >= 8 ? 30 : 24;
     const cg = tbl.userData.candles, lp = cg.length <= 2 ? [cg] : cg.length === 3 ? [[cg[0]], [cg[1]], [cg[2]]] : [[cg[0], cg[1]], [cg[2]], [cg[3], cg[4]]];
     lights.forEach((L, i) => { const grp = lp[i]; if (!grp) { L.intensity = 0; return; } const p = new V3(); grp.forEach(cn => p.add(new V3(cn.position.x, TOP + cn.userData.tipY + .02, cn.position.z))); p.divideScalar(grp.length); L.position.copy(p); L.userData.base = 2.6 * grp.length * (cg.length <= 2 ? 1.4 : 1); });
     fit(true); S.kick();
