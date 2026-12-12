@@ -140,7 +140,7 @@ export function mountLaptop({ canvas, hero, reduce, onDive, onReady, area }) {
       if (imgOk) { const h = Math.min(SITE.view, SITE.h - y); g.drawImage(img, 0, y, CW, h, 0, BAR, CW, h); }
       // browser frame
       g.fillStyle = '#e9ebf0'; g.fillRect(0, 0, CW, BAR); g.fillStyle = '#c8ccd6'; g.fillRect(0, BAR - 1, CW, 1);
-      ['#ff5f57', '#febc2e', '#28c840'].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(24 + i * 22, BAR / 2, 6.5, 0, 7); g.fill(); });
+      ['#bfc3cd', '#bfc3cd', '#bfc3cd'].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(24 + i * 22, BAR / 2, 6.5, 0, 7); g.fill(); });
       g.fillStyle = '#fff'; g.beginPath(); g.roundRect(CW / 2 - 240, 9, 480, BAR - 18, 7); g.fill();
       g.fillStyle = '#5b6278'; g.font = '400 16px "Schibsted Grotesk", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(SITE.url, CW / 2, BAR / 2 + 1); g.textAlign = 'left';
     }
