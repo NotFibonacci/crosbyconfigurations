@@ -9,7 +9,7 @@ export const BEATS = { swing: [0, .4], site: [.3, .84], dive: [.84, 1] };
 
 const C = { alu: 0xc9ccd3, aluDk: 0x8d929c, key: 0x41454e, well: 0x16181d, bezel: 0x07080b, desk: '#cfcfcb', bg: 0xc9c9c4, yellow: 0xffd21f, scr: '#0e1220' };
 // the old site screenshot: 1280 wide, cropped above the old price list; the view stops with its tools heading mid-screen
-const SITE = { src: '/assets/oldsite.jpg', w: 1280, h: 6188, view: 800, end: 5530, pad: '#e8ebfc', url: 'crosbyconfig.netlify.app' };
+const SITE = { src: '/assets/oldsite.webp', w: 1280, h: 6188, view: 800, end: 5530, pad: '#e8ebfc', url: 'crosbyconfig.netlify.app' };
 const GLASS = .15;  // strength of the window reflection in the screen glass at the opening angle
 const clamp01 = v => Math.min(1, Math.max(0, v));
 const seg = (p, [a, b]) => clamp01((p - a) / (b - a));
