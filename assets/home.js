@@ -23,7 +23,7 @@ if (!FOUNDING.left) $$('[data-founding]').forEach(el => { el.hidden = true; });
 /* ---------- the top bar and its phone menu ---------- */
 const bar = $('#topbar'), menuB = bar.querySelector('.menu-b'), menu = $('#menu');
 const setMenu = on => { menu.hidden = !on; menuB.setAttribute('aria-expanded', on); menuB.textContent = on ? 'Close' : 'Menu'; };
-menuB.addEventListener('click', () => setMenu(menu.hidden));
+menuB.addEventListener('click', () => { const on = menu.hidden; setMenu(on); if (on) menu.querySelector('a').focus(); });
 menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuB.focus(); } });
 document.addEventListener('click', e => { if (!menu.hidden && !bar.contains(e.target)) setMenu(false); });
