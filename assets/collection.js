@@ -37,24 +37,8 @@ const REG = {
 const got = {};  // id -> loaded world module, once it has arrived
 const load = id => got[id] ? Promise.resolve(got[id]) : REG[id].load().then(W => (got[id] = W));
 
-export const FOUNDING = { left: 3, total: 6, off: 0.3 };  // 6 founding spots in all, 3 already taken
-// Site packages. Tool prices are in TOOLS below. The same numbers appear as static text in /index.html (for search engines
-// and no-JS visitors): change both together. `grep -rn '2,450\|1,750\|245' index.html` finds them.
-export const SITE = { site: 2450, pages: 5, perPage: 245, redesignPages: 6, care: 245 };
-export const TOOLS = [
-  { id: 'quote', no: '01', name: 'Quote builder', price: 1260, blurb: 'Customers price the job themselves in under a minute. You get the lead with every detail filled in.', w: ['moving', 'millwork', 'tile'] },
-  { id: 'savings', no: '02', name: 'Savings calculator', price: 840, blurb: 'Show customers what they save before they ask. "Too expensive" becomes "pays for itself".', w: ['solar', 'heat', 'windows'] },
-  { id: 'reskin', no: '03', name: 'Website reskin', price: 1750, blurb: 'Your content, rebuilt with a modern look, faster pages and clear ways to book.', w: ['plumber', 'bakery', 'landscape'] },
-  { id: 'booking', no: '04', name: 'Booking widget', price: 630, blurb: 'People grab a time without a phone call. Syncs with the calendar you already use.', w: ['clean', 'barber', 'groom'] },
-  { id: 'config', no: '05', name: 'Product configurator', price: 1540, blurb: 'Buyers pick colors, finishes and personalization and watch the product change as the price updates.', w: ['bottle', 'candle', 'planter'] },
-  { id: 'seo', no: '06', name: 'SEO foundations', price: 700, blurb: 'Titles, structure, speed and schema done properly, so the right customers find you on Google and in AI answers.', w: ['coffee', 'dental', 'auto'] },
-  { id: 'landing', no: '07', name: 'Landing page', price: 1050, blurb: 'One page for a launch, an ad campaign or your best seller, built to make one thing happen.', w: ['skin', 'brew', 'sauce'] },
-  { id: 'dash', no: '08', name: 'Lead dashboard', price: 1400, blurb: 'One screen that shows where customers come from and which ones turn into money.', w: ['gym', 'resto', 'realty'] },
-  { id: 'auto', no: '09', name: 'Admin automation', price: 840, blurb: 'Follow-ups, reminders and data entry that run on their own. You approve, it sends.', w: ['cpa', 'law', 'property'] },
-  { id: 'intake', no: '10', name: 'Lead qualifier', price: 700, blurb: 'A few friendly questions that sort serious buyers from browsers and send each to the right place.', w: ['venue', 'cater', 'supper'] }
-];
-export const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
-export const found = p => Math.round(p * (1 - FOUNDING.off) / 10) * 10;
+import { FOUNDING, SITE, TOOLS, fmt, found } from './prices.js';
+export { FOUNDING, SITE, TOOLS, fmt, found };
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // shown under every demo, in the bezel and in full screen
 export const MOCK_NOTE = "3D mockups shown; we'd use your real product photos.";
@@ -189,7 +173,9 @@ export function mountCollection({ index, room, onTry, lazy = false }) {
   function fake(on) { stage.classList.toggle('fs', on); document.documentElement.style.overflow = on ? 'hidden' : ''; sync(); }
   const barH = () => stage.style.setProperty('--fsbar', bar.offsetHeight + 'px');
   new ResizeObserver(barH).observe(bar);
-  function sync() { const on = isFs(); fsBtn && fsBtn.setAttribute('aria-pressed', on); stage.classList.toggle('is-fs', on); if (on) { barH(); stage.scrollTop = 0; exit.focus({ preventScroll: true }); } }
+  // leaving full screen hands focus back to the key that opened it
+  let wasFs = false;
+  function sync() { const on = isFs(); fsBtn && fsBtn.setAttribute('aria-pressed', on); stage.classList.toggle('is-fs', on); if (on) { barH(); stage.scrollTop = 0; exit.focus({ preventScroll: true }); } else if (wasFs && fsBtn) fsBtn.focus({ preventScroll: true }); wasFs = on; }
   fsBtn && fsBtn.addEventListener('click', () => isFs() ? leave() : enter());
   exit.addEventListener('click', leave);
   document.addEventListener('fullscreenchange', sync);
