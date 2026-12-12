@@ -375,7 +375,8 @@ function build(THREE, root, c, ui) {
     // shift the truck toward the right so the clipboard (left) doesn't cover it
     const wide = W0 > 800 && W0 / H0 > 1.1; cam.setViewOffset(W0, H0, wide ? -W0 * .14 : 0, wide ? -H0 * .02 : 0, W0, H0); cam.updateProjectionMatrix(); kick(); }
   const pd = e => { if (trip.phase === 'rolling') return; dragging = true; px = e.clientX; py = e.clientY; canvas.setPointerCapture(e.pointerId); ui.poke(); };
-  const pm = e => { if (!dragging) return; taz = Math.max(-1.35, Math.min(.25, taz - (e.clientX - px) * .006)); tel = Math.max(.12, Math.min(.62, tel + (e.clientY - py) * .004)); px = e.clientX; py = e.clientY; kick(); ui.poke(); };
+  // touch: vertical moves are the page scrolling (pan-y), so only a mouse or pen tilts
+  const pm = e => { if (!dragging) return; taz = Math.max(-1.35, Math.min(.25, taz - (e.clientX - px) * .006)); if (e.pointerType !== 'touch') tel = Math.max(.12, Math.min(.62, tel + (e.clientY - py) * .004)); px = e.clientX; py = e.clientY; kick(); ui.poke(); };
   const pu = () => { dragging = false; };
   canvas.addEventListener('pointerdown', pd); canvas.addEventListener('pointermove', pm); canvas.addEventListener('pointerup', pu); canvas.addEventListener('pointercancel', pu);
   const ro = new ResizeObserver(size);

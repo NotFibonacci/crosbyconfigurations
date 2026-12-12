@@ -52,7 +52,7 @@ ${P} .rk-view.scan .rk-wire{display:block}
 ${P} .rk-view.scan::after{content:"";position:absolute;left:0;top:var(--y,0px);width:var(--x,50%);height:2px;margin-top:-1px;background:var(--rk-scan,#fff);z-index:6;pointer-events:none}
 ${P} .rk-div{position:absolute;top:0;bottom:0;left:var(--x,50%);z-index:5;width:0;pointer-events:none}
 ${P} .rk-div::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.18),0 0 14px rgba(0,0,0,.25)}
-${P} .rk-knob{position:absolute;top:50%;left:0;width:46px;height:46px;margin:-23px 0 0 -23px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#14161a;box-shadow:0 8px 22px rgba(0,0,0,.32),0 0 0 1px rgba(0,0,0,.08);pointer-events:auto;cursor:ew-resize;touch-action:none}
+${P} .rk-knob{position:absolute;top:50%;left:0;width:46px;height:46px;margin:-23px 0 0 -23px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#14161a;box-shadow:0 8px 22px rgba(0,0,0,.32),0 0 0 1px rgba(0,0,0,.08);pointer-events:auto;cursor:ew-resize;touch-action:pan-y}
 ${P} .rk-knob svg{width:22px;height:22px}
 ${P} .rk-knob:focus-visible{outline:3px solid var(--rk-acc);outline-offset:3px}
 ${P} .rk-yr{position:absolute;top:12px;padding:5px 8px;border-radius:3px;background:rgba(14,16,20,.78);color:#fff;font:600 10.5px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.12em;white-space:nowrap}
@@ -152,9 +152,14 @@ export function reskin(cfg) {
         anim = requestAnimationFrame(step);
       }
       const px = e => { const r = view.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
-      const pd = e => { if (mode === 'after' || view.classList.contains('scan')) return; if (e.button > 0) return; drag = true; try { view.setPointerCapture(e.pointerId); } catch (_) {} cancelAnimationFrame(anim); if (mode !== 'compare') setSeg('compare'); mode = 'compare'; view.classList.remove('full'); setX(px(e)); };
-      const pm = e => { if (drag) setX(px(e)); };
-      const pu = () => { drag = false; };
+      const grab = e => { drag = true; try { view.setPointerCapture(e.pointerId); } catch (_) {} cancelAnimationFrame(anim); if (mode !== 'compare') setSeg('compare'); mode = 'compare'; view.classList.remove('full'); setX(px(e)); };
+      // touch: the view is pan-y, so a vertical swipe scrolls the page. Wait for a sideways move (or a tap) before taking the divider.
+      let tp = null;
+      const pd = e => { if (mode === 'after' || view.classList.contains('scan')) return; if (e.button > 0) return; if (e.pointerType === 'touch') { tp = { x: e.clientX, y: e.clientY, id: e.pointerId }; return; } grab(e); };
+      const pm = e => {
+        if (tp && e.pointerId === tp.id) { const dx = e.clientX - tp.x, dy = e.clientY - tp.y; if (Math.abs(dx) < 6) return; tp = null; if (Math.abs(dy) > Math.abs(dx)) return; grab(e); return; }
+        if (drag) setX(px(e)); };
+      const pu = e => { if (tp && e && e.type === 'pointerup' && e.pointerId === tp.id) grab(e); tp = null; drag = false; };
       view.addEventListener('pointerdown', pd); view.addEventListener('pointermove', pm); view.addEventListener('pointerup', pu); view.addEventListener('pointercancel', pu);
       knob.addEventListener('keydown', e => { const k = { ArrowLeft: -5, ArrowRight: 5, ArrowDown: -5, ArrowUp: 5, PageDown: -20, PageUp: 20 }[e.key]; if (k == null && e.key !== 'Home' && e.key !== 'End') return; e.preventDefault(); if (mode !== 'compare') { mode = 'compare'; setSeg('compare'); view.classList.remove('full'); } setX(e.key === 'Home' ? 0 : e.key === 'End' ? 100 : x + k); });
 
