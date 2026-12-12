@@ -10,7 +10,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp01 = v => Math.min(1, Math.max(0, v)), seg01 = (p, a, b) => clamp01((p - a) / (b - a));
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { if (localStorage.getItem('cc-consent') === 'declined' && (k === 'cc-chat-opened' || k === 'cc-spec-seen')) return; localStorage.setItem(k, v); } catch (e) {} } };
 const post = form => fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() }).then(r => { if (!r.ok) throw 0; });
 const go = (sel, focus) => { const el = typeof sel === 'string' ? $(sel) : sel; if (!el) return; el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); if (focus) setTimeout(() => focus.focus({ preventScroll: true }), reduce ? 0 : 650); };
 const pct = Math.round(FOUNDING.off * 100);

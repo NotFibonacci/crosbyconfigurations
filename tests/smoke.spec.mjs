@@ -321,3 +321,24 @@ test.describe('Secondary pages', () => {
     expect(toml).toMatch(/from = "\/counter\/\*"\s+to = "\/"\s+status = 301/);
   });
 });
+
+test.describe('Cookie notice', () => {
+  test('shows on a first visit, remembers Accept, and reopens from the footer', async ({ page }) => {
+    await page.goto('/');
+    const box = page.locator('#ck');
+    await expect(box).toBeVisible();
+    await box.getByRole('button', { name: 'Accept' }).click();
+    await expect(box).toHaveCount(0);
+    expect(await page.evaluate(() => localStorage.getItem('cc-consent'))).toBe('accepted');
+    await page.reload();
+    await expect(page.locator('#ck')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Cookie settings' }).click();
+    await expect(page.locator('#ck')).toBeVisible();
+  });
+  test('Decline keeps only the choice', async ({ page }) => {
+    await page.goto('/privacy/');
+    await page.locator('#ck').getByRole('button', { name: 'Decline' }).click();
+    expect(await page.evaluate(() => localStorage.getItem('cc-consent'))).toBe('declined');
+  });
+});
+
