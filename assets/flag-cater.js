@@ -249,7 +249,7 @@ export const cater = {
     deck.addEventListener('keydown', e => {
       const card = deck.querySelector('.rc:last-child'); if (!card || result) return; const inInput = e.target.tagName === 'INPUT';
       if (!inInput && /^[1-9]$/.test(e.key)) { const b = card.querySelectorAll('.opts button')[+e.key - 1]; if (b) { e.preventDefault(); b.click(); b.focus(); } return; }
-      if (e.key === 'Enter' && (inInput || e.target.classList.contains('rc') || e.target.id === 'cq')) { const nb = card.querySelector('.next'); if (nb && !nb.disabled) { e.preventDefault(); nb.click(); } return; }
+      if (e.key === 'Enter' && (inInput || e.target.classList.contains('rc') || e.target.id === 'cq' || (e.target.closest('.opts') && card.querySelector('.next')))) { const nb = card.querySelector('.next'); if (nb && !nb.disabled) { e.preventDefault(); nb.click(); } return; }
       if ((e.key === 'Backspace' && !inInput) || (e.key === 'ArrowLeft' && e.altKey)) { e.preventDefault(); back(); }
     });
 
@@ -480,7 +480,7 @@ function build(THREE, host, root, reduce) {
 /* ---------- no WebGL: the table drawn flat ---------- */
 function flat(host) {
   let st = null;
-  const f = flat2d(host, (g, w, h) => { if (!st) return; const s = Math.min(w / 5.4, h / 2.2), ox = w / 2, oy = h / 2; g.fillStyle = '#8a5e3b'; g.fillRect(ox - 2.3 * s, oy - .65 * s, 4.6 * s, 1.3 * s); g.fillStyle = '#efe6d4'; g.fillRect(ox - 2.3 * s, oy - .28 * s, 4.6 * s, .56 * s);
+  const f = flat2d(host, (g, w, h) => { if (!st || w < 20 || h < 20) return; const s = Math.min(w / 5.4, h / 2.2), ox = w / 2, oy = h / 2; g.fillStyle = '#8a5e3b'; g.fillRect(ox - 2.3 * s, oy - .65 * s, 4.6 * s, 1.3 * s); g.fillStyle = '#efe6d4'; g.fillRect(ox - 2.3 * s, oy - .28 * s, 4.6 * s, .56 * s);
     st.d.forEach((d, i) => { const p = { buffet: [-1.55, -.86, -.17, .52, 1.15, 1.55, 1.15, 1.95, 1.6], family: [-1.2, .4, -.4, 1.2, -1.85, 0, 1.85, .8], plated: [-.45, .45, -1.35, 1.35, 0, -.9, .9], stations: [-1.75, -1.3, -1.85, -.1, .25, 1.45, 1.15, 1.85], drop: [-1.65, -1.05, -.45, -1.35, -.75] }[st.s][i]; if (p == null) return;
       g.fillStyle = '#f7f3ea'; g.beginPath(); g.arc(ox + p * s, oy + (i % 2 ? .12 : -.18) * s, .14 * s, 0, 7); g.fill(); g.fillStyle = (FOOD[d.v] || ['#c4602c'])[0]; g.beginPath(); g.arc(ox + p * s, oy + (i % 2 ? .12 : -.18) * s, .1 * s, 0, 7); g.fill(); }); });
   return { set(s, d) { st = { s, d }; f.redraw(); }, dispose() { f.dispose(); } };

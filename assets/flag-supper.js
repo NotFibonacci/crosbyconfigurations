@@ -397,7 +397,7 @@ function build(THREE, host, reduce) {
 /* ---------- no WebGL: the table seen from above, drawn ---------- */
 function flat(host) {
   let st = null;
-  const f = flat2d(host, (g, w, h) => { if (!st) return; const n = st.n, cx = w / 2, cy = h / 2, s = Math.min(w, h) / 3.2;
+  const f = flat2d(host, (g, w, h) => { if (!st || w < 20 || h < 20) return; const n = st.n, cx = w / 2, cy = h / 2, s = Math.min(w, h) / 3.2;
     g.fillStyle = '#2a1a12'; g.strokeStyle = '#d4af6a'; g.lineWidth = 1.5; const pts = [];
     if (n < 8) { const r = (n <= 2 ? .42 : n <= 4 ? .62 : .78) * s; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill(); g.stroke(); for (let i = 0; i < n; i++) { const th = i / n * Math.PI * 2; pts.push([cx + Math.sin(th) * (r - .17 * s), cy + Math.cos(th) * (r - .17 * s)]); } }
     else { const per = n / 2, L = (per * .62 + .3) * s; g.fillRect(cx - L / 2, cy - .5 * s, L, s); g.strokeRect(cx - L / 2, cy - .5 * s, L, s); for (const k of [1, -1]) for (let i = 0; i < per; i++) pts.push([cx + (i - (per - 1) / 2) * .62 * s, cy + k * .3 * s]); }

@@ -464,7 +464,7 @@ function build(THREE, host, hall, reduce) {
 function flat(host) {
   let st = null;
   const f = flat2d(host, (g, w, h) => {
-    if (!st) return; const s = Math.min((w - 40) / 25, (h - 120) / 15), ox = w / 2, oy = h / 2 + 10, X = x => ox + x * s, Z = z => oy + z * s;
+    if (!st) return; const s = Math.min((w - 40) / 25, (h - 60) / 15); if (s <= 0) return; const ox = w / 2, oy = h / 2 + 10, X = x => ox + x * s, Z = z => oy + z * s;
     g.fillStyle = '#c9a57c'; g.fillRect(X(-12), Z(-7), 24 * s, 14 * s); g.strokeStyle = '#4a3b34'; g.lineWidth = 3; g.beginPath(); g.moveTo(X(12), Z(-7)); g.lineTo(X(-12), Z(-7)); g.lineTo(X(-12), Z(7)); g.stroke();
     if (st.mode === 'rec') { g.fillStyle = '#7a5236'; g.fillRect(X(-9.5), Z(-2.8), 4.2 * s, 5.6 * s); if (st.P.head) { g.fillStyle = '#fbf7f0'; g.fillRect(X(-10.7), Z(-3.1), .8 * s, 6.2 * s); }
       for (let i = 0; i < st.P.tables; i++) { const [x, z] = TABLES[i]; g.fillStyle = '#fbf7f0'; g.beginPath(); g.arc(X(x), Z(z), .88 * s, 0, 7); g.fill(); } }
