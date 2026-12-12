@@ -7,7 +7,7 @@
 .hs + .hs{padding-top:0}
 .hs h2,.hs h3,.hs h4{text-wrap:balance}
 .hs .sh{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px clamp(24px,4vw,60px);align-items:end;margin-bottom:clamp(28px,3.6vw,48px)}
-.hs .sh h2,.hs .promises h2,.hs .faq h2{margin:18px 0 0;font:400 clamp(30px,4vw,58px)/1.02 var(--key-f);letter-spacing:-.01em;text-transform:uppercase}
+.hs .sh h2,.hs .promises h2,.hs .faq h2{margin:18px 0 0;font:400 clamp(30px,4vw,58px)/1.02 var(--key-f);letter-spacing:-.01em;text-transform:uppercase;font-family:var(--sans);font-weight:800;font-stretch:normal;text-transform:none;letter-spacing:-.025em}
 .hs .sh-tag{margin:14px 0 0;font:400 15.5px/1.4 var(--mono);color:var(--muted)}
 .hs .sh-lede{margin:0;max-width:31em;font-size:17.5px;line-height:1.55;color:var(--muted)}
 .hs .sub-h{margin:0;font:400 clamp(19px,1.9vw,26px)/1.1 var(--key-f);text-transform:uppercase}
@@ -225,7 +225,7 @@
 /* ---------- start: the contact form on paper, on the dark band ---------- */
 .hs.start{padding:clamp(64px,8vw,110px) 0;background:var(--scr);color:#f5f6f8}
 .hs.start .start-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:36px clamp(28px,5vw,80px);align-items:start}
-.hs.start h2{margin:18px 0 18px;font:400 clamp(30px,4vw,58px)/1.02 var(--key-f);text-transform:uppercase}
+.hs.start h2{margin:18px 0 18px;font:400 clamp(30px,4vw,58px)/1.02 var(--key-f);text-transform:uppercase;font-family:var(--sans);font-weight:800;font-stretch:normal;text-transform:none;letter-spacing:-.025em}
 .hs.start .lede{margin:0 0 30px;max-width:30em;font-size:17.5px;line-height:1.55;color:#c6cbe0}
 .hs .direct{margin:0 0 26px;display:grid;gap:18px}
 .hs .direct dt{font:700 11.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#a9b0c8;margin-bottom:6px}
@@ -389,7 +389,7 @@
 .sp-step.on{display:block;animation:spIn .35s var(--ease)}
 @keyframes spIn{from{opacity:0;transform:translateY(8px)}}
 .sp-k{margin:0 0 10px;font:700 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#a8380a}
-.sp-step h2{margin:0 0 8px;padding-right:44px;font:400 clamp(22px,2.6vw,30px)/1.1 var(--key-f);text-transform:uppercase}
+.sp-step h2{margin:0 0 8px;padding-right:44px;font:400 clamp(22px,2.6vw,30px)/1.1 var(--key-f);text-transform:uppercase;font-family:var(--sans);font-weight:800;font-stretch:normal;text-transform:none;letter-spacing:-.025em}
 .sp-step .sp-sub{margin:0 0 18px;color:#454a5c;font-size:15px}
 .sp-step .sp-sub a{color:var(--cobalt)}
 .sp-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}

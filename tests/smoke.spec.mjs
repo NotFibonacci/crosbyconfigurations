@@ -115,7 +115,7 @@ test.describe('Collection', () => {
   });
 
   test('every one of the thirty worlds mounts without errors', async ({ page }) => {
-    test.setTimeout(120000);
+    test.setTimeout(process.env.CI ? 600000 : 300000);  // 30 worlds of 3D in a software renderer: slow on small machines
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto('/?nopop');

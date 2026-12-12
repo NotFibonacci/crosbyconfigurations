@@ -300,7 +300,7 @@ small.addEventListener('change', estBar);
 const hero = $('#top'), canvas = $('#dev');
 const info = $('#info'), fade = $('#fade'), hint = $('#hint'), caps = $$('#caps .cap');
 const CAPS = [[.24, .48], [.5, .7], [.72, .89]];  // caption beats, inside the camera beats in /assets/laptop.js
-let capOn = -2, flat = true, lastY = scrollY;
+let capOn = -2, flat = true;
 const phone = matchMedia('(max-width:760px)');
 function onScroll() {
   const r = hero.getBoundingClientRect(), p = flat ? 0 : clamp01(-r.top / Math.max(1, r.height - innerHeight));
@@ -308,11 +308,9 @@ function onScroll() {
   info.style.opacity = o; info.style.transform = `translateY(${seg01(p, 0, .12) * 30}px)`; info.style.visibility = o < .02 ? 'hidden' : '';
   // the bar: transparent over the hero, gone while the camera dives, a paper strip once the hero is behind us
   const past = r.bottom <= (flat ? innerHeight * .35 : bar.offsetHeight + 24);  // anchors stop short by the scroll padding
-  bar.classList.toggle('away', !past && p > .25 && panel.hidden); bar.classList.toggle('docked', past);
-  // phones: the bar tucks away while scrolling down, unless it's carrying something (menu, chat, the running estimate)
-  const y = scrollY, down = y > lastY + 4, up = y < lastY - 4;
-  if (!past || !phone.matches || up || estOn || menuD.open || !panel.hidden) bar.classList.remove('tuck'); else if (down) bar.classList.add('tuck');
-  if (down || up) lastY = y;
+  // phones: the bar never hides (logo, menu, chat and Start always in reach); it turns solid as soon as the page moves
+  if (phone.matches) { bar.classList.remove('away', 'tuck'); bar.classList.toggle('docked', past || scrollY > 4); }
+  else { bar.classList.toggle('away', !past && p > .25 && panel.hidden); bar.classList.toggle('docked', past); }
   hint.style.opacity = 1 - seg01(p, 0, .04);
   fade.style.opacity = seg01(p, .965, 1);
   const c = flat ? -1 : CAPS.findIndex(([a, b]) => p >= a && p < b);

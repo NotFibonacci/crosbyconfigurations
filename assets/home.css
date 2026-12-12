@@ -49,7 +49,7 @@
 /* ---------- collection unit ---------- */
 .sec{padding:clamp(40px,6vw,90px) 0}
 .sec-h{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:18px;padding:0 6px}
-.sec-h h2{font:800 clamp(38px,5vw,76px)/.92 var(--key-f);font-stretch:75%;text-transform:uppercase;margin:6px 0 0;letter-spacing:-.01em}
+.sec-h h2{font:800 clamp(38px,5vw,76px)/.92 var(--key-f);font-stretch:75%;text-transform:uppercase;margin:6px 0 0;letter-spacing:-.01em;font-family:var(--sans);font-weight:800;font-stretch:normal;text-transform:none;letter-spacing:-.025em}
 .sec-h p{max-width:30em;margin:0;color:#4f4a43}
 .coll.unit{padding:clamp(14px,1.8vw,22px)}
 .index{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:16px}
@@ -142,7 +142,7 @@
  .h3d .info .lede{font-size:15px;padding:8px 12px;text-wrap:balance}
  .h3d .info .btn{min-height:48px}
  .h3d .hint{display:none}
- .h3d .caps{bottom:calc(63% + 33.5vw + 18px)}
+ .h3d .caps{bottom:max(3vh,16px)}  /* phones: captions sit on the desk below the laptop, clear of the top bar */
  .h3d .cap .tape{font-size:16px}
  .no3d .h3d .still{left:12px;right:12px;top:76px;width:auto;transform:rotate(-1deg)}
 }
@@ -185,7 +185,7 @@
 
 /* ---------- collection: page bits ---------- */
 #collection .anchor{display:block}
-.sec-h .coll-h{margin-top:14px;font:400 clamp(28px,3.6vw,52px)/1.05 var(--key-f);text-transform:uppercase}
+.sec-h .coll-h{margin-top:14px;font:800 clamp(30px,3.8vw,56px)/1.02 var(--sans);font-family:var(--sans);font-weight:800;font-stretch:normal;text-transform:none;letter-spacing:-.025em}
 .coll-wrap{padding-top:18px;padding-bottom:clamp(48px,6vw,80px)}
 /* a world's code on its way: an empty stage holds the space; over an old world it is a small strip */
 .stage-wait{grid-area:1/1;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:clamp(560px,78vh,860px);background:var(--scr);color:#c6cbe0;font:400 13px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;z-index:6;text-align:center;padding:20px}
